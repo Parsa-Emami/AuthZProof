@@ -1,0 +1,42 @@
+# Architecture and Contracts
+
+## v0.1.0 offline vertical slice (implemented)
+
+```mermaid
+flowchart LR
+    A[OpenAPI 3.1 JSON] --> D[Validate operation IDs]
+    B[Policy JSON cases] --> E[Validate scenarios]
+    D --> E
+    E --> P[Plan output]
+    C[Recorded status JSON] --> V[Strict observations]
+    E --> R[Offline exact-status comparator]
+    V --> R
+    R --> O[JSON or SARIF report]
+```
+
+No outbound HTTP, credential ingestion or token storage exists in the shipped Python runtime. `core.py` is a pure local parser/verification engine. `cli.py` is the command boundary. Strict identifiers prevent injection into diagnostic formatting. Inputs have a 2 MiB per-file limit and policies have a 10,000-case cap. Observation rows contain only `case_id` and numeric `status`, deliberately excluding response bodies and headers.
+
+**Inputs:** OpenAPI 3.1 JSON with paths and distinct operation IDs; policy version `1` with `cases` containing `id`, `operation_id`, `test_type`, `actor` (role/tenant_id), `target_tenant_id`, `allowed`, `expected_status`; observations version `1` with `case_id` and `status` only. Denials require expected `401/403/404`, allowed cases require `2xx`. A policy expectation is authored by a human; it is not inferred from an API endpoint or role label. Missing observations count as failures.
+
+**Outputs:** Markdown or JSON matrix from `plan`, JSON report and SARIF 2.1.0 from `verify`; `0` success, `1` mismatches, `2` invalid input. SARIF currently represents only unexpected/missing status regressions, never a confirmed exploit or full vulnerability scan.
+
+## Target v1.0 architecture (NOT IMPLEMENTED)
+
+```mermaid
+flowchart TD
+    S[OpenAPI + expected policy] --> M[Test planner]
+    A[Authorized target scope manifest] --> G{Safety gate}
+    M --> G
+    G -->|Denied| X[Refuse with reason]
+    G -->|Explicit lab approval| E[Bounded local HTTP executor]
+    P[Test-only ephemeral personas] --> E
+    E --> N[Semantic negative + positive assertions]
+    N --> R[Redacted evidence store]
+    R --> V[JSON / SARIF / JUnit / offline UI]
+```
+
+The network executor must not be implemented without scope enforcement, DNS+redirect protection, timeouts, rate budgets, cancellation, secrets-redaction and synthetic fixtures. The project must avoid claiming the HTTP status-only proof can establish confidentiality, isolation or authorization policy correctness.
+
+## Change control
+
+ADR required for new network surface, secret storage mechanism, OAuth integration, cloud dependency, fixture mutation, or change of license. Every feature links a negative control, a passing control, and reproducible evidence. Architecture remains CLI-first; UI is optional, hosted SaaS is not mandatory.

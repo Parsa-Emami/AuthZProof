@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authzproof"
+version = "0.1.0"
+description = "Offline, spec-driven authorization status regression checks; safe-by-default foundations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Parsa Emami"}]
+keywords = ["authorization", "application-security", "openapi", "api-security", "testing"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+]
+
+[project.scripts]
+authzproof = "authzproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

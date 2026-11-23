@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "cases": [
+    {"id": "allow_owner_list", "operation_id": "listApplications", "test_type": "TENANT", "actor": {"role": "owner", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-a", "allowed": true, "expected_status": 200},
+    {"id": "deny_cross_tenant_bola", "operation_id": "getApplication", "test_type": "BOLA", "actor": {"role": "member", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-b", "allowed": false, "expected_status": 404},
+    {"id": "deny_member_review", "operation_id": "reviewApplication", "test_type": "BFLA", "actor": {"role": "member", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-a", "allowed": false, "expected_status": 403},
+    {"id": "deny_missing_authn", "operation_id": "listApplications", "test_type": "AUTHN", "actor": {"role": "anonymous", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-a", "allowed": false, "expected_status": 401},
+    {"id": "allow_reviewer_review", "operation_id": "reviewApplication", "test_type": "BFLA", "actor": {"role": "reviewer", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-a", "allowed": true, "expected_status": 200},
+    {"id": "deny_member_audit", "operation_id": "listAudit", "test_type": "BFLA", "actor": {"role": "member", "tenant_id": "tenant-a"}, "target_tenant_id": "tenant-a", "allowed": false, "expected_status": 403}
+  ]
+}

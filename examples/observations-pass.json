@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "observations": [
+    {"case_id": "allow_owner_list", "status": 200},
+    {"case_id": "deny_cross_tenant_bola", "status": 404},
+    {"case_id": "deny_member_review", "status": 403},
+    {"case_id": "deny_missing_authn", "status": 401},
+    {"case_id": "allow_reviewer_review", "status": 200},
+    {"case_id": "deny_member_audit", "status": 403}
+  ]
+}

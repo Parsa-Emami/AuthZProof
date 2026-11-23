@@ -1,0 +1,31 @@
+# Threat Model — AuthZProof
+
+## Assets and trust boundaries
+
+Assets: authorized API test tokens, tenant fixtures, endpoint schemas, policy truth source, result records, execution budgets and test-scope manifest. Boundaries: local filesystem (trusted only to limited extent), untrusted OpenAPI/policy JSON, CI output, mock lab network (future), and browser/UI (future).
+
+## Threats and controls
+
+| Threat | Risk | Current control | v1 hard gate |
+| --- | --- | --- | --- |
+| Scanning an unauthorized target | Intrusion, abuse | **No HTTP client exists** | Explicit signed/approved scope, private-lab allowlist, DNS/redirect/IP validation, max request budget, kill switch |
+| Secret/token leakage | Credential compromise | Observation input rejects headers/bodies | Memory-only or encrypted local test tokens, redacted logs, output review, retention limit |
+| Hostile OpenAPI input | Memory/CPU and output injection | 2 MiB input cap, case cap, safe identifiers | Schema/parsing time bounds, fuzz tests, HTML escaping, no unsafe YAML tags |
+| Misleading security certification | False reassurance | README and JSON report explicitly say `offline_http_status_only` | Semantic assertions, negative controls, coverage/false-negative methodology, conservative severity |
+| BOLA/BFLA escape | Cross-tenant/read privilege leakage | Offline status expectation only | Authorized app lab verifying resource ownership and body/metadata leakage |
+| Replay/mass assignment causing damage | Data corruption | Not implemented | Transaction rollback, synthetic-only canaries, explicit mutation approval and rate cap |
+| CI supply-chain compromise | Malicious updates | Small standard-library runtime and MIT license | Pinned dependencies/actions, SBOM, license scan, signed build provenance |
+| Report injection | Browser XSS or CSV injection | No HTML/CSV reporters | HTML-escape and spreadsheet neutralization tests |
+
+## Security invariants
+
+- Never send a request by default, even when a spec includes server URLs.
+- Never accept a user's possession of an API specification as evidence of permission to test a live deployment.
+- Never use other tenants' real records as probes.
+- Never promote status-only matches to claims of data-confidentiality proof.
+- Every side-effecting future probe is limited to a synthetic rollback-capable environment.
+- Stop, report and retain no sensitive samples if scope, rate or privacy conditions fail.
+
+## Release blockers
+
+See [RELEASE_GATE.md](RELEASE_GATE.md). A completed test suite does not substitute for a code audit, rights/licensing review or authorized independent reproduction.

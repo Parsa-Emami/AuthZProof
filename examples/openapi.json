@@ -1,0 +1,18 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Synthetic Tenant API", "version": "0.1.0", "description": "Invented endpoints for local authorization test fixtures only."},
+  "paths": {
+    "/v1/tenants/{tenantId}/applications": {
+      "get": {"operationId": "listApplications", "responses": {"200": {"description": "Visible applications"}, "403": {"description": "Denied"}}}
+    },
+    "/v1/tenants/{tenantId}/applications/{applicationId}": {
+      "get": {"operationId": "getApplication", "responses": {"200": {"description": "Own application"}, "404": {"description": "Unavailable"}}}
+    },
+    "/v1/tenants/{tenantId}/applications/{applicationId}/review": {
+      "post": {"operationId": "reviewApplication", "responses": {"200": {"description": "Decision recorded"}, "403": {"description": "Denied"}}}
+    },
+    "/v1/tenants/{tenantId}/audit": {
+      "get": {"operationId": "listAudit", "responses": {"200": {"description": "Audit events"}, "403": {"description": "Denied"}}}
+    }
+  }
+}

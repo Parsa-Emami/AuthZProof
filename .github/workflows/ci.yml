@@ -1,0 +1,39 @@
+name: Offline foundation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    name: Python ${{ matrix.python-version }} — offline CLI and tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile and test with no external service
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m compileall -q src
+          python -m unittest discover -s tests -v
+          python -m authzproof doctor
+          python -m authzproof plan --spec examples/openapi.json --policy examples/policy.json --format json > /dev/null
+          python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json --format sarif > /dev/null
+      - name: Confirm seeded failing fixture is detected
+        env:
+          PYTHONPATH: src
+        run: |
+          set +e
+          python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-fail.json > /dev/null
+          status=$?
+          set -e
+          test "$status" -eq 1

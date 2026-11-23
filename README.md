@@ -1,1 +1,58 @@
 # AuthZProof
+
+**Open-source, local-first authorization regression evidence for APIs.**  
+MIT licensed · Python 3.11+ · No paid APIs · No cloud account · No runtime dependencies in the offline CLI.
+
+> **Status: v0.1.0 development foundation — not a production scanner or security certification.** This repository currently checks *recorded HTTP statuses* against an explicit authorization policy and OpenAPI 3.1 JSON operation IDs. It **does not send any HTTP requests**, prove tenant data isolation or detect BOLA/BFLA automatically. A complete, opt-in authorized API testing engine is planned in [ROADMAP.md](ROADMAP.md).
+
+## The problem
+
+An API endpoint returning HTTP 200 for one role and 403/404 for another is a contract that can regress. AuthZProof makes these expectations explicit, traceable and reviewable in a deterministic, fully offline workflow. Later releases will verify authorized test deployments with safe active probes and sanitized evidence rather than treating status codes as proof of security.
+
+## Quick start — offline demo
+
+No third-party packages, API keys or network access are needed. From the repository root:
+
+```sh
+# On Linux/macOS; on Windows PowerShell use $env:PYTHONPATH="src" first.
+PYTHONPATH=src python -m authzproof doctor
+PYTHONPATH=src python -m authzproof plan --spec examples/openapi.json --policy examples/policy.json
+PYTHONPATH=src python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
+PYTHONPATH=src python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-fail.json --format sarif
+```
+
+The final command intentionally exits with **code 1** (two failing cases: one unexpected 200 in a synthetic cross-tenant case, one missing observation). The successful fixture exits **0**; invalid inputs exit **2**. No response body, token or header fields are accepted in observation files.
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Optional installation (requires fetching the open-source `setuptools` build dependency if not cached): `python -m pip install -e .`, then `authzproof doctor`.
+
+## What exists today
+
+- OpenAPI **3.1.x JSON** operation registry with duplicate operation-ID checks.
+- Strict, finite JSON policy cases (operation, role, actor/target tenant, expected status, intent label).
+- Offline exact status comparison, missing-case detection and nonzero exit on failures.
+- Machine-readable JSON and SARIF 2.1.0 for CI annotation; synthetic failing and passing fixtures.
+- Small, dependency-free implementation and runnable `unittest` suite.
+
+**Not available yet:** OpenAPI YAML parser, live API network client, automatic actor-token provisioning, response-body leakage inspection, mass-assignment/replay mutation engine, coverage metrics, request rate/concurrency limits, web UI, hosted service, public release and threat-model-based security verification. See milestones and release gates below.
+
+## Responsible use
+
+Operate against your own synthetic fixtures or systems for which you have explicit written authorization. Never put real session tokens, credentials, PII, internal URLs or proprietary API definitions into public issues, reports or test fixtures. Status-only checks do not establish that unauthorized responses are free of data leaks. See [SECURITY.md](SECURITY.md).
+
+## Design and documentation
+
+- [Implementation roadmap: AZP-00 through AZP-16](ROADMAP.md)
+- [Architecture and data contracts](docs/ARCHITECTURE.md)
+- [Threat model and safe testing](docs/THREAT_MODEL.md)
+- [Open-source and self-hosting commitments](docs/OPEN_SOURCE_POLICY.md)
+- [OWASP coverage scope and boundaries](docs/COVERAGE_MATRIX.md)
+- [Public v1.0.0 Go/No-Go acceptance gate](docs/RELEASE_GATE.md)
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [License](LICENSE) · [Changelog](CHANGELOG.md)
+
+## Support and governance
+
+This is a maintainable open-source project and is intentionally **not** a commercial SaaS. Public GitHub hosting is optional for users; all core features must remain self-hostable and portable. See [security policy](SECURITY.md) for private vulnerability reporting. A passing local check or a green CI run is **not** a claim of full API security.

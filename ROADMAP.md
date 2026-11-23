@@ -1,0 +1,63 @@
+# AuthZProof — 100% Open-Source Engineering Roadmap
+
+**Baseline: 2026-11-23** · **License: MIT** · **Repository: Public** · **Target: verifiable, free/self-hosted v1.0.0**
+
+**Scope:** authorized testing and repeatable evidence for API authentication/authorization contracts, especially OWASP API1 BOLA, API5 BFLA, multi-tenant separation, scopes, role enforcement, mass assignment, replay and access-control regressions. The first working vertical slice is strictly offline. **No milestone beyond AZP-01 is accepted by merely having this roadmap.**
+
+## 1. Product principles
+
+1. **Explicit written authorization required** for active tests. No guessed public targets, credential stuffing, broad network exploration, brute force, hidden endpoints, destructive requests or default outbound traffic. Only declared lab hosts are in-scope.
+2. **Offline-first and data-minimizing:** JSON policy + OpenAPI 3.1 + synthetic fixtures; no storage of raw tokens, full responses or customer records in reports by default.
+3. **Evidence not exaggeration:** HTTP status-only equality is a regression signal, **not** BOLA/BFLA security proof. Later probes require resource-ownership checks, semantic response assertions and negative controls.
+4. **Completely open-source core:** CLI, API test runner, optional local UI, fixtures, docs, CI, release scripts and OCI build sources available under reviewable licenses. No mandatory paid service, SaaS, account, telemetry or cloud.
+5. **Safe system behavior:** allowlist, rate limits, concurrency caps, idempotent test fixtures, dry-run, kill switch, scoped tokens, audit, retention/redaction and explicit mutation consent.
+6. **Deterministic release checks:** every implemented feature has reproducible positive and negative tests, versioned schema and failure evidence; CI badges report only actually executed tests.
+7. **Open interfaces:** OpenAPI, SARIF, JSON, JUnit; do not tie output to proprietary vendor APIs. Any optional integrations are adapters.
+
+## 2. Work packages / acceptance matrix
+
+**State legend:** ✅ implemented offline foundation, ◻ pending; exact source tests and CI run link required before marking additional phases complete.
+
+| Phase | Status | Priority | Implementation | Evidence required |
+| --- | --- | --- | --- | --- |
+| AZP-00 | ✅ foundation | P0 | Repo MIT license, clean structure, README, security/community files, changelog, CI bootstrap, synthetic demo, release gates | Reproducible local tests; root metadata and license visible; no actual v1 release claimed |
+| AZP-01 | ✅ foundation | P0 | Python stdlib CLI `doctor/plan/verify`, OpenAPI 3.1 **JSON** operation IDs, bounded policy input, offline status-only comparisons, JSON/SARIF, passing/failing fixtures | `unittest` + CLI exit 0/1/2, rejection of tokens/bodies in observations, zero network paths |
+| AZP-02 | ◻ pending | P0 | Policy schema v1 and OpenAPI/YAML support, server URL provenance, stable test IDs, schema migrations, contract tests, typed error diagnostics | Schema validation and compatibility goldens, malformed YAML/JSON fuzz and size-limit tests |
+| AZP-03 | ◻ pending | P0 | Test case matrix generator from security schemes, operations, role/tenant labels, expected deny and allow controls, resource ownership assertions | Exact expected matrix snapshots, policy mutation tests, no invented permissions |
+| AZP-04 | ◻ pending | P0 | **Authorization and scope gate:** allowlisted user-owned lab only, explicit opt-in, manifest of permitted routes/verbs, TTL, budgets, dry-run, safety switch | Out-of-scope hosts/methods/redirects/DNS rebinding rejected; offline/network-disabled default proven |
+| AZP-05 | ◻ pending | P0 | Opt-in local HTTP executor with strict target validation; TLS verification, redaction, timeouts, rate/concurrency caps, retries only for safe requests | Isolated mock server tests; denial of public/unknown hosts, redirect escapes, SSRF and proxy bypasses |
+| AZP-06 | ◻ pending | P0 | Role matrix and object ownership BOLA/BFLA runner; authorized positive/negative controls; response semantic assertions and prohibited-field fingerprints | Deterministic seeded vulnerable/fixed API fixtures: failures found only when expected and no tenant leaks |
+| AZP-07 | ◻ pending | P0 | OAuth2/OIDC test persona adapter and token-memory vault; JWT claims checks, scopes, tenant roles, expiry/revocation and negative controls | Synthetic Keycloak realm; secrets never enter logs/reports; wrong issuer/audience tests |
+| AZP-08 | ◻ pending | P0 | Mass assignment, property-level authorization, session/replay and idempotency tests in isolated synthetic sandbox; destructive mutations opt-in | Canary fixture rollback, concurrency/race verification, strict mutation budget and refusal in non-lab targets |
+| AZP-09 | ◻ pending | P0 | Test suite orchestration: reproducible jobs, per-case evidence, deterministic offline replay, baseline diffs, deduplication and coverage accounting | Re-run equivalence, case-level traceability, privacy redaction, accurate missing/unknown counts |
+| AZP-10 | ◻ pending | P1 | SARIF/JUnit/JSON/HTML reports, OWASP ASVS/API Top 10 mappings, validated severity, actionable remediation evidence | SARIF schema validator, offline HTML report with XSS tests, no sensitive bodies in outputs |
+| AZP-11 | ◻ pending | P1 | Local optional browser UI (React/TypeScript or lightweight OSS equivalent) for plans, results and evidence; no hosted backend required | Accessible keyboard flows and headless E2E, CSP and zero cloud telemetry |
+| AZP-12 | ◻ pending | P1 | OSS-only observability (OpenTelemetry opt-in), benchmark harness, bounded memory/CPU, cancellation, run metadata and fault tolerance | Reproducible p95/runtime/error benchmarks; run termination and interruption recovery |
+| AZP-13 | ◻ pending | P0 | Security and supply chain: secret/SAST/DAST on local lab, dependency licenses, SBOM, reproducible Python wheel/sdist, pinned CI, provenance/signatures | No untriaged exploitable high/critical vulnerabilities, verification by independent reviewer |
+| AZP-14 | ◻ pending | P0 | Portable CI scripts, contributor guide, threat model, triaged Issues, changelog, documentation of exactly supported modes | Public clean-clone install on Linux/macOS/Windows + CI pass on release SHA |
+| AZP-15 | ◻ pending | P0 | v1.0.0 Release Candidate and public GA: verified artifacts, evidence, docs, signatures/checksums, coverage and release notes | Every required [release gate](docs/RELEASE_GATE.md) PASS, independent authorized lab reproduction |
+| AZP-16 | ◻ pending | P1 | Maintenance/security response, version support, backwards-compatible policy migration, community contribution and adoption | First patch release, documented response routing and public support cadence |
+
+## 3. Dependencies and delivery milestones
+
+**Critical path:** AZP-00/01 → AZP-02/03 → AZP-04/05 → AZP-06/07/08 → AZP-09/10 → AZP-13/14 → AZP-15. AZP-11/12 can run in parallel after safe I/O exists; all v1 must-have safety gates block GA.
+
+| Milestone | Required outcome | Target version |
+| --- | --- | --- |
+| M0 Offline foundation | Strict offline status regression and synthetic demo only | 0.1.0-dev |
+| M1 Policy & authorized executor | Validated schema, safe opt-in lab target, portable runner | 0.2.0-alpha |
+| M2 Security flows | BOLA/BFLA, persona, cross-tenant and property controls with negative fixtures | 0.5.0-beta |
+| M3 Evidence/UX | SARIF/JUnit/HTML, local UI, coverage and benchmarks | 0.8.0-rc |
+| M4 Public GA | Zero mandatory paid dependencies, reproducible install, all release gates | 1.0.0 |
+
+## 4. Threat and quality gates by feature
+
+- **Authorization runner:** reject targets outside **operator-signed/explicitly approved** private lab host list; restrict DNS/IP/redirect destinations; default dry-run, bound requests, methods, concurrency and token lifetime; no brute force.
+- **Tenant isolation:** enforce both application-level resource authorization and observation assertions; when a 404 matches, do not claim absence of body/metadata leaks without checking those artifacts.
+- **Credentials:** use short-lived test-only personas stored in memory or OS credential store, never in repository, query string, CLI argv, JSON reports, screenshots or CI logs.
+- **Report generation:** escape HTML, scrub secrets/PII and prevent CSV formula injection; output no exploitable target enumeration.
+- **Releases:** every public statement maps to a passing test and explicit test environment; expose known limitations and confidence bounds.
+
+## 5. Next implementation batch
+
+**AZP-02 → AZP-03:** formalize data schemas and policy coverage first. Follow with AZP-04 safety authorization gate *before* implementing any live HTTP adapter. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

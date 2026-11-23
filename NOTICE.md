@@ -1,0 +1,3 @@
+# Third-party and provenance notes
+
+The authored core CLI currently uses Python's standard library at runtime. Packaging via setuptools is an optional development/build operation and GitHub Actions uses separate third-party CI actions, each under its own license. The example OpenAPI, authorization policy and observations are synthetic and authored for AuthZProof. No production credentials or logs are included. A full transitive dependency, container and asset attribution inventory is required before v1.0.0 release. The MIT license for repository code does not relicense third-party dependencies or trademarks.
