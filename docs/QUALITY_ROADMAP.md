@@ -43,3 +43,5 @@ Offline checkpoint: 140 full-extras local tests pass, observed installed depende
 Offline build checkpoint: 144 reconstructed full-extras tests pass; core 134 pass with ten optional skips. Exact-source staged candidate build and canonical sdist, actual updated Wheel input verification, synthetic two-build reproducibility and independent OS runbook recorded. Toolchain advisories open; final full clone, independent and hosted evidence, official SBOM and rights gates remain outstanding. See OFFLINE_BUILD_AND_QA.md.
 
 AZP-06 checkpoint: local offline product engineering candidate, 157/157 full extras, 146 core passes with 11 optional skips; four hand-authored seeded faults detected, three beyond status-only checks. No new quality score, independent or hosted acceptance, public release or live execution. See SEMANTIC_FIXTURES.md.
+
+AZP-07 offline checkpoint: 19 synthetic metadata scenarios, 14 new tests, full reconstructed extras 171/171, core 159 pass/12 optional skips. No live authentication, real issuer, cryptographic verification, independent or hosted acceptance. No quality score inferred. See AUTHN_CONTRACTS.md.

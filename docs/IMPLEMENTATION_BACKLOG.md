@@ -68,3 +68,7 @@ See OFFLINE_BUILD_AND_QA.md. Trusted exact-tree build helper, canonical sdist, f
 ## AZP-06 checkpoint
 
 AZP-06.01–02 offline synthetic scope implemented: fixed/fault-seeded role/ownership/tenant lab, explicit resource/effect checks, schema, CLI and fixture corpus with allow/deny controls and ground-truth counts. 13 new tests, 157/157 local full extras, 146 core passes plus 11 optional skips. See SEMANTIC_FIXTURES.md. Actual HTTP adapter, real response extraction, independent benchmark and full acceptance remain pending. Next offline phase AZP-07; live transport remains gated.
+
+## AZP-07 checkpoint
+
+Offline synthetic portion of AZP-07.01–02 implemented: persona and metadata contracts, token purpose, issuer/audience/subject/scope/nonce, temporal and revocation/replacement fixture cases, claim-value omission, CLI and schema. Local issuer, real credential handling and scoped transport not implemented. 19 built-in cases, 14 new tests; full reconstructed 171 extras passes, 159 core passes plus 12 optional skips. See AUTHN_CONTRACTS.md. Next offline phase AZP-08.

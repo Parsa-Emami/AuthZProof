@@ -13,6 +13,7 @@ from .matrix import generate_matrix, export_policy
 from .scope import ScopeError, scope_plan, check_scope
 from .fixture_transport import FixtureError, simulate
 from .semantic import evaluate as evaluate_semantic, lab as semantic_lab
+from .authn import evaluate as evaluate_authn, lab as authn_lab
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -25,7 +26,11 @@ def main(argv: list[str] | None = None) -> int:
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
-    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic"))
+    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn"))
+    authn = commands.add_parser("authn", help="check synthetic OAuth2/OIDC claim contracts offline")
+    authn_source = authn.add_mutually_exclusive_group(required=True)
+    authn_source.add_argument("--lab", action="store_true")
+    authn_source.add_argument("--fixture", type=Path)
     semantic = commands.add_parser("semantic", help="check synthetic resource and effect expectations offline")
     source = semantic.add_mutually_exclusive_group(required=True)
     source.add_argument("--lab", choices=("fixed", "vulnerable"))
@@ -69,6 +74,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "schema":
             print(json.dumps(schema_document(args.kind), indent=2))
             return 0
+        if args.command == "authn":
+            result = authn_lab() if args.lab else evaluate_authn(read_json(args.fixture))
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["failed"] or not result["complete_controls"] else 0
         if args.command == "semantic":
             result = semantic_lab(args.lab) if args.lab else evaluate_semantic(read_json(args.fixture))
             print(json.dumps(result, indent=2))

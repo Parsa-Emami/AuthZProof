@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "phase": "AZP-07",
+  "baseline_commit": "de6cdf75b6586d01124b43d885af86a035b206bf",
+  "baseline_tree": "20eaa6c9f21e9c57432e39629c3d1eb9fcb22358",
+  "scope": "Reconstructed local Linux inputs, not a full remote clone or independent acceptance",
+  "python": "3.13.5",
+  "platform": "Linux",
+  "tests": {
+    "new_methods": 14,
+    "full_extras": {
+      "tests": 171,
+      "passed": 171,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "check_exit": 0
+    },
+    "core_only": {
+      "tests": 171,
+      "passed": 159,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 12,
+      "check_exit": 0
+    },
+    "custom_fixture": {
+      "cases": 4,
+      "passed": 4,
+      "cli_exit": 0,
+      "schema": "pass"
+    }
+  },
+  "lab": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "access": {
+      "allow": 4,
+      "deny": 11
+    },
+    "id": {
+      "allow": 1,
+      "deny": 3
+    },
+    "scope": "Hand-authored deterministic contract cases; not external authentication or independent detection benchmark"
+  },
+  "verified_blobs": {
+    "src/authzproof/authn.py": "f516eae35dc00eb61a316680ac9cc168ea422157",
+    "src/authzproof/cli.py": "e7265411333773d0d2228ffc1878c882704030bb",
+    "src/authzproof/contracts.py": "101976f008c860053535d70de9fd5dcf2e8ef461",
+    "src/authzproof/schemas/authn-v1.json": "bf5be53aa7a6dcdb68cedf137184a9176cd4cf05",
+    "scripts/check.py": "9a91ee89e9b393f3e3a6b376cbb14ec75bb1e045",
+    "scripts/wheel_sbom.py": "6e581c8f99bce322410f10d9e7048aa940994ef5",
+    "tests/test_authn.py": "e9534c066b144e7bfebf63236930c1cb53f6ad9a",
+    "examples/authn.json": "7fc35df3587e545c4f3263ef847aa07a7ee3473c"
+  },
+  "network_requests": false,
+  "execution_authorized": false,
+  "cryptographic_verification": false,
+  "actions": "deferred; no workflow edits or manual reruns",
+  "public_release_authorized": false
+}

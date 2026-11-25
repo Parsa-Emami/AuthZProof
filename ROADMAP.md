@@ -121,3 +121,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-06 offline semantic candidate
 
 [Semantic fixtures](docs/SEMANTIC_FIXTURES.md): synthetic BOLA/BFLA/TENANT allow/deny controls, in-memory ownership/role/tenant lab, resource-set and effect-count checks, versioned schema and CLI, deterministic ground-truth accounting. 13 new tests, full reconstructed 157/157 extras and 146 core passes with 11 optional skips. Custom six-case fixture passes. Live transport AZP-05B, independent review, exact final artifacts and hosted acceptance remain blocked; Actions deferred. Next offline candidate: AZP-07 synthetic OAuth2/OIDC contract and lifecycle verification without actual issuer credentials or network execution.
+
+## AZP-07 offline authentication candidate
+
+[Authentication contracts](docs/AUTHN_CONTRACTS.md): synthetic personas, access/ID purpose separation, issuer/audience/subject/scope/nonce checks, virtual time and revocation/replacement fixture simulation, claim-value omission, versioned schema and CLI. Built-in 19/19 cases and 14 new test methods pass; full reconstructed extras 171/171, core 159 pass/12 optional skips. Real JWT/issuer, independent review, final artifacts and hosted acceptance remain outstanding. Next offline phase AZP-08: property-level and replay/idempotency simulation, without external state mutation.

@@ -60,3 +60,7 @@
 ### AZP-06 synthetic semantic fixtures
 - Add bounded versioned synthetic fixture evaluation, fixed and fault-seeded in-memory ownership/role/tenant lab, resource and effect-count checks, reason codes, control coverage and case-level ground-truth accounting.
 - Add semantic CLI/schema and example, packaging completeness checks and 13 tests. Local full extras 157/157; core 146 passed with 11 optional skips. No live execution, independent acceptance or public release.
+
+### AZP-07 synthetic authentication contracts
+- Add bounded synthetic claim metadata evaluator, access/ID token-purpose checks, virtual lifetime/revocation/replacement scenarios, deterministic control coverage, redacted claim values, CLI and v1 schema.
+- Add 19 built-in cases, four-case example and 14 tests; local reconstructed full extras 171/171, core 159 pass/12 optional skips. No real token verification or issuer, network execution or independent acceptance.
