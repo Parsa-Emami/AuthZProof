@@ -56,3 +56,5 @@ AZP-06: `semantic.py` implements a separate v1 synthetic semantic fixture evalua
 AZP-07: `authn.py` evaluates separate versioned synthetic authentication metadata and persona/case expectations; `authn --lab` or `--fixture` and `schema authn` expose the offline module. Reuses bounded input and synthetic ID/integer helpers; no external dependency or actual authn protocol. Results contain case-level decisions and fixed reasons, no claim values. See AUTHN_CONTRACTS.md.
 
 AZP-08: mutation.py adds a separate v1 synthetic fixture evaluator with one in-memory state and actor-scoped key cache per case. Ordered read/write steps compare status, visible/changed fields, complete post-state and cumulative revisions/effects. No transport or storage; CLI mutation selects fixed/fault-seeded built-in lab or custom fixed-model fixture. See MUTATION_FIXTURES.md.
+
+AZP-09: orchestration.py exposes SDK contract v1 for three closed synthetic adapters. Jobs are independent and serial; normalized case/reason records feed deterministic evidence aggregation and checked baseline comparison. No dynamic adapters, live transport or cross-engine state. See ORCHESTRATION.md.

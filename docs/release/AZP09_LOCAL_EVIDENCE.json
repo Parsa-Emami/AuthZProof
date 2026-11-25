@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "phase": "AZP-09",
+  "baseline_commit": "091955fe1e0f5727c69a5746ce990ff48d67afd6",
+  "baseline_tree": "0a3c7667dd7e4fdfbf5244b7a5435881a52e971b",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux"
+  },
+  "scope": "Focused reconstructed local files, exact inherited runtime blob identities; not a full remote clone",
+  "verified_blobs": {
+    "src/authzproof/input.py": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad",
+    "src/authzproof/semantic.py": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd",
+    "src/authzproof/authn.py": "f516eae35dc00eb61a316680ac9cc168ea422157",
+    "src/authzproof/mutation.py": "41c23bfd2c61a8a741fe3f54425920456ab8000f",
+    "src/authzproof/orchestration.py": "c2741e820f66fd190febc235efb2a1dc06c7a866",
+    "src/authzproof/schemas/orchestration-v1.json": "a5bc5c68325531f6297426159e26eee491f814fb",
+    "tests/test_orchestration.py": "0d34358251ac7e1cf99645369f472f749dfb149b",
+    "tests/test_orchestration_cli.py": "82a20b2762d1afe691e324501af7820fe5e05d2e"
+  },
+  "tests": {
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "run": 33,
+    "passed": 33,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new": 16,
+    "inherited_mutation": 17,
+    "standalone_module_cli": "pass",
+    "schema": "pass",
+    "full_main_cli": "not run",
+    "full_project_suite": "not run",
+    "final_artifacts": "not built"
+  },
+  "lab": {
+    "fixed": {
+      "jobs": 3,
+      "cases": 36,
+      "passed": 36,
+      "failed": 0,
+      "findings": 0,
+      "run_id": "ab5b34bb33708f4f830cfbb9d3f9ff339afa87be5a8967f7190c3b69cd3f2398",
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e"
+    },
+    "vulnerable": {
+      "jobs": 3,
+      "cases": 36,
+      "passed": 28,
+      "failed": 8,
+      "findings": 20,
+      "run_id": "9517e5db11b35be95f76dc22ee49f03f83f26e21077f1977f7b9c8280701d356",
+      "evidence_sha256": "2f0cfeb548d66a7872a562e6262c5469657c2571247b78967cfd4e2314c4b870"
+    },
+    "comparison": {
+      "regression_candidates": 8,
+      "changed_inputs": 2,
+      "same_inputs": false,
+      "reverse_improvements": 8
+    }
+  },
+  "network_requests": false,
+  "execution_authorized": false,
+  "public_release_authorized": false,
+  "actions": "deferred; no workflow changes or manual reruns"
+}

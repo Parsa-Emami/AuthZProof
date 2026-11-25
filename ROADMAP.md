@@ -129,3 +129,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-08 offline mutation candidate
 
 [Mutation fixtures](docs/MUTATION_FIXTURES.md): bounded synthetic state and read/write policies, explicit synthetic mutation consent, full-state and effect assertions, atomic rejection, actor-scoped idempotency, stale-revision schedules and fixed/fault-seeded corpus. 17 focused tests pass, 7 cases/19 steps in the fixed lab and 4/4 seeded fault cases detected. CLI/schema/packaging integration and three CLI tests added, full integration not yet executed. Live transport, independent/hosted acceptance and public release remain gated. Next offline candidate: AZP-09 orchestration and sanitized evidence aggregation.
+
+## AZP-09 offline orchestration candidate
+
+[Orchestration](docs/ORCHESTRATION.md): three allowlisted synthetic domain adapters, versioned manifest/SDK, deterministic input/case/finding IDs, redacted aggregation, coverage gates, integrity validation and baseline comparison. 16 new plus 17 inherited mutation tests pass locally; fixed 36/36, faulty eight failed cases and 20 deduplicated findings. Primary CLI/full-suite, earlier status/transport/matrix/scope integration, independent acceptance and release gates pending. Next offline phase AZP-10 reporting.

@@ -15,6 +15,7 @@ from .fixture_transport import FixtureError, simulate
 from .semantic import evaluate as evaluate_semantic, lab as semantic_lab
 from .authn import evaluate as evaluate_authn, lab as authn_lab
 from .mutation import evaluate as evaluate_mutation, lab as mutation_lab
+from .orchestration import configure_parser as configure_orchestration, execute as execute_orchestration
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -27,7 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
-    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation"))
+    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation", "orchestration"))
+    orchestration = commands.add_parser("orchestration", help="aggregate synthetic checks and compare evidence offline")
+    configure_orchestration(orchestration)
     mutation = commands.add_parser("mutation", help="check synthetic field access and replay schedules offline")
     mutation_source = mutation.add_mutually_exclusive_group(required=True)
     mutation_source.add_argument("--lab", choices=("fixed", "vulnerable"))
@@ -79,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "schema":
             print(json.dumps(schema_document(args.kind), indent=2))
             return 0
+        if args.command == "orchestration":
+            return execute_orchestration(args)
         if args.command == "mutation":
             result = mutation_lab(args.lab) if args.lab else evaluate_mutation(read_json(args.fixture))
             print(json.dumps(result, indent=2))

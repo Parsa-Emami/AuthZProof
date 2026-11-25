@@ -76,3 +76,7 @@ Offline synthetic portion of AZP-07.01–02 implemented: persona and metadata co
 ## AZP-08 checkpoint
 
 Offline synthetic scope of AZP-08.01–02 implemented: property read/write controls, full state/effect checks, explicit synthetic consent, reset per case, actor-scoped replay and stale revision schedule. 17 focused tests pass; 3 CLI integration tests added but unexecuted. See MUTATION_FIXTURES.md. Real property observations, external consent/rollback and concurrent race evidence remain outstanding. Next offline phase AZP-09.
+
+## AZP-09 checkpoint
+
+Offline three-domain-engine portion of AZP-09.01–02 implemented: serial orchestration, versioned SDK/manifest, deterministic case and finding identities, evidence normalization/verification, scope-aware comparison, declared control gates. 33 focused/inherited tests pass; 36 fixed cases and eight seeded failure cases detected. See ORCHESTRATION.md. Primary CLI/full-suite, other existing engine adapters, independent SDK compatibility and hosted acceptance remain pending. Next offline phase AZP-10.

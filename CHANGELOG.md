@@ -68,3 +68,7 @@
 ### AZP-08 synthetic property and replay fixtures
 - Add bounded offline read/write model, explicit synthetic consent, full post-state assertions, atomic rejected writes, actor-scoped idempotency and stale revision checks.
 - Add schema, CLI, custom fixture and packaging checks; 17 focused tests passed, three CLI tests added but not executed locally. Seven built-in cases, nineteen steps, four seeded fault cases detected. No actual mutation or concurrent API test.
+
+### AZP-09 synthetic orchestration and evidence
+- Add allowlisted three-engine SDK/manifest orchestration, deterministic input identity, case/reason aggregation, evidence integrity checks and baseline diff with changed-input/removal gating.
+- Add schema, standalone CLI, primary CLI wiring, example and packaging smoke checks; 16 new and 17 inherited mutation tests passed locally. Main CLI/full project check pending. No signed evidence, live execution or public release.
