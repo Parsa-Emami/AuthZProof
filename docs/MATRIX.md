@@ -28,3 +28,12 @@ Report mode returns 1 for conflicts or incomplete expectations/controls when --r
 2 MiB JSON input, 64 depth, 500 actors/resources/rules/operation scopes each, 5,000 relations, 32 attributes/scopes, 10,000 candidate rows, 1,000,000 rule evaluations. Output policies must fit the existing 2 MiB input budget. Schema checks structure; runtime also checks referential integrity, unique IDs, budgets, model requirements and integer status encoding. No real credentials, traffic, PII or customer schemas.
 
 Tests cover golden counts, RBAC/ABAC/ReBAC, scopes/ownership, deterministic IDs, policy mutations, contradictions, unknowns, omitted operations, budgets, schema, CLI and v1 policy verification roundtrip. Full suite and hosted CI acceptance pending. Maintain MIT/free/self-hosted commitment and public release gates in PUBLIC_RELEASE_PLAN.md.
+
+## Targeted local evidence (2026-11-25)
+
+Linux, Python 3.13.5. Eleven targeted unittest harness checks passed (golden counts, role/attribute/scope/direct relation matching, ownership, stable ordering, mutation digest, conflict rejection, partial export, unknown handling, excluded operations, invalid input and candidate budget). The exact matrix module and synthetic fixture were reconstructed locally and checked with git hash-object against GitHub:
+
+- matrix.py: 33421afb3ad7b4bfac13d9c3b8aa7d4d491d61f1
+- matrix.json: 970db2bc0962d4f79cab589bd6a4b9bcb285c3c0
+
+The harness used copied relevant inherited validation functions and an explicit operation registry from the synthetic spec, not a full clean clone or the repository test suite. The matrix module compiled successfully. Repository CLI integration, bundled schema validation, full regression suite, packaged install and hosted checks are not certified by this harness. Retain candidate status until the exact SHA passes full CI and prior phase gates.

@@ -72,7 +72,7 @@ Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation 
 
 ## AZP-03 implementation candidate
 
-A bounded, offline v1 authorization expectation matrix with explicit RBAC/ABAC/direct ReBAC predicates, actor/resource/scope/tenant/ownership bindings, positive/negative planned controls, unknown/conflict reporting, stable IDs, expectation digest and guarded policy export is implemented on a stacked candidate branch. See [matrix contract](docs/MATRIX.md). No automatic permission inference, network execution or verified security coverage. Acceptance remains pending full-suite and hosted checks.
+A bounded, offline v1 authorization expectation matrix with explicit RBAC/ABAC/direct ReBAC predicates, actor/resource/scope/tenant/ownership bindings, positive/negative planned controls, unknown/conflict reporting, stable IDs, expectation digest and guarded policy export is implemented on a stacked candidate branch. See [matrix contract](docs/MATRIX.md). No automatic permission inference, network execution or verified security coverage. Eleven targeted local harness checks passed with matrix and fixture Git blob hashes verified (see MATRIX.md); acceptance remains pending full-suite and hosted checks.
 
 ## 5. Next implementation batch
 
