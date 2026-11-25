@@ -28,6 +28,8 @@ AZP-03 adds an offline matrix compiler: explicit synthetic declarations and oper
 
 AZP-04 adds an offline preflight that binds the matrix/registry to a reviewed manifest and restricts local synthetic scope. It emits no execution permit and performs no network activity. See [SCOPE_GATE.md](SCOPE_GATE.md) for trust boundaries and future transport requirements.
 
+AZP-05A adds a separate offline synthetic fixture simulator with bounded virtual timing and fault outcomes. It has no HTTP transport, credential handling or permission to execute. See [FIXTURE_TRANSPORT.md](FIXTURE_TRANSPORT.md). The network-dependent AZP-05B remains blocked by prior acceptance and independent review.
+
 ## Target v1.0 architecture (NOT IMPLEMENTED)
 
 ```mermaid
