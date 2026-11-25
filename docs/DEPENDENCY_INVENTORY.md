@@ -22,3 +22,7 @@ Python 3.13.5, setuptools 82.0.1, pip 25.1.1. Full test environment: PyYAML 6.0.
 ## Offline resolved inventory
 
 See [observed Linux dependency metadata and license-file hashes](release/LOCAL_DEPENDENCY_EVIDENCE.json) and OFFLINE_ACCEPTANCE.md. Optional test tooling now includes packaging>=24,<27 for marker/version checks. No core dependency. Installed Python 3.13.5 test closure: seven packages; build roots: three. Vendor/native, cross-platform, provenance, official SBOM validation and current advisories remain outstanding.
+
+## Toolchain advisory follow-up
+
+See OFFLINE_BUILD_AND_QA.md for three verified advisory findings applicable to observed pip 25.1.1 and setuptools 82.0.1. No patches or comprehensive advisory clearance claimed. Build staging and exact artifact source checks are additional controls, not a substitute for reviewed updated tooling.

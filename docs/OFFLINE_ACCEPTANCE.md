@@ -21,3 +21,7 @@ Six new inventory tests passed. Full reconstructed Linux suite: 140 tests, zero 
 ## Remaining tasks
 
 Full exact-SHA clean checkout, complete sdist and rebuilt wheel; official CycloneDX validation, resolved vendor/native/CI graph and current advisories; owner rights and commit-email review; independent Windows/macOS and security review. Actions diagnosis and required checks explicitly deferred. PR stack and protection remain blocked until accepted; do not mark public alpha approved.
+
+## Build and QA follow-up
+
+See OFFLINE_BUILD_AND_QA.md and release/OFFLINE_BUILD_EVIDENCE.json. Core-only rerun now completed, 134 passes/10 optional skips; full extras 144/144. The new exact-tree build tool passed synthetic end-to-end reproducibility checks, and updated baseline Wheel inputs and fresh offline Linux install were verified. Full remote sdist and final SHA still pending. Targeted upstream advisory review identifies open pip/setuptools toolchain findings; no comprehensive CVE clearance or official CycloneDX validation. Actions remains deferred.

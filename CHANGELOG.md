@@ -52,3 +52,7 @@
 ### Offline acceptance
 - Add offline resolved dependency and license-file evidence with optional packaging test tool, six new tests, and recorded environment inventory. Full reconstructed extras suite 140/140 passed; core-only rerun interrupted.
 - Screen accessible issue/PR/comment text and classify commit email metadata without exposing addresses. Independent privacy/IP review and final acceptance remain pending; Actions deferred.
+
+### Offline build and QA
+- Add trusted exact-tree candidate builder, allowlisted staging, canonical source archive metadata, repeated build hash comparisons and four tests. Both reconstructed check commands pass (144 full extras, 134 core passes and ten optional skips).
+- Record actual local wheel install and synthetic reproducible sdist integration, targeted pip/setuptools advisory findings and independent platform runbook. Final remote artifacts, comprehensive advisory/official SBOM validation and independent acceptance remain open.

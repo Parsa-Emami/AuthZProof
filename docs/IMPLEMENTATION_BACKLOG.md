@@ -60,3 +60,7 @@ See Q2_H_ACCEPTANCE.md for Q2-H01–09. Actual local full-suite and core wheel i
 ## Alpha gate checkpoint
 
 See ALPHA_RELEASE_GATE.md. Added exact candidate evidence validator, distribution source checker, 21 focused tests and complete six-pattern screening of the enumerated branch-reachable file blobs. Current release state NO-GO; prioritize independent acceptance and infrastructure, not more feature phases.
+
+## Offline build and QA checkpoint
+
+See OFFLINE_BUILD_AND_QA.md. Trusted exact-tree build helper, canonical sdist, four new tests, synthetic integration and targeted advisory review completed. Obtain complete clean clone and patched/reviewed build tools; run full artifact/SBOM/advisory and independent OS checks, owner signoff and deferred CI before publication.

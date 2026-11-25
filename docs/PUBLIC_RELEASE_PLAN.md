@@ -28,3 +28,5 @@ Q2-H checkpoint: see Q2_H_ACCEPTANCE.md. Local 113-test full-extras pass, core-o
 Use ALPHA_RELEASE_GATE.md and scripts/alpha_gate.py for the fifteen private exact-SHA evidence slots; scripts/distribution_check.py binds selected artifact source files to the trusted Git commit. These are structural validators, never an approval or publication mechanism. No visibility change until owner and reviewers verify the evidence and repository controls.
 
 Offline acceptance: see OFFLINE_ACCEPTANCE.md and release/LOCAL_DEPENDENCY_EVIDENCE.json. Local observed dependency/notice inventory and preliminary remote text screen only. Commit-email review, owner IP signoff, exact-SHA artifacts and independent acceptance remain required; Actions work deferred.
+
+Offline build tooling and independent platform runbook: OFFLINE_BUILD_AND_QA.md. Local synthetic wheel/sdist reproducibility verified; baseline package Wheel install checked; final full-remote artifacts, current toolchain advisory clearance and official SBOM validation still pending. No publication.

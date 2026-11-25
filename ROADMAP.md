@@ -113,3 +113,7 @@ See [alpha release gate](docs/ALPHA_RELEASE_GATE.md). Fifteen exact-SHA evidence
 ## Offline acceptance checkpoint
 
 See [offline acceptance](docs/OFFLINE_ACCEPTANCE.md): local resolved dependency and license evidence, six new tests, full-extras 140/140 on reconstructed files, remote text pattern screening, and commit metadata privacy review item. Actions deferred; final artifacts, independent checks, rights and CI still open.
+
+## Offline build and QA checkpoint
+
+See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree candidate builder, canonical sdist and repeated artifact verification implemented; 144 local full-extras tests pass, core 134 passes with ten expected skips. Synthetic full build has reproducible wheel and normalized sdist; actual baseline package inputs and fresh Linux wheel install checked. Three known toolchain advisory findings remain open; full remote final artifacts, official SBOM validation, independent platform/rights reviews and deferred Actions remain NO-GO.
