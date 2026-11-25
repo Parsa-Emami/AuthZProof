@@ -62,3 +62,7 @@ Use the [reporting guide](docs/REPORTING.md) to save evidence and export reports
 AZP-14 focused reconstructed Linux/CPython 3.13.5 run: 106 tests passed, including eight new developer-launcher tests. This is not a complete Git checkout or full integrated acceptance. Windows/macOS, Python 3.11, final installed artifacts, real dependency locks, independent security/privacy/IP and official SBOM/consumer validation remain open. GitHub Actions remediation is deferred, PRs remain unmerged and release is NO-GO. Historical checkpoints are retained in the phase documents and changelog; do not combine test counts across checkpoints as a current passing suite.
 
 Use only invented fixture data. Never share credentials, private API definitions, proprietary code or raw audit evidence in public reports. A passing test is not security certification.
+
+## AZP-15 final acceptance checkpoint
+
+[Final acceptance](docs/FINAL_ACCEPTANCE.md) is NO-GO. A 145-file remote baseline tree identity was reconstructed and checked; 22 local source/test files matched, 123 remain absent locally. 117 focused full-extras tests passed; core-only 91 passed and 26 optional skips. Current source text pattern screen found no matches in 145 baseline files, not a comprehensive audit. Full clone, exact merged-SHA regression and artifacts, patched toolchain, independent reviews and deferred Actions remain outstanding. No publication.

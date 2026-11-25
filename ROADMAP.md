@@ -153,3 +153,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-14 portability checkpoint
 
 [Portability](docs/PORTABILITY.md): dependency-free developer launcher, UTF-8 and argv/cwd handling, source/verified-install/uninstall runbook, CLI and SDK references, troubleshooting and ADR. 106 focused reconstructed Linux tests pass (8 new). Actual Windows/macOS and Python 3.11 runs, platform-specific trusted locks, full checkout/primary CLI, final artifacts and release gates remain pending. Next AZP-15 is acceptance and release preparation, not automatic publication; Actions deferred.
+
+## AZP-15 acceptance checkpoint — NO-GO
+
+[Final acceptance](docs/FINAL_ACCEPTANCE.md): add exact Git tree manifest and local snapshot byte verifier, 11 new tests; 117 focused extras pass, core 91 pass/26 optional skips. Baseline 145-file tree identity matches; 22 files locally match and 123 missing. Current file text screen of 145 files has no matches for four pattern groups. Old installed toolchain preflight blocked. Full clone, primary CLI, final artifacts, current full audit, independent platform and security evidence, protected merge and deferred CI remain P0. No alpha/GA release; AZP-16 follows only after actual release acceptance.

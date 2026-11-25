@@ -92,3 +92,7 @@
 ### AZP-14 portability and developer experience
 - Add portable source-mode developer launcher and eight tests; 106 focused/inherited reconstructed Linux tests pass.
 - Consolidate README, installation/uninstallation, platform matrix, CLI/SDK references, troubleshooting, contributor guidance and portability ADR; replace outdated installation guidance with reviewed offline wheelhouse procedure. Full checkout and independent platform acceptance remain pending.
+
+### AZP-15 release acceptance checkpoint
+- Add offline Git tree manifest and local snapshot verifier, with 11 focused tests and independent git write-tree comparison. 117 reconstructed extras tests passed; core-only 91 passed with 26 optional skips.
+- Record actual 145-file baseline tree identity, incomplete 22-file local reconstruction, current-source text screen and explicit NO-GO completion runbook. Old toolchain blocked; no final artifacts, full checkout, independent acceptance, CI changes, merge or publication.

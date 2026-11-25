@@ -59,3 +59,5 @@ AZP-12: 12 focused local tests pass and actual instrumented 36/1,026-case worklo
 AZP-13: 23 focused tests pass; trusted lock/closure/RECORD and bundle bytes checked with synthetic fixtures. Updated build-tool floors and installed preflight; actual old environment blocked. No comprehensive advisory clearance, real vetted locks, final builds, signed provenance, full suite or hosted acceptance. See SUPPLY_CHAIN.md.
 
 AZP-14 focused local run 106/106 (eight new) with source launcher and portability documentation. Actual full clone, Windows/macOS, Python 3.11, reviewed locks and final artifacts unverified. No quality score or release approval. See PORTABILITY.md.
+
+AZP-15 evidence: complete remote baseline tree manifest identity, local snapshot incomplete (22/145), 117 focused extras pass and 91 core passes/26 optional skips. Current file text screen with four pattern groups returns zero matches, not comprehensive audit. Installed toolchain preflight blocked; all final acceptance blockers remain recorded in FINAL_ACCEPTANCE.md. No measured quality score or release approval.

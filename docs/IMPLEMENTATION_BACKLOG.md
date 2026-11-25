@@ -100,3 +100,7 @@ Offline supply-chain candidate implemented: trusted SHA-256 lock and wheelhouse 
 ## AZP-14 checkpoint
 
 Portable developer launcher and guides implemented; eight new tests and 98 inherited tests pass locally. README and contributor/install docs aligned with AZP-13. Complete checkout, actual platform-specific locks, Windows/macOS/Python 3.11, final artifacts, complete regression, independent reviews and deferred CI remain open. See PORTABILITY.md. Next AZP-15 acceptance; no automatic public release.
+
+## AZP-15 checkpoint
+
+See FINAL_ACCEPTANCE.md for all 15 tasks and closure criteria. Snapshot verifier/manifest implemented and tested, remote baseline inventory verified, 117 focused tests pass, core 91 pass/26 skips, current-source pattern screen completed. Local snapshot incomplete (22/145), build preflight blocked, final artifacts/complete regression/independent reviews/CI and merge remain open. NO-GO; finish acceptance, not additional feature development.

@@ -30,3 +30,5 @@ Use ALPHA_RELEASE_GATE.md and scripts/alpha_gate.py for the fifteen private exac
 Offline acceptance: see OFFLINE_ACCEPTANCE.md and release/LOCAL_DEPENDENCY_EVIDENCE.json. Local observed dependency/notice inventory and preliminary remote text screen only. Commit-email review, owner IP signoff, exact-SHA artifacts and independent acceptance remain required; Actions work deferred.
 
 Offline build tooling and independent platform runbook: OFFLINE_BUILD_AND_QA.md. Local synthetic wheel/sdist reproducibility verified; baseline package Wheel install checked; final full-remote artifacts, current toolchain advisory clearance and official SBOM validation still pending. No publication.
+
+AZP-15 current decision: NO-GO. See FINAL_ACCEPTANCE.md for verified baseline inventory, focused test results, build blocker, exact ordered acceptance and explicit owner approval gate. No visibility change, tag or release.

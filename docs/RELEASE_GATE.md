@@ -22,3 +22,5 @@ Create `docs/release/EVIDENCE.md` in AZP-13, recording for each gate: reviewer, 
 | G14 | Independent tester reproduces authorized lab proof from clean clone and validates release artifacts without private credentials | NOT ASSESSED |
 
 **No-Go rule:** any missing mandatory evidence = release blocked; a GitHub Actions green check for v0.1.0 does not satisfy G01–G14. Public repository visibility does not equal GA production readiness.
+
+AZP-15 [final acceptance checkpoint](FINAL_ACCEPTANCE.md) explicitly remains NO-GO for both offline alpha and GA. The developed synthetic modules, local dashboard and reports are not active security-scanner evidence. Do not mark G01–G14 passed based on partial local tests, snapshot inventory or pattern screening. Live executor and actual concurrency/tenant isolation proof remain unaccepted.

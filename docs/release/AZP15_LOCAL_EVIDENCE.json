@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "phase": "AZP-15",
+  "baseline_commit": "48bd3a7eb53d08244da49622ab9fa6b67f8bed97",
+  "baseline_tree": "ae5b67cd72d5d4035d1d1c2e933856726d0a6a0e",
+  "date": "2026-11-25",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "git": "2.47.3",
+    "pip": "25.1.1",
+    "setuptools": "82.0.1",
+    "packaging": "25.0",
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "snapshot": {
+    "remote_tree_entries": 145,
+    "remote_tree_truncated": false,
+    "recomputed_git_tree": "ae5b67cd72d5d4035d1d1c2e933856726d0a6a0e",
+    "tree_manifest_verified": true,
+    "local_files_matching": 22,
+    "local_files_missing": 123,
+    "local_changed": 0,
+    "local_extra": 0,
+    "local_unsafe": 0,
+    "complete_snapshot": false,
+    "scope": "File bytes in the local partial reconstruction only; commit/tree association observed via authenticated GitHub connector; not an exact local clone or history verification"
+  },
+  "tested_new_blobs": {
+    "scripts/snapshot_verify.py": "e6875339914c7f34a95bb88ce5277a16b8c0376e",
+    "tests/test_snapshot_verify.py": "01d9d35de4cb26180bb97422d6871eec2d450cfe"
+  },
+  "tests": {
+    "scope": "22 exact inherited local files plus 2 new files; not entire project",
+    "new": 11,
+    "inherited": 106,
+    "full_extras": {
+      "run": 117,
+      "passed": 117,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 30.196
+    },
+    "core_only": {
+      "run": 117,
+      "passed": 91,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 26,
+      "duration_seconds": 2.137,
+      "environment": "separate venv without pip or optional dependencies"
+    },
+    "full_checkout": "not run",
+    "primary_cli": "not run",
+    "other_operating_systems": "not run"
+  },
+  "screen": {
+    "scope": "All 145 current baseline text blobs returned via connector, not raw bytes or full history; excludes new commit and non-file surfaces",
+    "read": 145,
+    "failed": 0,
+    "pattern_groups": [
+      "private key marker",
+      "GitHub/AWS token",
+      "JWT-like string",
+      "credential URI"
+    ],
+    "matches": 0,
+    "independent_review": false
+  },
+  "repository": {
+    "main": "45c057101509d1d2bde3f1b098fbb7233cb6a261",
+    "main_protected": false,
+    "open_prs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "stack_merge_order": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "actions": "deferred; no settings or workflow changes",
+    "release": "no authorization or publication"
+  },
+  "build": {
+    "toolchain_preflight": "blocked: toolchain_below_security_floor",
+    "final_wheel": "not built",
+    "final_sdist": "not built",
+    "approved_wheelhouse": "not provisioned",
+    "reproducible_final_build": "not run",
+    "formal_sbom": "not validated",
+    "signed_provenance": "not obtained",
+    "comprehensive_advisory_clearance": false
+  },
+  "alpha": {
+    "decision": "no_go",
+    "public_release_authorized": false,
+    "independent_gate_evidence": "not obtained for final commit"
+  },
+  "ga": {
+    "decision": "no_go",
+    "live_transport": "not accepted"
+  },
+  "public_release_authorized": false
+}
