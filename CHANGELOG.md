@@ -7,6 +7,11 @@
 - Stdlib unit/CLI tests and GitHub Actions verification matrix.
 - Public OSS roadmap, security/privacy threat model, project architecture, community documentation and release Go/No-Go gates.
 
+### AZP-02 candidate
+- Bundled v1 policy/observation JSON Schemas, deterministic canonical migration and typed diagnostics.
+- OpenAPI 3.0/3.1 JSON, restricted optional YAML, local pointer validation, server declaration provenance and CLI inspect/schema/migrate.
+- Public distribution checklist for MIT source, anonymous clone, license/history review and reproducible release evidence. Acceptance pending.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.

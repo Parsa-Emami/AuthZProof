@@ -9,8 +9,9 @@ import re
 from typing import Any
 
 from .input import InputError, MAX_BYTES, exact_fields, read_json
+from .contracts import require_version
+from .openapi import operations_from_spec
 
-METHODS = frozenset({"get", "put", "post", "delete", "patch", "head", "options", "trace"})
 IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
 TEST_TYPES = frozenset({"AUTHN", "BOLA", "BFLA", "SCOPE", "TENANT", "MASS_ASSIGNMENT", "REPLAY", "OTHER"})
 MAX_CASES = 10000
@@ -27,35 +28,9 @@ def _tenant(value: Any, label: str) -> str:
     return _identifier(value, label)
 
 
-def operations_from_spec(spec: dict[str, Any]) -> dict[str, dict[str, str]]:
-    version = spec.get("openapi")
-    if not isinstance(version, str) or not version.startswith("3.1."):
-        raise InputError("OpenAPI JSON 3.1.x is required for the v0.1 offline CLI")
-    paths = spec.get("paths")
-    if not isinstance(paths, dict) or not paths:
-        raise InputError("OpenAPI 'paths' must be a nonempty object")
-    operations: dict[str, dict[str, str]] = {}
-    for path, path_item in paths.items():
-        if not isinstance(path, str) or not path.startswith("/") or not isinstance(path_item, dict):
-            raise InputError("Each OpenAPI path must begin with '/' and map to an object")
-        for method, entry in path_item.items():
-            if method not in METHODS:
-                continue
-            if not isinstance(entry, dict):
-                raise InputError(f"Operation {method.upper()} {path} must be an object")
-            operation_id = _identifier(entry.get("operationId"), "operationId")
-            if operation_id in operations:
-                raise InputError(f"Duplicate OpenAPI operationId: {operation_id}")
-            operations[operation_id] = {"method": method.upper(), "path": path}
-    if not operations:
-        raise InputError("No operations with operationId found")
-    return operations
-
-
 def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
     exact_fields(policy, {"version", "cases"}, "policy")
-    if policy.get("version") != "1":
-        raise InputError("Policy version must equal '1'")
+    require_version(policy, "policy")
     cases = policy.get("cases")
     if not isinstance(cases, list) or not 1 <= len(cases) <= MAX_CASES:
         raise InputError(f"Policy 'cases' must contain 1 to {MAX_CASES} entries")
@@ -94,13 +69,12 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
             "target_tenant_id": target_tenant, "allowed": allowed,
             "expected_status": expected,
         })
-    return checked
+    return sorted(checked, key=lambda case: case['id'])
 
 
 def validate_observations(data: dict[str, Any], cases: list[dict[str, Any]]) -> dict[str, int]:
     exact_fields(data, {"version", "observations"}, "observations document")
-    if data.get("version") != "1":
-        raise InputError("Observations version must equal '1'")
+    require_version(data, "observations")
     rows = data.get("observations")
     if not isinstance(rows, list) or len(rows) > MAX_CASES:
         raise InputError("observations must be a list within the maximum case limit")

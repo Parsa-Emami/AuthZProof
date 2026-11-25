@@ -18,8 +18,19 @@ classifiers = [
   "Topic :: Security",
 ]
 
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0.2,<7"]
+test = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5"]
+
+[project.urls]
+Repository = "https://github.com/Parsa-Emami/AuthZProof"
+Issues = "https://github.com/Parsa-Emami/AuthZProof/issues"
+
 [project.scripts]
 authzproof = "authzproof.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+authzproof = ["schemas/*.json"]

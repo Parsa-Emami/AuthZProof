@@ -1,6 +1,6 @@
 # Executable implementation backlog
 
-This supplements ROADMAP.md, not a claim of completed work. All tasks below are pending except the implemented portions of AZP-00-H. Each ID is a reviewable work item; use one phase PR, trace tasks to tests, and record exact SHA/CI evidence. All mandatory acceptance criteria in ROADMAP.md and RELEASE_GATE.md still apply.
+This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are implementation candidates with selected module-level tests passing (see CONTRACTS.md); full acceptance remains pending. Other tasks are pending except the implemented portions of AZP-00-H. Public release work is tracked separately in PUBLIC_RELEASE_PLAN.md. Each ID is a reviewable work item; use one phase PR, trace tasks to tests, and record exact SHA/CI evidence. All mandatory acceptance criteria in ROADMAP.md and RELEASE_GATE.md still apply.
 
 | Phase / task | Deliverable | Acceptance evidence |
 | --- | --- | --- |

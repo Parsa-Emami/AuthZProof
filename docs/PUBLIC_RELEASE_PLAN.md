@@ -1,0 +1,18 @@
+# Public open-source distribution plan
+
+Goal: make AuthZProof source, tests, documentation, schemas and build recipes freely available to everyone on GitHub under MIT; no account, paid API, commercial dependency or cloud runtime required for core use. Repository is currently private. Public preview and stable GA are distinct decisions.
+
+| ID | Phase | Deliverable and gate |
+| --- | --- | --- |
+| OSS-01 | AZP-13 | Audit all tracked files, full reachable Git history, branches, fixtures, release assets, logs and documentation for secrets, PII, employer/customer IP and third-party rights; rotate any exposed credentials and remediate history with explicit owner approval before exposure. |
+| OSS-02 | AZP-13 | Verify SPDX/license and notices for code and transitive dependencies, including optional YAML/test extras, fonts and container images; produce SBOM and license inventory. |
+| OSS-03 | AZP-14 | Reproducible clean-clone and wheel install on Linux/macOS/Windows; test core without optional deps, test full extras, no runtime network calls by default; public-readable installation and contribution docs. |
+| OSS-04 | AZP-14 | Establish verified CI checks, least privilege, pinned reviewed actions, protection/rulesets, dependency updates, vulnerability reporting and secret scanning where available. Reassess free public-repo eligibility after preview conversion. |
+| OSS-05 | AZP-14 | Prepare public preview: clear alpha label, README capabilities and non-claims, sanitized demo, SECURITY/CONTRIBUTING/CODE_OF_CONDUCT, issue templates, known limitations, public docs and owner approval for irreversible visibility effects. Preview requires privacy/rights audit and reproducible core tests, but is not a GA release. |
+| OSS-06 | AZP-14/15 | After owner approval and audit, change GitHub visibility to Public, verify anonymous clone/read in a signed-out session, and verify effective branch controls. Never expose secrets or private work merely to unlock free CI. |
+| OSS-07 | AZP-15 | Publish signed/checksummed tagged RC and release artifacts, then GA only after G01–G14 PASS. PyPI name/ownership and OCI distribution must be verified, not assumed; GitHub release archives remain a free alternative. |
+| OSS-08 | AZP-16 | Publish support matrix, security response policy, release cadence, contributor process, maintenance and reproducible examples. Keep source available without mandatory commercial services. |
+
+## Required evidence
+
+For each gate record date, reviewer, exact commit SHA, commands, sanitized results and residual risks. Review all public claims against passing tests. No fake badges, certifications, download counts or coverage. No secrets, proprietary work or real customer API definitions in public history. No public visibility change or release is performed by AZP-02; this document is an execution plan. An early public alpha preview may precede v1 only when OSS-01/02/03/04/05 are satisfied and owner approves OSS-06. Stable release still requires all mandatory gates.
