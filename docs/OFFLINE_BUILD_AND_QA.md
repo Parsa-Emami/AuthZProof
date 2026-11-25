@@ -57,3 +57,7 @@ Use PowerShell 7+ for utf8NoBOM. Confirm each process exit code and test counts;
 ## Remaining acceptance
 
 Real complete remote source snapshot and final-SHA artifacts; patched/independently reviewed toolchain and full current advisories; formal SBOM schema validation; independent platform and security reviews; owner privacy/IP signoff; protected main and CI when the owner resumes Actions. No merge, public visibility change, tag or release performed.
+
+## Current portability follow-up
+
+The AZP-14 [portability matrix](PORTABILITY.md) and [quickstart](QUICKSTART.md) supersede earlier installation instructions; use AZP-13 reviewed toolchain floors and hash-verified platform-specific locks. Historical artifact results are not acceptance of the current candidate. Full actual clone, patched tools and independent Windows/macOS still required.

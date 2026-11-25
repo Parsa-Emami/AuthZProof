@@ -26,3 +26,6 @@ build/
 
 /.wheel-test/
 /private-audit/
+
+/.venv-core/
+/.venv-extras/

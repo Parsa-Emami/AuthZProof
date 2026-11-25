@@ -88,3 +88,7 @@
 ### AZP-13 supply-chain integrity
 - Add trusted offline wheelhouse lock/closure and RECORD verification plus manifest-bound release bundle byte verification, 23 focused tests.
 - Raise setuptools floor to 84.1.0 and require installed setuptools>=84.1.0/pip>=26.2.0 before candidate build. Actual old toolchain blocked; patched build not executed. Record mutable Actions tags/unhashed install as deferred controls.
+
+### AZP-14 portability and developer experience
+- Add portable source-mode developer launcher and eight tests; 106 focused/inherited reconstructed Linux tests pass.
+- Consolidate README, installation/uninstallation, platform matrix, CLI/SDK references, troubleshooting, contributor guidance and portability ADR; replace outdated installation guidance with reviewed offline wheelhouse procedure. Full checkout and independent platform acceptance remain pending.

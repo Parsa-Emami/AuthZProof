@@ -1,52 +1,65 @@
-# AuthZProof offline quickstart
+# Quickstart — source mode and verified installation
 
-**Pre-alpha, MIT-licensed, currently private.** The examples use synthetic data only. No request is sent; status matches are not security proofs. Commands are for a trusted reviewed checkout, not instructions to acquire access to a private repository without permission.
+Status: pre-alpha; private MIT-licensed source. Use a trusted complete checkout. All example inputs are synthetic. Python 3.11+ is the declared minimum; current focused AZP-14 evidence is Linux CPython 3.13.5 only.
 
-## Requirements
+## Run without installing anything
 
-Python 3.11+, Git. Core runtime has no third-party dependency. Python's standard library is sufficient to run from source. Optional YAML and test extras require separately acquired open-source packages. Build requires setuptools >=77; use an approved wheelhouse for offline packaging.
-
-```sh
-python -m venv .venv
-```
-
-Activate with `source .venv/bin/activate` on Linux/macOS or `.venv\Scripts\Activate.ps1` in PowerShell. Install using `python -m pip install .` from the repo root. This may fetch build dependencies; to run without package acquisition use `PYTHONPATH=src python -m authzproof doctor` (PowerShell: `$env:PYTHONPATH="src"; python -m authzproof doctor`).
-
-## First result
+From the checkout root:
 
 ```sh
-authzproof doctor
-authzproof plan --spec examples/openapi.json --policy examples/policy.json
-authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
-authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-fail.json
-authzproof matrix --spec examples/openapi.json --matrix examples/matrix.json
-authzproof scope --spec examples/openapi.json --matrix examples/matrix.json
-authzproof simulate --spec examples/openapi.json --policy examples/policy.json --fixture examples/transport-pass.json
+python scripts/dev.py doctor
+python scripts/dev.py cli doctor
+python scripts/dev.py cli verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
+python scripts/dev.py cli verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-fail.json
+python scripts/dev.py cli orchestration --lab fixed
+python scripts/dev.py cli orchestration --lab vulnerable
 ```
 
-Expected: passing recorded fixture returns 0, intentionally failing fixture returns 1, invalid contract returns 2. The sample matrix deliberately contains unknown expectations. The scope command only reviews an offline plan, not a permission for execution. Simulation is synthetic; no destination or real tokens are accepted.
+The failing example and vulnerable lab intentionally return 1. Exit 2 indicates invalid input or infrastructure error. The launcher selects the current interpreter, uses the checkout root as cwd, sets UTF-8 and absolute source path, and passes argv without a shell. Use absolute paths for files outside the checkout. No package installation or activation is performed. See [CLI reference](CLI_REFERENCE.md).
 
-## Build, validate and install the core wheel
+## Dedicated virtual environment
+
+Linux/macOS:
 
 ```sh
-python -m pip wheel --no-deps . -w dist
+python3 -m venv .venv
+.venv/bin/python scripts/dev.py doctor
+.venv/bin/python scripts/dev.py check
 ```
 
-Choose the exact generated wheel filename in place of WHEEL below. Never substitute an unrelated artifact. In an offline build environment with a vetted setuptools and wheel installed, use `--no-index --no-build-isolation` as well.
+Windows PowerShell:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe scripts/dev.py doctor
+.\.venv\Scripts\python.exe scripts/dev.py check
+```
+
+Use an installed supported interpreter; replace 3.13 with the target version. No PowerShell activation or execution policy change is necessary. Optional packages are not automatically installed. For extras or build tools, follow [supply-chain verification](SUPPLY_CHAIN.md), with separately vetted wheelhouse and trusted lock digest per scope and platform. Do not fall back to an unverified package index. Build requires reviewed setuptools>=84.1.0 and pip>=26.2.0 under the current policy; newer versions still require advisory review.
+
+## Install a verified candidate wheel
+
+No final release wheel is currently approved. The following is the procedure for a future independently reviewed exact-commit artifact. Run distribution and bundle checks per [supply-chain guide](SUPPLY_CHAIN.md) before installation. In a dedicated clean environment with reviewed pip, create a requirements file with the actual verified version and independently authenticated SHA-256:
+
+```text
+authzproof==0.1.0 --hash=sha256:TRUSTED_WHEEL_SHA256
+```
+
+Replace the placeholder with the actual hash. Place only the reviewed project wheel in a trusted local directory. Use absolute paths and install in an OS-enforced offline environment:
 
 ```sh
-python scripts/wheel_sbom.py dist/WHEEL
-python -m venv .wheel-test
+python -m pip --isolated install --no-index --only-binary=:all: --find-links PATH_TO_VERIFIED_WHEELS --require-hashes --no-deps -r PATH_TO_REQUIREMENTS
+python -m pip check
 ```
 
-Activate the new environment, then run `python -m pip install --no-index --no-deps dist/WHEEL` and `authzproof doctor`, `authzproof schema scope` and the passing verification example. Run the installed CLI outside the source checkout with absolute fixture paths to avoid source shadowing. Preserve exact artifact hash, logs, OS and Python version. Do not publish until independent clean installs and release gates pass.
+Here python must be the dedicated environment's interpreter, not the system interpreter. Use quoted paths containing spaces. From a directory outside the source checkout (and without PYTHONPATH pointing into the checkout), run `python -m authzproof doctor`, `python -m authzproof schema report`, and `python -m authzproof orchestration --lab fixed`. Test the failing variant and absolute fixture paths as well. To uninstall from that same environment, use `python -m pip uninstall authzproof` then verify `python -m pip show authzproof` reports not found; remove the dedicated environment manually if no longer needed. Source-mode use needs no uninstall; stop the dashboard and remove only the checkout if appropriate. Never delete shared system Python or a shared environment.
 
-## Verification and contribution
+## Acceptance and reporting
 
 ```sh
-python scripts/check.py
-python -m pip install -e ".[test]"
-python scripts/check.py --require-extras
+python scripts/dev.py check
+python scripts/dev.py check --require-extras
+python scripts/dev.py acceptance --commit FULL_SHA --require-extras
 ```
 
-See CONTRIBUTING.md, SECURITY.md, Q0_ACCEPTANCE.md, and Q2_PUBLIC_ALPHA.md. Do not share local audit findings, production data, or credentials publicly. This quickstart has not yet been validated as a complete clean-clone installation on all supported platforms.
+The extras run requires vetted optional dependencies and Git. FULL_SHA must be the actual 40-character commit ID. These commands are runbook instructions, not proof of completed tests on every platform. See [portability](PORTABILITY.md), [reporting](REPORTING.md) and [alpha gate](ALPHA_RELEASE_GATE.md).

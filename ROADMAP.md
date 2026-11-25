@@ -149,3 +149,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-13 offline supply-chain candidate
 
 [Supply-chain security](docs/SUPPLY_CHAIN.md): trusted lock/directory verification, target wheel compatibility and closure, strict RECORD hashes, release bundle digests, refreshed advisory floors and installed build preflight. 23 focused tests pass; installed old toolchain rejected. Real reviewed wheelhouse, exact final artifacts, full advisory/SBOM/provenance and independent acceptance remain blocked. Actions pinning deferred. Next AZP-14 portability/documentation and acceptance.
+
+## AZP-14 portability checkpoint
+
+[Portability](docs/PORTABILITY.md): dependency-free developer launcher, UTF-8 and argv/cwd handling, source/verified-install/uninstall runbook, CLI and SDK references, troubleshooting and ADR. 106 focused reconstructed Linux tests pass (8 new). Actual Windows/macOS and Python 3.11 runs, platform-specific trusted locks, full checkout/primary CLI, final artifacts and release gates remain pending. Next AZP-15 is acceptance and release preparation, not automatic publication; Actions deferred.

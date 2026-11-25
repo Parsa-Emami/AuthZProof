@@ -96,3 +96,7 @@ Local performance candidate implemented: fixed 36/1,026-case workloads, child de
 ## AZP-13 checkpoint
 
 Offline supply-chain candidate implemented: trusted SHA-256 lock and wheelhouse closure, strict RECORD/member checks, bundle digest/identity, build version floors and preflight. 23 focused tests pass; old installed toolchain rejected. Full real wheelhouse, current advisory/license/vendor review, final artifacts, SBOM official validation, signed provenance, CI pins and independent acceptance remain pending. See SUPPLY_CHAIN.md. Next AZP-14.
+
+## AZP-14 checkpoint
+
+Portable developer launcher and guides implemented; eight new tests and 98 inherited tests pass locally. README and contributor/install docs aligned with AZP-13. Complete checkout, actual platform-specific locks, Windows/macOS/Python 3.11, final artifacts, complete regression, independent reviews and deferred CI remain open. See PORTABILITY.md. Next AZP-15 acceptance; no automatic public release.
