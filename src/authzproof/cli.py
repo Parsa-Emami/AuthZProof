@@ -76,7 +76,10 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 if args.stop_file is None:
                     raise ScopeError("stop_file_required")
-                result = check_scope(read_json(args.manifest), result, confirm=args.confirm, stop_file=args.stop_file)
+                manifest_path = args.manifest.absolute()
+                result = check_scope(read_json(manifest_path), result, confirm=args.confirm,
+                                     stop_file=args.stop_file,
+                                     manifest_loader=lambda: read_json(manifest_path))
             print(json.dumps(result, indent=2))
             return 0
         if args.command == "matrix":

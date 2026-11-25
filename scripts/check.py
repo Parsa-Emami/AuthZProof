@@ -1,3 +1,4 @@
+import argparse
 import os
 import subprocess
 import sys
@@ -14,10 +15,15 @@ def run(args, expected=0):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run AuthZProof local checks")
+    parser.add_argument("--require-extras", action="store_true")
+    args = parser.parse_args()
     if sys.version_info < (3, 11):
         raise SystemExit("Python 3.11+ required")
     run(["-m", "compileall", "-q", "src"])
-    run(["-m", "unittest", "discover", "-s", "tests", "-v"])
+    if args.require_extras:
+        run(["-c", "import yaml, jsonschema"])
+    run(["scripts/run_tests.py", *(["--require-no-skips"] if args.require_extras else [])])
     run(["-m", "authzproof", "doctor"])
     matrix = ["-m", "authzproof", "matrix", "--spec", "examples/openapi.json", "--matrix", "examples/matrix.json"]
     run(matrix)

@@ -33,3 +33,5 @@ See [RELEASE_GATE.md](RELEASE_GATE.md). A completed test suite does not substitu
 ## AZP-04 offline preflight boundary
 
 The scope manifest digest is not authentication or a signature. Literal loopback is not proof of ownership; require independently authorized isolated fixtures. No network operation is possible through the scope command. Stop-file and expiry checks cover simulated case boundaries only; real peer verification, proxy/redirect refusal, in-flight cancellation, atomic budgets and revocation must be enforced separately before any live transport. See SCOPE_GATE.md.
+
+Q1 preliminary review adds manifest drift/reload checks, backwards clock rejection and stop-directory identity checks during offline simulation. Local state races remain possible; no atomicity or runtime transport guarantee. See Q1_SAFETY_REVIEW.md.

@@ -44,3 +44,7 @@ Every task must have a reviewed change, reproducible positive and negative tests
 ## Q0 acceptance checkpoint
 
 See [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md) for Q0-01–09, evidence, commands and blocked items. Seven targeted tests of the new harness passed; full-suite and hosted acceptance remain unverified.
+
+## Q1 preliminary review checkpoint
+
+Track Q1-F01–F03 and Q0-F01 in Q1_SAFETY_REVIEW.md. Twenty-six focused tests pass; full independent acceptance is pending. AZP-05B remains blocked.

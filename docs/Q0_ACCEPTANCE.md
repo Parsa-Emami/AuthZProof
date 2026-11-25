@@ -44,3 +44,7 @@ Executed seven unittest methods against temporary synthetic Git repositories on 
 3. Review #4 first; merge only with valid evidence, retarget #5 to main and repeat through #8 and Q0. Review #1/#2 individually; pin verified action SHAs and re-run checks. Do not force merge or rewrite shared history.
 4. Verify actual branch rules and status contexts after enabling eligible controls. If private-plan limitations block controls, resolve before accepting contributions or document the owner-approved, audited public alpha transition and enforce protection immediately after.
 5. Q0 is accepted only when full independent tests and hosted checks pass, dependency PRs are resolved, stack is merged, and effective repository controls are verified. Q1 and live transport remain blocked. Q2 public alpha requires its own history/IP/privacy/license review.
+
+## Q0 follow-up
+
+Run [45574932324](https://github.com/Parsa-Emami/AuthZProof/actions/runs/45574932324) on 4a7a3a4 also completed failure; all four jobs steps=null. Root cause unverified. The strict full-extras path now passes --require-extras to scripts/check.py and requires no skips in the test runner. The new runner emits actual counts and rejects an empty test suite. Four isolated runner tests passed; see Q1_SAFETY_REVIEW.md. This does not resolve the hosted runner failure or certify the entire suite. Q0 remains blocked.

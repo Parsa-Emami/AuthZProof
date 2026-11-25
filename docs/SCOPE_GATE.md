@@ -25,3 +25,7 @@ Fifteen targeted tests executed on Python 3.13.5/Linux: origin allowlist, route 
 Before AZP-05 can send any request, require an independent review and green CI, immutable validated request bindings with actual peer checks, no proxy/redirect/DNS path, TLS verification, runtime budget reservation, cancellation and a separately isolated lab integration suite. Keep network unavailable until those controls pass.
 
 Three additional CLI integration test methods cover review/confirmation, drift/stop refusal, and bundled schema (with optional Draft 2020-12 validation). They are defined but not executed in the isolated module harness. The root local-scope.json and STOP are gitignored for convenience; this is not a guarantee against committing other sensitive local files. The exact stop-file path is an operator-supplied local control, not part of the manifest digest; a future live runner must bind that control and enforce it at runtime.
+
+## Q1 preliminary hardening
+
+The CLI reloads the manifest at review/case/final boundaries and denies any canonical digest drift or reload failure; wall-clock reversal and stop-file parent identity changes also deny. These supersede the earlier load-only revocation description for CLI use. Direct callers without a loader still only have in-memory consistency checks. See Q1_SAFETY_REVIEW.md for tested boundaries and remaining race/portability limitations. No execution permit or independent certification.

@@ -90,6 +90,10 @@ See [weighted quality roadmap](docs/QUALITY_ROADMAP.md) for 12 evidence dimensio
 
 See [Q0 evidence and acceptance runbook](docs/Q0_ACCEPTANCE.md). Exact committed-tree archive verification, fail-closed local report and unified CI entry point implemented; seven focused synthetic harness tests passed. Full private repository test run, runner diagnosis, stack merge, dependency updates and protection remain blocked. Do not advance to live execution or claim full acceptance.
 
+## Q0 follow-up and preliminary Q1 review
+
+Q0 hosted run 45574932324 failed with null steps. Full-extras check now rejects skipped tests and reports actual test counts. Preliminary maintainer review hardens scope reloading, clock rollback and stop-directory identity. See [Q1 review](docs/Q1_SAFETY_REVIEW.md). Twenty-six focused tests passed, not the full suite. Independent review, Q0 acceptance and public alpha gates are still outstanding; live execution remains disabled.
+
 ## 5. Next implementation batch
 
 **Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

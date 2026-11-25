@@ -27,6 +27,9 @@
 ### Q0 acceptance candidate
 - Add verified Git snapshot acceptance tool, seven focused tests, unified hosted checks and explicit blocker/merge runbook. Full repository and hosted acceptance remain blocked.
 
+### Q0/Q1 follow-up
+- Add strict full-extras test count/skip reporting, manifest consistency reloads, clock reversal and stop-directory replacement checks; 26 focused tests passed. Independent review and full acceptance remain blocked.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.

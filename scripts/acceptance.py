@@ -108,7 +108,7 @@ def acceptance(repo: Path, commit: str, *, require_extras=False, timeout=300):
         commands = []
         if require_extras:
             commands.append(("optional_dependencies", ["-c", "import yaml, jsonschema"]))
-        commands.append(("full_check", ["scripts/check.py"]))
+        commands.append(("full_check", ["scripts/check.py", *(["--require-extras"] if require_extras else [])]))
         for name, args in commands:
             try:
                 result = subprocess.run([sys.executable, *args], cwd=checkout, env=env,
