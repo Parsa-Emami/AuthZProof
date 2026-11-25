@@ -36,6 +36,7 @@ Portable local verification: `python scripts/check.py` (Python 3.11+). Hosted CI
 - OpenAPI **3.0.x/3.1.x JSON** and optional restricted YAML registry with duplicate operation-ID checks and bounded same-document references.
 - Bundled v1 JSON Schemas, deterministic canonicalization and server declaration provenance (no raw URLs in inspect output).
 - Explicit offline RBAC/ABAC/direct ReBAC expectation matrix with unknown/conflict states and guarded v1 policy export; see [matrix contract](docs/MATRIX.md).
+- Offline safety scope preflight with explicit confirmation, loopback-only origin, allowlist, expiry and stop-file checks; see [scope gate](docs/SCOPE_GATE.md). A dry-run pass never authorizes live execution.
 - Strict, finite JSON policy cases (operation, role, actor/target tenant, expected status, intent label).
 - Offline exact status comparison, missing-case detection and nonzero exit on failures.
 - Machine-readable JSON and SARIF 2.1.0 for CI annotation; synthetic failing and passing fixtures.

@@ -74,6 +74,10 @@ Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation 
 
 A bounded, offline v1 authorization expectation matrix with explicit RBAC/ABAC/direct ReBAC predicates, actor/resource/scope/tenant/ownership bindings, positive/negative planned controls, unknown/conflict reporting, stable IDs, expectation digest and guarded policy export is implemented on a stacked candidate branch. See [matrix contract](docs/MATRIX.md). No automatic permission inference, network execution or verified security coverage. Eleven targeted local harness checks passed with matrix and fixture Git blob hashes verified (see MATRIX.md); acceptance remains pending full-suite and hosted checks.
 
+## AZP-04 implementation candidate
+
+Offline safety preflight with versioned manifest, explicit digest confirmation, loopback-only origin validation, exact read-only route/case allowlist, expiry/revocation, bounded simulated budgets, stop-file checks and sanitized audit output. See [scope gate](docs/SCOPE_GATE.md). Fifteen targeted local tests passed; exact-SHA full CI and prior gates remain pending. The pass never authorizes actual execution; real transport/peer validation, runtime request budgets and in-flight cancellation require AZP-05 integration and independent acceptance.
+
 ## 5. Next implementation batch
 
-**AZP-04 next:** implement the safety authorization gate *before* any live HTTP adapter, after acceptance of AZP-00-H/AZP-02/AZP-03. Preserve actor/resource/case bindings and treat unknown or conflicting expectations as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.
+**AZP-05 next (blocked for live execution):** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

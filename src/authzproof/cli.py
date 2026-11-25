@@ -10,6 +10,7 @@ from pathlib import Path
 from .contracts import migrate_v1, schema_document
 from .openapi import inspect_spec, load_spec
 from .matrix import generate_matrix, export_policy
+from .scope import ScopeError, scope_plan, check_scope
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -22,7 +23,13 @@ def main(argv: list[str] | None = None) -> int:
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
-    schema.add_argument("kind", choices=("policy", "observations", "matrix"))
+    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope"))
+    scope = commands.add_parser("scope", help="review or simulate a local scope manifest; never executes requests")
+    scope.add_argument("--spec", required=True, type=Path)
+    scope.add_argument("--matrix", required=True, type=Path)
+    scope.add_argument("--manifest", type=Path)
+    scope.add_argument("--confirm", help="explicit SHA-256 confirmation of reviewed manifest")
+    scope.add_argument("--stop-file", type=Path, help="existing parent directory; file presence stops dry run")
     matrix = commands.add_parser("matrix", help="generate explicit offline authorization expectations")
     matrix.add_argument("--spec", required=True, type=Path)
     matrix.add_argument("--matrix", required=True, type=Path)
@@ -54,6 +61,17 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(inspect_spec(load_spec(args.spec)), indent=2))
             return 0
         operations = operations_from_spec(load_spec(args.spec))
+        if args.command == "scope":
+            result = scope_plan(generate_matrix(read_json(args.matrix), operations), operations)
+            if args.manifest is None:
+                if args.confirm is not None or args.stop_file is not None:
+                    raise ScopeError("manifest_required")
+            else:
+                if args.stop_file is None:
+                    raise ScopeError("stop_file_required")
+                result = check_scope(read_json(args.manifest), result, confirm=args.confirm, stop_file=args.stop_file)
+            print(json.dumps(result, indent=2))
+            return 0
         if args.command == "matrix":
             result = generate_matrix(read_json(args.matrix), operations)
             incomplete = not result["complete_expectations"] or not result["complete_controls"]
@@ -86,6 +104,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(sarif(report) if args.format == "sarif" else report, indent=2))
         return 1 if report["summary"]["failed"] else 0
     except InputError as exc:
+        if args.command == "scope":
+            print(json.dumps({"decision": "denied", "reason": str(exc) if isinstance(exc, ScopeError) else "invalid_input",
+                              "dry_run": True, "network_requests": False, "execution_authorized": False}))
+            return 2
         print(f"AuthZProof input error [{type(exc).__name__}]: {exc}", file=sys.stderr)
         return 2
 

@@ -20,3 +20,6 @@ build/
 *.p12
 *.pfx
 .DS_Store
+
+/local-scope.json
+/STOP

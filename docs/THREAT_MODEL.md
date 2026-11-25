@@ -29,3 +29,7 @@ Assets: authorized API test tokens, tenant fixtures, endpoint schemas, policy tr
 ## Release blockers
 
 See [RELEASE_GATE.md](RELEASE_GATE.md). A completed test suite does not substitute for a code audit, rights/licensing review or authorized independent reproduction.
+
+## AZP-04 offline preflight boundary
+
+The scope manifest digest is not authentication or a signature. Literal loopback is not proof of ownership; require independently authorized isolated fixtures. No network operation is possible through the scope command. Stop-file and expiry checks cover simulated case boundaries only; real peer verification, proxy/redirect refusal, in-flight cancellation, atomic budgets and revocation must be enforced separately before any live transport. See SCOPE_GATE.md.

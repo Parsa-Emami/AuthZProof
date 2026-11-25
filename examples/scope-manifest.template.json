@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "approval_id": "replace-with-local-approval-id",
+  "approved": false,
+  "revoked": false,
+  "purpose": "synthetic-local-lab",
+  "issued_at": "2026-01-01T00:00:00Z",
+  "expires_at": "2026-01-01T01:00:00Z",
+  "plan_digest": "replace-with-reviewed-plan-digest",
+  "target_origin": "http://127.0.0.1:8080",
+  "routes": [],
+  "case_ids": [],
+  "max_requests": 1,
+  "max_concurrency": 1,
+  "mode": "dry-run",
+  "dns": false,
+  "redirects": false,
+  "proxy": false
+}

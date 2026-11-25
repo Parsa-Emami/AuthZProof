@@ -16,6 +16,10 @@
 - Explicit bounded offline RBAC/ABAC/direct ReBAC matrix, scopes, tenant and ownership selectors, stable case IDs, conflicts and missing expectation/control reporting, v1 policy export and synthetic demo.
 - Matrix JSON Schema, regression tests and CLI integration; no live requests or security proof. Acceptance pending.
 
+### AZP-04 candidate
+- Offline versioned scope manifest, explicit SHA-256 confirmation, exact loopback origin and GET/HEAD route/case allowlist, approval TTL, revocation flag, dry-run budgets, stop-file checks and sanitized audit report.
+- Scope schema, unapproved template, CLI, targeted tests and documented transport enforcement prerequisites. No live HTTP or DNS; acceptance pending.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.
