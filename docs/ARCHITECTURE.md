@@ -26,6 +26,8 @@ AZP-02 adds a bounded OpenAPI 3.0/3.1 registry, optional restricted YAML loader,
 
 AZP-03 adds an offline matrix compiler: explicit synthetic declarations and operation-resource scope produce a deterministic report and guarded v1 policy export. See [MATRIX.md](MATRIX.md). Unknown/conflict rows do not become executable cases; actor/resource bindings remain in the report and require future scope enforcement.
 
+AZP-04 adds an offline preflight that binds the matrix/registry to a reviewed manifest and restricts local synthetic scope. It emits no execution permit and performs no network activity. See [SCOPE_GATE.md](SCOPE_GATE.md) for trust boundaries and future transport requirements.
+
 ## Target v1.0 architecture (NOT IMPLEMENTED)
 
 ```mermaid

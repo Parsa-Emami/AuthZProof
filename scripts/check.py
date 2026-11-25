@@ -23,6 +23,8 @@ def main():
     run(matrix)
     run(matrix + ["--require-complete"], 1)
     run(matrix + ["--format", "policy", "--allow-partial"])
+    run(["-m", "authzproof", "schema", "scope"])
+    run(["-m", "authzproof", "scope", "--spec", "examples/openapi.json", "--matrix", "examples/matrix.json"])
     common = ["--spec", "examples/openapi.json", "--policy", "examples/policy.json"]
     run(["-m", "authzproof", "plan", *common, "--format", "json"])
     run(["-m", "authzproof", "verify", *common, "--observations", "examples/observations-pass.json", "--format", "sarif"])
