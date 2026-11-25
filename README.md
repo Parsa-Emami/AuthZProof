@@ -29,7 +29,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 Optional installation (requires fetching the open-source `setuptools` build dependency if not cached): `python -m pip install -e .`, then `authzproof doctor`.
 
-Portable local verification: `python scripts/check.py` (Python 3.11+). Hosted CI remains unverified; see [foundation hardening status](docs/FOUNDATION_HARDENING.md). The repository is currently private with MIT-licensed source; public distribution is planned, not completed.
+Portable local verification: `python scripts/check.py` (Python 3.11+). For exact committed-tree verification use `python scripts/acceptance.py --commit FULL_SHA` (add `--require-extras` in a test-extra environment). See [Q0 acceptance](docs/Q0_ACCEPTANCE.md). Hosted CI remains unverified; see [foundation hardening status](docs/FOUNDATION_HARDENING.md). The repository is currently private with MIT-licensed source; public distribution is planned, not completed.
 
 ## What exists today
 

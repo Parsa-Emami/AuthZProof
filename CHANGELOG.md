@@ -24,6 +24,9 @@
 - Offline deterministic fixture outcomes, virtual timeout and budget, cancellation and failure reports, strict validation, 11 targeted tests and CLI smoke checks. Live transport remains disabled.
 - Evidence-led 100-point OSS quality roadmap, early audited public alpha checkpoint and explicit acceptance priorities.
 
+### Q0 acceptance candidate
+- Add verified Git snapshot acceptance tool, seven focused tests, unified hosted checks and explicit blocker/merge runbook. Full repository and hosted acceptance remain blocked.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.

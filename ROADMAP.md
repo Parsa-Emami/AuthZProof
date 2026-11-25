@@ -86,6 +86,10 @@ Offline deterministic outcome simulation with independent fixture inputs, bounde
 
 See [weighted quality roadmap](docs/QUALITY_ROADMAP.md) for 12 evidence dimensions (100 points), aspirational 93/100 and Scorecard 9/10, measured sensitive-logic branch coverage target >=85%, independent audit, reproducible releases and real community adoption. Prioritize Q0 clean-clone/CI acceptance and early audited alpha rather than adding unaccepted phases indefinitely.
 
+## Q0 acceptance implementation candidate
+
+See [Q0 evidence and acceptance runbook](docs/Q0_ACCEPTANCE.md). Exact committed-tree archive verification, fail-closed local report and unified CI entry point implemented; seven focused synthetic harness tests passed. Full private repository test run, runner diagnosis, stack merge, dependency updates and protection remain blocked. Do not advance to live execution or claim full acceptance.
+
 ## 5. Next implementation batch
 
 **Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

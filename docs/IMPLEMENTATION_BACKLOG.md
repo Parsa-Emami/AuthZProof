@@ -40,3 +40,7 @@ This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are i
 
 ## Definition of done
 Every task must have a reviewed change, reproducible positive and negative tests, no sensitive fixture content, updated documentation, exact tested commit and green hosted CI. Record remaining limitations. Scope-related work must stay strictly within explicitly authorized local synthetic labs. Publication, credentials, network-enabled testing and infrastructure changes require the relevant gates; do not treat a task checklist as evidence.
+
+## Q0 acceptance checkpoint
+
+See [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md) for Q0-01–09, evidence, commands and blocked items. Seven targeted tests of the new harness passed; full-suite and hosted acceptance remain unverified.

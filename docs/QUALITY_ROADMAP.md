@@ -27,3 +27,5 @@ Target: 93/100 on the maintainer's weighted engineering rubric (aspirational, no
 - Q5 (P2): publish English docs, maintain response policy, collect real community feedback, track adoption and fix issues. No target score awarded without evidence.
 
 As of 2026-11-25 main remains at 45c0571; PRs #4–#7 unmerged; latest AZP-04 hosted run 45573574290 failed with all four jobs steps=null. No root cause confirmed, no Scorecard/coverage score measured, no release or public visibility verified. Record exact SHAs, tool versions, test commands, reviewer, outcomes and residual risk for each gate. The 12-dimension rubric is a project-specific assessment, not an industry certification.
+
+Q0 update: see [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md). PR #8 has also failed hosted CI; all four jobs steps=null and two log fetches returned BlobNotFound. A reproducible verified-snapshot acceptance harness is implemented and its seven focused synthetic tests passed. Full repository and hosted acceptance remain blocked.
