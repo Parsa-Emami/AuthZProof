@@ -24,3 +24,5 @@ See QUALITY_ROADMAP.md. Bring privacy/IP/history and license audit, independent 
 Q2 evidence and remaining NO-GO gates are recorded in Q2_PUBLIC_ALPHA.md. Use the redacted local history audit and actual core wheel SBOM after building a reviewed candidate, plus independent privacy/IP/license and full dependency review. Neither tool authorizes visibility change. Do not publish partial audit claims.
 
 Q2-H checkpoint: see Q2_H_ACCEPTANCE.md. Local 113-test full-extras pass, core-only pass with expected optional skips, and actual repeatable core wheel with fresh Linux installation are recorded. Full clone, sdist, complete history/IP/privacy/license audit, SBOM official validation, hosted CI and owner acceptance remain outstanding. No public release.
+
+Use ALPHA_RELEASE_GATE.md and scripts/alpha_gate.py for the fifteen private exact-SHA evidence slots; scripts/distribution_check.py binds selected artifact source files to the trusted Git commit. These are structural validators, never an approval or publication mechanism. No visibility change until owner and reviewers verify the evidence and repository controls.

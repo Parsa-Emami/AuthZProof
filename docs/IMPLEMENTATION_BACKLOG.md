@@ -56,3 +56,7 @@ Track Q2-01–12 in Q2_PUBLIC_ALPHA.md. Nine local synthetic tests pass for the 
 ## Q2-H acceptance checkpoint
 
 See Q2_H_ACCEPTANCE.md for Q2-H01–09. Actual local full-suite and core wheel install evidence, corrected matrix determinism test; complete history/privacy/IP, full sdist, independent QA, hosted and release gates still blocked.
+
+## Alpha gate checkpoint
+
+See ALPHA_RELEASE_GATE.md. Added exact candidate evidence validator, distribution source checker, 21 focused tests and complete six-pattern screening of the enumerated branch-reachable file blobs. Current release state NO-GO; prioritize independent acceptance and infrastructure, not more feature phases.

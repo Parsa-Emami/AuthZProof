@@ -105,3 +105,7 @@ See [Q2-H checkpoint](docs/Q2_H_ACCEPTANCE.md). Exact reconstructed code and tes
 ## 5. Next implementation batch
 
 **Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.
+
+## Public alpha gate implementation
+
+See [alpha release gate](docs/ALPHA_RELEASE_GATE.md). Fifteen exact-SHA evidence slots, distribution/source identity checks, 21 new tests and branch-reachable file-blob pattern screening of 177 unique hashes implemented. Full local reconstructed check: 134/134 extras, 130 core passes and four expected skips. Prior Wheel source comparison passed. Gate remains NO-GO: full remote/history/rights review, complete final sdist, independent cross-platform checks, green hosted CI and protected merged main are outstanding. No new live execution or public release.

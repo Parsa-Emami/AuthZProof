@@ -44,3 +44,7 @@
 
 ### Limitations
 - No live API testing, full OpenAPI validation, authentication adapter, request-body inspection, leakage detection, active BOLA/BFLA proof, token verification or self-hosted dashboard. These are planned milestones, **not implemented**. A matching status is only a regression signal.
+
+### Public alpha gate
+- Add fifteen-slot private exact-SHA evidence validator and distribution/source identity checks, with 21 new tests. Local reconstructed suite: 134 full-extras passes, 130 core passes and four optional skips.
+- Screen 177 enumerated branch-reachable file blobs against six common secret patterns; zero matches, not a comprehensive history/privacy/IP audit. Keep public release NO-GO pending full gates.

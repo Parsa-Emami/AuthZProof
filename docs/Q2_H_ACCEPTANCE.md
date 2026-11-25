@@ -27,3 +27,7 @@ Build used setuptools 82.0.1, pip 25.1.1, SOURCE_DATE_EPOCH=1760000000, no depen
 ## Remaining owner and reviewer actions
 
 Use a trusted full clone with all refs, review exact commit and run release_audit.py plus independent scanner and manual PII/IP review (keep raw results private). Confirm tags, remote branches, issues/PRs, logs/artifacts and exposed credentials; rotate before history remediation if needed. Re-run full acceptance on final SHA, build actual wheel and complete sdist, validate SBOM against official schema and resolve all dependency licenses/advisories. Obtain independent Windows/macOS/Linux installation and review, green hosted CI, merge stack in order, verify protections, then audited owner approval of public visibility. Do not claim 93/100, production readiness, or release authorization based on these local tests.
+
+## Alpha gate follow-up
+
+See ALPHA_RELEASE_GATE.md and release/ALPHA_GATE_EVIDENCE.json: all 177 enumerated branch-reachable file blobs screened against six patterns, zero matches; all 134 local full-extras tests pass, core check 130 pass plus four expected skips. Prior Wheel source and licenses/entrypoint confirmed. Exact-SHA evidence validator and distribution check implemented. Full history/rights, final sdist, independent installation/review, hosted CI and branch controls remain NO-GO.

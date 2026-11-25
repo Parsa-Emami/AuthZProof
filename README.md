@@ -75,3 +75,5 @@ Preliminary safety-review findings and limitations: [Q1 review](docs/Q1_SAFETY_R
 Public alpha preparation: [English quickstart](docs/QUICKSTART.md), [Q2 audit and release gates](docs/Q2_PUBLIC_ALPHA.md), [declared dependency inventory](docs/DEPENDENCY_INVENTORY.md). No public release or live execution; full audit and clean installs pending.
 
 Local acceptance checkpoint: [Q2-H evidence](docs/Q2_H_ACCEPTANCE.md). Reconstructed baseline runtime and full test inputs yielded 113 full-extras passes after a test-only correction; a repeatable core wheel and fresh Linux install were verified. Full clean clone, hosted CI and public release are not yet accepted.
+
+Alpha release evidence and artifact integrity: [ALPHA_RELEASE_GATE.md](docs/ALPHA_RELEASE_GATE.md). Full local reconstructed checks: 134 tests, zero skips with extras. Hosted and independent acceptance remains pending; no live execution or public release.
