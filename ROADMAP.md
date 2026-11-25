@@ -145,3 +145,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-12 performance candidate
 
 [Performance](docs/PERFORMANCE.md): 36/1,026-case workloads, child deadline, P50/P95/P99 wall/CPU/heap measurements, budgets, deterministic workload/source identity, integrity checks, baseline comparison, local HTML and event logs. 12 focused tests passed; measured 10 standard and five large samples recorded. Full suite, actual OS cancellation, independent measurements and final artifacts remain pending. Next offline candidate AZP-13 supply chain and release hardening.
+
+## AZP-13 offline supply-chain candidate
+
+[Supply-chain security](docs/SUPPLY_CHAIN.md): trusted lock/directory verification, target wheel compatibility and closure, strict RECORD hashes, release bundle digests, refreshed advisory floors and installed build preflight. 23 focused tests pass; installed old toolchain rejected. Real reviewed wheelhouse, exact final artifacts, full advisory/SBOM/provenance and independent acceptance remain blocked. Actions pinning deferred. Next AZP-14 portability/documentation and acceptance.

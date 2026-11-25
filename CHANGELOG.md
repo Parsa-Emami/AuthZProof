@@ -84,3 +84,7 @@
 ### AZP-12 performance and observability
 - Add isolated synthetic benchmark samples, deadline and measured resource gates, percentile metrics, checked evidence, baseline comparison, local HTML and structured sample logs.
 - Record actual standard and large workload results and 12 focused passing tests. Main CLI/full checkout, OS signal and independent hardware/platform acceptance pending.
+
+### AZP-13 supply-chain integrity
+- Add trusted offline wheelhouse lock/closure and RECORD verification plus manifest-bound release bundle byte verification, 23 focused tests.
+- Raise setuptools floor to 84.1.0 and require installed setuptools>=84.1.0/pip>=26.2.0 before candidate build. Actual old toolchain blocked; patched build not executed. Record mutable Actions tags/unhashed install as deferred controls.

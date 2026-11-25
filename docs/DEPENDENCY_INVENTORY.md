@@ -26,3 +26,5 @@ See [observed Linux dependency metadata and license-file hashes](release/LOCAL_D
 ## Toolchain advisory follow-up
 
 See OFFLINE_BUILD_AND_QA.md for three verified advisory findings applicable to observed pip 25.1.1 and setuptools 82.0.1. No patches or comprehensive advisory clearance claimed. Build staging and exact artifact source checks are additional controls, not a substitute for reviewed updated tooling.
+
+AZP-13 follow-up: setuptools>=84.1.0 and pip>=26.2.0 minimum for reviewed findings; earlier installed inventory is historical. New supply_chain.py verifies separately trusted scope-specific lock, wheel bytes, applicable dependency closure and strict RECORD. No real approved wheelhouse or complete advisory/license/vendor clearance yet. See SUPPLY_CHAIN.md.

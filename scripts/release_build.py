@@ -71,6 +71,14 @@ def normalize_sdist(path, epoch):
 
 
 def build(repo, commit, output):
+    try:
+        from supply_chain import SupplyError, require_toolchain
+    except ImportError as exc:
+        raise BuildError('reviewed_packaging_tool_required') from exc
+    try:
+        require_toolchain()
+    except SupplyError as exc:
+        raise BuildError(str(exc)) from exc
     tree, expected = expected_source(repo, commit)
     epoch = git(repo, 'show', '-s', '--format=%ct', commit)
     if not epoch.isdecimal() or not 315532800 <= int(epoch) <= 4294967295:

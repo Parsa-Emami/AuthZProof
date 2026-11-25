@@ -92,3 +92,7 @@ Read-only local dashboard candidate implemented: verified snapshot, overview, co
 ## AZP-12 checkpoint
 
 Local performance candidate implemented: fixed 36/1,026-case workloads, child deadline, measured latency/CPU/heap metrics, budget checks, integrity, baseline comparison, optional structured events and standalone metrics HTML. 12 focused tests passed; actual 10 standard and five large samples recorded. Hard OS memory limits, system CPU utilization, signal-driven cancellation test, full suite and independent benchmarks remain open. See PERFORMANCE.md.
+
+## AZP-13 checkpoint
+
+Offline supply-chain candidate implemented: trusted SHA-256 lock and wheelhouse closure, strict RECORD/member checks, bundle digest/identity, build version floors and preflight. 23 focused tests pass; old installed toolchain rejected. Full real wheelhouse, current advisory/license/vendor review, final artifacts, SBOM official validation, signed provenance, CI pins and independent acceptance remain pending. See SUPPLY_CHAIN.md. Next AZP-14.

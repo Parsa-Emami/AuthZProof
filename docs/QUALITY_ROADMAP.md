@@ -55,3 +55,5 @@ AZP-10 offline reporting candidate: 51 focused/inherited local tests passed, fiv
 AZP-11 offline candidate: 63 focused/inherited local tests pass; actual loopback HTTP and static Chromium desktop/mobile markup checked. Chromium navigation blocked by administrator policy, full browser E2E and independent accessibility/security remain open, as do full checkout and final artifacts. See DASHBOARD.md. No release authorization.
 
 AZP-12: 12 focused local tests pass and actual instrumented 36/1,026-case workload reports recorded. No independent performance guarantees, final package, hosted CI, full suite or release authorization. See PERFORMANCE.md.
+
+AZP-13: 23 focused tests pass; trusted lock/closure/RECORD and bundle bytes checked with synthetic fixtures. Updated build-tool floors and installed preflight; actual old environment blocked. No comprehensive advisory clearance, real vetted locks, final builds, signed provenance, full suite or hosted acceptance. See SUPPLY_CHAIN.md.
