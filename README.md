@@ -77,3 +77,5 @@ Public alpha preparation: [English quickstart](docs/QUICKSTART.md), [Q2 audit an
 Local acceptance checkpoint: [Q2-H evidence](docs/Q2_H_ACCEPTANCE.md). Reconstructed baseline runtime and full test inputs yielded 113 full-extras passes after a test-only correction; a repeatable core wheel and fresh Linux install were verified. Full clean clone, hosted CI and public release are not yet accepted.
 
 Alpha release evidence and artifact integrity: [ALPHA_RELEASE_GATE.md](docs/ALPHA_RELEASE_GATE.md). Full local reconstructed checks: 134 tests, zero skips with extras. Hosted and independent acceptance remains pending; no live execution or public release.
+
+Offline semantic fixtures: [AZP-06](docs/SEMANTIC_FIXTURES.md) adds an in-memory fixed/fault-seeded lab and explicit synthetic resource/side-effect checks beyond status-only comparison. Run `PYTHONPATH=src python -m authzproof semantic --lab fixed` or `--lab vulnerable` (intentional failure), or `--fixture examples/semantic.json`. No live requests, actual response parsing or general vulnerability-detection claim. Local reconstructed full-extras check: 157/157; hosted and independent acceptance pending.

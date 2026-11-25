@@ -64,3 +64,7 @@ See ALPHA_RELEASE_GATE.md. Added exact candidate evidence validator, distributio
 ## Offline build and QA checkpoint
 
 See OFFLINE_BUILD_AND_QA.md. Trusted exact-tree build helper, canonical sdist, four new tests, synthetic integration and targeted advisory review completed. Obtain complete clean clone and patched/reviewed build tools; run full artifact/SBOM/advisory and independent OS checks, owner signoff and deferred CI before publication.
+
+## AZP-06 checkpoint
+
+AZP-06.01–02 offline synthetic scope implemented: fixed/fault-seeded role/ownership/tenant lab, explicit resource/effect checks, schema, CLI and fixture corpus with allow/deny controls and ground-truth counts. 13 new tests, 157/157 local full extras, 146 core passes plus 11 optional skips. See SEMANTIC_FIXTURES.md. Actual HTTP adapter, real response extraction, independent benchmark and full acceptance remain pending. Next offline phase AZP-07; live transport remains gated.

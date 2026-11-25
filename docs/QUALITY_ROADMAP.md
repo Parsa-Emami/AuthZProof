@@ -41,3 +41,5 @@ Alpha gate checkpoint: see ALPHA_RELEASE_GATE.md. Full enumerated 177-blob file-
 Offline checkpoint: 140 full-extras local tests pass, observed installed dependency/license evidence and privacy screening recorded. Core-only rerun interrupted. Actions work deferred; no merge or public visibility change. See OFFLINE_ACCEPTANCE.md.
 
 Offline build checkpoint: 144 reconstructed full-extras tests pass; core 134 pass with ten optional skips. Exact-source staged candidate build and canonical sdist, actual updated Wheel input verification, synthetic two-build reproducibility and independent OS runbook recorded. Toolchain advisories open; final full clone, independent and hosted evidence, official SBOM and rights gates remain outstanding. See OFFLINE_BUILD_AND_QA.md.
+
+AZP-06 checkpoint: local offline product engineering candidate, 157/157 full extras, 146 core passes with 11 optional skips; four hand-authored seeded faults detected, three beyond status-only checks. No new quality score, independent or hosted acceptance, public release or live execution. See SEMANTIC_FIXTURES.md.

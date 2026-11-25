@@ -117,3 +117,7 @@ See [offline acceptance](docs/OFFLINE_ACCEPTANCE.md): local resolved dependency 
 ## Offline build and QA checkpoint
 
 See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree candidate builder, canonical sdist and repeated artifact verification implemented; 144 local full-extras tests pass, core 134 passes with ten expected skips. Synthetic full build has reproducible wheel and normalized sdist; actual baseline package inputs and fresh Linux wheel install checked. Three known toolchain advisory findings remain open; full remote final artifacts, official SBOM validation, independent platform/rights reviews and deferred Actions remain NO-GO.
+
+## AZP-06 offline semantic candidate
+
+[Semantic fixtures](docs/SEMANTIC_FIXTURES.md): synthetic BOLA/BFLA/TENANT allow/deny controls, in-memory ownership/role/tenant lab, resource-set and effect-count checks, versioned schema and CLI, deterministic ground-truth accounting. 13 new tests, full reconstructed 157/157 extras and 146 core passes with 11 optional skips. Custom six-case fixture passes. Live transport AZP-05B, independent review, exact final artifacts and hosted acceptance remain blocked; Actions deferred. Next offline candidate: AZP-07 synthetic OAuth2/OIDC contract and lifecycle verification without actual issuer credentials or network execution.

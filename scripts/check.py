@@ -25,6 +25,9 @@ def main():
         run(["-c", "import yaml, jsonschema"])
     run(["scripts/run_tests.py", *(["--require-no-skips"] if args.require_extras else [])])
     run(["-m", "authzproof", "doctor"])
+    run(["-m", "authzproof", "schema", "semantic"])
+    run(["-m", "authzproof", "semantic", "--lab", "fixed"])
+    run(["-m", "authzproof", "semantic", "--lab", "vulnerable"], 1)
     matrix = ["-m", "authzproof", "matrix", "--spec", "examples/openapi.json", "--matrix", "examples/matrix.json"]
     run(matrix)
     run(matrix + ["--require-complete"], 1)

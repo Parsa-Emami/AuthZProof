@@ -56,3 +56,7 @@
 ### Offline build and QA
 - Add trusted exact-tree candidate builder, allowlisted staging, canonical source archive metadata, repeated build hash comparisons and four tests. Both reconstructed check commands pass (144 full extras, 134 core passes and ten optional skips).
 - Record actual local wheel install and synthetic reproducible sdist integration, targeted pip/setuptools advisory findings and independent platform runbook. Final remote artifacts, comprehensive advisory/official SBOM validation and independent acceptance remain open.
+
+### AZP-06 synthetic semantic fixtures
+- Add bounded versioned synthetic fixture evaluation, fixed and fault-seeded in-memory ownership/role/tenant lab, resource and effect-count checks, reason codes, control coverage and case-level ground-truth accounting.
+- Add semantic CLI/schema and example, packaging completeness checks and 13 tests. Local full extras 157/157; core 146 passed with 11 optional skips. No live execution, independent acceptance or public release.

@@ -16,7 +16,8 @@ MAX_FILES = 500
 REQUIRED = {"authzproof/cli.py", "authzproof/core.py", "authzproof/openapi.py", "authzproof/matrix.py",
             "authzproof/scope.py", "authzproof/fixture_transport.py", "authzproof/schemas/policy-v1.json",
             "authzproof/schemas/observations-v1.json", "authzproof/schemas/matrix-v1.json",
-            "authzproof/schemas/scope-v1.json"}
+            "authzproof/schemas/scope-v1.json", "authzproof/semantic.py",
+            "authzproof/schemas/semantic-v1.json"}
 EXTRA = re.compile(r'[^;\r\n]+;\s*extra\s*==\s*["\'](?:yaml|test)["\']\s*')
 
 

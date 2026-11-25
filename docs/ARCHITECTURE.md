@@ -50,3 +50,5 @@ The network executor must not be implemented without scope enforcement, DNS+redi
 ## Change control
 
 ADR required for new network surface, secret storage mechanism, OAuth integration, cloud dependency, fixture mutation, or change of license. Every feature links a negative control, a passing control, and reproducible evidence. Architecture remains CLI-first; UI is optional, hosted SaaS is not mandatory.
+
+AZP-06: `semantic.py` implements a separate v1 synthetic semantic fixture evaluator and in-memory lab. CLI `semantic` selects a built-in lab variant or one local fixture; `schema semantic` exposes the structural contract. Existing policy, matrix and status-only verification interfaces remain unchanged. Synthetic observations contain IDs/status/count only; independent extraction, live execution and orchestration remain future work. See SEMANTIC_FIXTURES.md.
