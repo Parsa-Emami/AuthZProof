@@ -48,3 +48,7 @@ See [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md) for Q0-01–09, evidence, commands and 
 ## Q1 preliminary review checkpoint
 
 Track Q1-F01–F03 and Q0-F01 in Q1_SAFETY_REVIEW.md. Twenty-six focused tests pass; full independent acceptance is pending. AZP-05B remains blocked.
+
+## Q2 public alpha checkpoint
+
+Track Q2-01–12 in Q2_PUBLIC_ALPHA.md. Nine local synthetic tests pass for the history audit and wheel SBOM tools; full private history audit and real candidate packaging/install evidence remain outstanding.

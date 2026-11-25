@@ -94,6 +94,10 @@ See [Q0 evidence and acceptance runbook](docs/Q0_ACCEPTANCE.md). Exact committed
 
 Q0 hosted run 45574932324 failed with null steps. Full-extras check now rejects skipped tests and reports actual test counts. Preliminary maintainer review hardens scope reloading, clock rollback and stop-directory identity. See [Q1 review](docs/Q1_SAFETY_REVIEW.md). Twenty-six focused tests passed, not the full suite. Independent review, Q0 acceptance and public alpha gates are still outstanding; live execution remains disabled.
 
+## Q2 public alpha preparation candidate
+
+See [Q2 audit](docs/Q2_PUBLIC_ALPHA.md), [dependency inventory](docs/DEPENDENCY_INVENTORY.md) and [quickstart](docs/QUICKSTART.md). Branch-reachable history inventory and selected pattern screening are complete for the recorded baseline only. Redacted local history audit, core-wheel RECORD/SBOM checker, packaging metadata and English setup instructions added; nine focused synthetic tests passed. Full history, IP/privacy/license, actual built artifacts, independent installs and Q0/Q1 acceptance remain NO-GO. No visibility change.
+
 ## 5. Next implementation batch
 
 **Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

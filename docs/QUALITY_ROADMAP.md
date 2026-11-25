@@ -31,3 +31,5 @@ As of 2026-11-25 main remains at 45c0571; PRs #4–#7 unmerged; latest AZP-04 ho
 Q0 update: see [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md). PR #8 has also failed hosted CI; all four jobs steps=null and two log fetches returned BlobNotFound. A reproducible verified-snapshot acceptance harness is implemented and its seven focused synthetic tests passed. Full repository and hosted acceptance remain blocked.
 
 Q0/Q1 follow-up: PR #9 head 4a7a3a4 also failed hosted checks with null steps; no root cause verified. Strict extras test counts and no-skip enforcement added; preliminary scope review closes local drift/clock/directory gaps. See Q1_SAFETY_REVIEW.md. Independent review, full clean-clone suite, CI, merges and protection still block acceptance. No public release or live HTTP.
+
+Q2 preparation: see Q2_PUBLIC_ALPHA.md. History inventory and selected file screening recorded, local audit and core wheel SBOM tools tested with nine synthetic cases. Full content audit, independent review, built artifacts, extras SBOMs and actual public alpha remain blocked. Q0 remains first priority.

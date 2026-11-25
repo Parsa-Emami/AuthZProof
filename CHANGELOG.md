@@ -30,6 +30,9 @@
 ### Q0/Q1 follow-up
 - Add strict full-extras test count/skip reporting, manifest consistency reloads, clock reversal and stop-directory replacement checks; 26 focused tests passed. Independent review and full acceptance remain blocked.
 
+### Q2 public alpha preparation
+- Add redacted local history pattern audit, core wheel RECORD/SBOM verification, packaging metadata/source manifest, English quickstart and dependency inventory. Nine targeted synthetic tests pass; full audit and release remain NO-GO.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.

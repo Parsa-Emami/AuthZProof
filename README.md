@@ -71,3 +71,5 @@ Operate against your own synthetic fixtures or systems for which you have explic
 This is a maintainable open-source project and is intentionally **not** a commercial SaaS. Public GitHub hosting is optional for users; all core features must remain self-hostable and portable. See [security policy](SECURITY.md) for private vulnerability reporting. A passing local check or a green CI run is **not** a claim of full API security.
 
 Preliminary safety-review findings and limitations: [Q1 review](docs/Q1_SAFETY_REVIEW.md). Use `python scripts/check.py --require-extras` with test dependencies installed to require zero skipped tests. No live execution.
+
+Public alpha preparation: [English quickstart](docs/QUICKSTART.md), [Q2 audit and release gates](docs/Q2_PUBLIC_ALPHA.md), [declared dependency inventory](docs/DEPENDENCY_INVENTORY.md). No public release or live execution; full audit and clean installs pending.

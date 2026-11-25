@@ -23,3 +23,6 @@ build/
 
 /local-scope.json
 /STOP
+
+/.wheel-test/
+/private-audit/
