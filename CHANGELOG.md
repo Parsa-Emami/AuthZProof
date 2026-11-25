@@ -96,3 +96,9 @@
 ### AZP-15 release acceptance checkpoint
 - Add offline Git tree manifest and local snapshot verifier, with 11 focused tests and independent git write-tree comparison. 117 reconstructed extras tests passed; core-only 91 passed with 26 optional skips.
 - Record actual 145-file baseline tree identity, incomplete 22-file local reconstruction, current-source text screen and explicit NO-GO completion runbook. Old toolchain blocked; no final artifacts, full checkout, independent acceptance, CI changes, merge or publication.
+
+### AZP-15A integrated regression
+
+- Reconstruct and verify the entire 150-file AZP-15 baseline tree, then run the complete Linux core and extras suites and build local wheel/sdist candidates.
+- Require at least one genuine test success and check every declared test extra before the strict regression run.
+- Exercise the matrix-to-policy round trip, dashboard/report export parity, and the benchmark workflow through the primary CLI. See [integrated regression](docs/INTEGRATED_REGRESSION.md).

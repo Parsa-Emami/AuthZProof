@@ -157,3 +157,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-15 acceptance checkpoint — NO-GO
 
 [Final acceptance](docs/FINAL_ACCEPTANCE.md): add exact Git tree manifest and local snapshot byte verifier, 11 new tests; 117 focused extras pass, core 91 pass/26 optional skips. Baseline 145-file tree identity matches; 22 files locally match and 123 missing. Current file text screen of 145 files has no matches for four pattern groups. Old installed toolchain preflight blocked. Full clone, primary CLI, final artifacts, current full audit, independent platform and security evidence, protected merge and deferred CI remain P0. No alpha/GA release; AZP-16 follows only after actual release acceptance.
+
+## AZP-15A full source reconstruction and integrated regression
+
+[Integrated regression](docs/INTEGRATED_REGRESSION.md) records the complete verified AZP-15 source tree, Linux core and extras regression, primary CLI integration, and local wheel/sdist checks. Hosted runner recovery, clean-history and cross-platform verification, and release approvals remain open.

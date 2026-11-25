@@ -1,6 +1,6 @@
 # CLI reference — v0.1 development candidate
 
-Use `python scripts/dev.py cli COMMAND ...` from a trusted checkout or `authzproof COMMAND ...` after an independently verified install. Every command accepts --help. Commands below reflect the inspected main CLI at the AZP-14 baseline; full integrated CLI execution remains pending.
+Use `python scripts/dev.py cli COMMAND ...` from a trusted checkout or `authzproof COMMAND ...` after an independently verified install. Every command accepts --help. See [integrated regression](INTEGRATED_REGRESSION.md) for the exercised Linux workflows.
 
 | Command | Required/representative arguments | Purpose |
 | --- | --- | --- |

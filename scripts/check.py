@@ -44,7 +44,7 @@ def main():
         raise SystemExit("Python 3.11+ required")
     run(["-m", "compileall", "-q", "src"])
     if args.require_extras:
-        run(["-c", "import yaml, jsonschema"])
+        run(["-c", "import yaml, jsonschema, packaging"])
     run(["scripts/run_tests.py", *(["--require-no-skips"] if args.require_extras else [])])
     run(["-m", "authzproof", "doctor"])
     run(["-m", "authzproof", "schema", "report"])
