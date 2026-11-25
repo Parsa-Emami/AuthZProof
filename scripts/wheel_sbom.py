@@ -21,7 +21,7 @@ REQUIRED = {"authzproof/cli.py", "authzproof/core.py", "authzproof/openapi.py", 
             "authzproof/schemas/authn-v1.json", "authzproof/mutation.py",
             "authzproof/schemas/mutation-v1.json", "authzproof/orchestration.py",
             "authzproof/schemas/orchestration-v1.json", "authzproof/reporting.py",
-            "authzproof/schemas/report-v1.json", "authzproof/dashboard.py"}
+            "authzproof/schemas/report-v1.json", "authzproof/dashboard.py", "authzproof/performance.py"}
 EXTRA = re.compile(r'[^;\r\n]+;\s*extra\s*==\s*["\'](?:yaml|test)["\']\s*')
 
 

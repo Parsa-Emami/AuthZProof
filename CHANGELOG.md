@@ -80,3 +80,7 @@
 ### AZP-11 local dashboard
 - Add stdlib loopback-only read-only dashboard with private per-launch capability, validated evidence snapshot, overview, coverage, findings filters, baseline and evidence views, four report exports, responsive system/light/dark interface and security headers.
 - 63 focused/inherited tests pass; local HTTP checked, static Chromium layout/keyboard/details checked; browser-to-server blocked by administrator policy. Primary CLI and wheel membership wired, full checkout acceptance pending.
+
+### AZP-12 performance and observability
+- Add isolated synthetic benchmark samples, deadline and measured resource gates, percentile metrics, checked evidence, baseline comparison, local HTML and structured sample logs.
+- Record actual standard and large workload results and 12 focused passing tests. Main CLI/full checkout, OS signal and independent hardware/platform acceptance pending.

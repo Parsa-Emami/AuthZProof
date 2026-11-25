@@ -141,3 +141,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-11 local dashboard candidate
 
 [Dashboard](docs/DASHBOARD.md): read-only verified snapshot, executive overview, expandable coverage, findings search/filter/sort, baseline and evidence inspection, four report exports, system/light/dark and responsive accessible markup, loopback capability and request/security headers. 12 new + 51 inherited tests pass. Static Chromium rendering checked; browser loopback navigation blocked by environment policy. Full checkout/primary CLI, independent browser/accessibility/security and hosted acceptance pending. Next offline candidate: AZP-12 performance and observability.
+
+## AZP-12 performance candidate
+
+[Performance](docs/PERFORMANCE.md): 36/1,026-case workloads, child deadline, P50/P95/P99 wall/CPU/heap measurements, budgets, deterministic workload/source identity, integrity checks, baseline comparison, local HTML and event logs. 12 focused tests passed; measured 10 standard and five large samples recorded. Full suite, actual OS cancellation, independent measurements and final artifacts remain pending. Next offline candidate AZP-13 supply chain and release hardening.

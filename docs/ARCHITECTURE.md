@@ -62,3 +62,5 @@ AZP-09: orchestration.py exposes SDK contract v1 for three closed synthetic adap
 AZP-10: reporting.py verifies orchestration evidence before building a gate-aware normalized report; five renderers emit JSON, SARIF, JUnit, HTML or verified evidence. Ordinary outputs hash job labels; evidence export preserves original logical content. No network or publishing adapter. See REPORTING.md.
 
 AZP-11: dashboard.py prepares an immutable-in-practice read-only report snapshot and four export payloads at launch, serves bounded allowlisted GET views over loopback using the standard library. No live scanner adapter, data upload, browser scripting or persistent state. See DASHBOARD.md.
+
+AZP-12: performance.py measures fixed synthetic orchestration workloads in trusted child processes; checked JSON summaries and static HTML are local artifacts. No dynamic adapter or telemetry. See PERFORMANCE.md.

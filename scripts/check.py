@@ -49,6 +49,7 @@ def main():
     run(["-m", "authzproof", "doctor"])
     run(["-m", "authzproof", "schema", "report"])
     reporting_smoke()
+    run(["-m", "authzproof", "benchmark", "--help"])
     run(["-m", "authzproof", "schema", "orchestration"])
     run(["-m", "authzproof", "orchestration", "--lab", "fixed"])
     run(["-m", "authzproof", "orchestration", "--lab", "vulnerable"], 1)

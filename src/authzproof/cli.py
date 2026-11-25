@@ -18,6 +18,7 @@ from .mutation import evaluate as evaluate_mutation, lab as mutation_lab
 from .orchestration import configure_parser as configure_orchestration, execute as execute_orchestration
 from .reporting import configure_parser as configure_reporting, execute as execute_reporting
 from .dashboard import configure_parser as configure_dashboard, execute as execute_dashboard
+from .performance import configure_parser as configure_performance, execute as execute_performance
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -31,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
     schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation", "orchestration", "report"))
+    benchmark = commands.add_parser("benchmark", help="measure and compare synthetic workload performance offline")
+    configure_performance(benchmark)
     dashboard = commands.add_parser("dashboard", help="serve a read-only synthetic evidence snapshot on loopback")
     configure_dashboard(dashboard)
     reporting = commands.add_parser("report", help="render verified synthetic evidence in JSON, SARIF, JUnit or HTML")
@@ -88,6 +91,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "schema":
             print(json.dumps(schema_document(args.kind), indent=2))
             return 0
+        if args.command == "benchmark":
+            return execute_performance(args)
         if args.command == "dashboard":
             return execute_dashboard(args)
         if args.command == "report":

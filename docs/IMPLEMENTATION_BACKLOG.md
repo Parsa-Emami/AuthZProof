@@ -88,3 +88,7 @@ Offline reporting candidate: JSON/SARIF/JUnit/HTML/evidence rendering, gate-awar
 ## AZP-11 checkpoint
 
 Read-only local dashboard candidate implemented: verified snapshot, overview, coverage and findings navigation/filtering, baseline and evidence views, four export formats, responsive accessible markup and local capability/request restrictions. 63 focused/inherited tests pass, loopback HTTP and static Chromium rendering checked. Browser-to-server E2E blocked by environment policy; full primary CLI, independent browser/accessibility/security and hosted acceptance pending. See DASHBOARD.md. Next AZP-12.
+
+## AZP-12 checkpoint
+
+Local performance candidate implemented: fixed 36/1,026-case workloads, child deadline, measured latency/CPU/heap metrics, budget checks, integrity, baseline comparison, optional structured events and standalone metrics HTML. 12 focused tests passed; actual 10 standard and five large samples recorded. Hard OS memory limits, system CPU utilization, signal-driven cancellation test, full suite and independent benchmarks remain open. See PERFORMANCE.md.
