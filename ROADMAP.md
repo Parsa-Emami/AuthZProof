@@ -70,6 +70,10 @@ The intended destination is a genuinely public MIT-licensed GitHub repository wi
 
 Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation and canonical v1 migration, local OpenAPI 3.0/3.1 JSON and optional restricted YAML, bounded local reference inspection and server provenance are implemented in a stacked candidate branch. See [contracts](docs/CONTRACTS.md). Targeted module checks passed (see contracts evidence); acceptance is pending full-suite exact-SHA tests and AZP-00-H infrastructure; no live runner or full OpenAPI validation is claimed.
 
+## AZP-03 implementation candidate
+
+A bounded, offline v1 authorization expectation matrix with explicit RBAC/ABAC/direct ReBAC predicates, actor/resource/scope/tenant/ownership bindings, positive/negative planned controls, unknown/conflict reporting, stable IDs, expectation digest and guarded policy export is implemented on a stacked candidate branch. See [matrix contract](docs/MATRIX.md). No automatic permission inference, network execution or verified security coverage. Eleven targeted local harness checks passed with matrix and fixture Git blob hashes verified (see MATRIX.md); acceptance remains pending full-suite and hosted checks.
+
 ## 5. Next implementation batch
 
-**AZP-02 → AZP-03:** formalize data schemas and policy coverage first. Follow with AZP-04 safety authorization gate *before* implementing any live HTTP adapter. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.
+**AZP-04 next:** implement the safety authorization gate *before* any live HTTP adapter, after acceptance of AZP-00-H/AZP-02/AZP-03. Preserve actor/resource/case bindings and treat unknown or conflicting expectations as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

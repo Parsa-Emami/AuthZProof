@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .contracts import migrate_v1, schema_document
 from .openapi import inspect_spec, load_spec
+from .matrix import generate_matrix, export_policy
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -21,7 +22,13 @@ def main(argv: list[str] | None = None) -> int:
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
-    schema.add_argument("kind", choices=("policy", "observations"))
+    schema.add_argument("kind", choices=("policy", "observations", "matrix"))
+    matrix = commands.add_parser("matrix", help="generate explicit offline authorization expectations")
+    matrix.add_argument("--spec", required=True, type=Path)
+    matrix.add_argument("--matrix", required=True, type=Path)
+    matrix.add_argument("--format", choices=("report", "policy"), default="report")
+    matrix.add_argument("--allow-partial", action="store_true", help="explicitly export resolved cases only")
+    matrix.add_argument("--require-complete", action="store_true", help="fail on missing expectations or controls")
     migrate = commands.add_parser("migrate", help="validate and canonicalize supported contract version")
     migrate.add_argument("--spec", required=True, type=Path)
     migrate.add_argument("--policy", required=True, type=Path)
@@ -47,6 +54,16 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(inspect_spec(load_spec(args.spec)), indent=2))
             return 0
         operations = operations_from_spec(load_spec(args.spec))
+        if args.command == "matrix":
+            result = generate_matrix(read_json(args.matrix), operations)
+            incomplete = not result["complete_expectations"] or not result["complete_controls"]
+            if args.format == "policy":
+                if args.require_complete and incomplete:
+                    raise InputError("Matrix is missing expectations or controls")
+                print(json.dumps(export_policy(result, args.allow_partial), indent=2))
+                return 0
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["conflict"] or (args.require_complete and incomplete) else 0
         policy = read_json(args.policy)
         cases = policy_cases(policy, operations)
         if args.command == "migrate":

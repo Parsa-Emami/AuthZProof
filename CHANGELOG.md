@@ -12,10 +12,14 @@
 - OpenAPI 3.0/3.1 JSON, restricted optional YAML, local pointer validation, server declaration provenance and CLI inspect/schema/migrate.
 - Public distribution checklist for MIT source, anonymous clone, license/history review and reproducible release evidence. Acceptance pending.
 
+### AZP-03 candidate
+- Explicit bounded offline RBAC/ABAC/direct ReBAC matrix, scopes, tenant and ownership selectors, stable case IDs, conflicts and missing expectation/control reporting, v1 policy export and synthetic demo.
+- Matrix JSON Schema, regression tests and CLI integration; no live requests or security proof. Acceptance pending.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.
 - Corrected repository visibility claims; no public release or network capability added.
 
 ### Limitations
-- No live API testing, YAML input, authentication adapter, request-body inspection, leakage detection, active BOLA/BFLA proof, token verification or self-hosted dashboard. These are planned milestones, **not implemented**. A matching status is only a regression signal.
+- No live API testing, full OpenAPI validation, authentication adapter, request-body inspection, leakage detection, active BOLA/BFLA proof, token verification or self-hosted dashboard. These are planned milestones, **not implemented**. A matching status is only a regression signal.

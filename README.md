@@ -35,12 +35,13 @@ Portable local verification: `python scripts/check.py` (Python 3.11+). Hosted CI
 
 - OpenAPI **3.0.x/3.1.x JSON** and optional restricted YAML registry with duplicate operation-ID checks and bounded same-document references.
 - Bundled v1 JSON Schemas, deterministic canonicalization and server declaration provenance (no raw URLs in inspect output).
+- Explicit offline RBAC/ABAC/direct ReBAC expectation matrix with unknown/conflict states and guarded v1 policy export; see [matrix contract](docs/MATRIX.md).
 - Strict, finite JSON policy cases (operation, role, actor/target tenant, expected status, intent label).
 - Offline exact status comparison, missing-case detection and nonzero exit on failures.
 - Machine-readable JSON and SARIF 2.1.0 for CI annotation; synthetic failing and passing fixtures.
 - Small, dependency-free implementation and runnable `unittest` suite.
 
-**Not available yet:** full OpenAPI schema validation, external reference resolution, live API network client, automatic actor-token provisioning, response-body leakage inspection, mass-assignment/replay mutation engine, coverage metrics, request rate/concurrency limits, web UI, hosted service, public release and threat-model-based security verification. See milestones and release gates below.
+**Not available yet:** full OpenAPI schema validation, external reference resolution, live API network client, automatic actor-token provisioning, response-body leakage inspection, mass-assignment/replay mutation engine, executed security coverage metrics, request rate/concurrency limits, web UI, hosted service, public release and threat-model-based security verification. See milestones and release gates below.
 
 Install optional YAML support with `python -m pip install -e '.[yaml]'`; inspect using `authzproof inspect --spec examples/openapi.yaml`. See [input contracts](docs/CONTRACTS.md) for strict limitations. AZP-02 is a development candidate; full acceptance is pending.
 
