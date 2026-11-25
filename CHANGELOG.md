@@ -72,3 +72,7 @@
 ### AZP-09 synthetic orchestration and evidence
 - Add allowlisted three-engine SDK/manifest orchestration, deterministic input identity, case/reason aggregation, evidence integrity checks and baseline diff with changed-input/removal gating.
 - Add schema, standalone CLI, primary CLI wiring, example and packaging smoke checks; 16 new and 17 inherited mutation tests passed locally. Main CLI/full project check pending. No signed evidence, live execution or public release.
+
+### AZP-10 synthetic reporting
+- Render verified evidence to JSON, locationless SARIF, JUnit XML, self-contained HTML and evidence JSON. Gate-aware summaries, contextual OWASP tags, unassessed vulnerability severity, hashed job labels and scope-aware baseline reporting.
+- Add versioned report schema, standalone CLI tests, primary CLI wiring, smoke/packaging checks and CI interoperability guidance. 51 focused/inherited local tests passed; complete checkout and external consumer validation pending. No hosted workflow change or public release.

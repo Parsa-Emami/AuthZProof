@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "phase": "AZP-10",
+  "baseline_commit": "eef105051b38e5c2cebe87dc3e2c5a8b8e4a6eb3",
+  "baseline_tree": "c9d19191662dd97d2f2ffbf4e41787611496c92a",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "jsonschema": "4.26.0"
+  },
+  "scope": "Focused reconstruction of five exact inherited runtime blobs, previous mutation/orchestration tests and new reporting files; not a complete repository checkout",
+  "verified_blobs": {
+    "src/authzproof/input.py": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad",
+    "src/authzproof/semantic.py": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd",
+    "src/authzproof/authn.py": "f516eae35dc00eb61a316680ac9cc168ea422157",
+    "src/authzproof/mutation.py": "41c23bfd2c61a8a741fe3f54425920456ab8000f",
+    "src/authzproof/orchestration.py": "c2741e820f66fd190febc235efb2a1dc06c7a866",
+    "src/authzproof/reporting.py": "a3a091e74aca804df5f06043a9def290d12ca6bb",
+    "src/authzproof/schemas/report-v1.json": "db5385d37ef107f7c7130379d9b6ee1ef6457197",
+    "tests/test_reporting.py": "bd6fc4139d2889e30652498b9dfbab8697b0b7e1",
+    "tests/test_reporting_cli.py": "084967b6ac5010b1e2fe1b47d65e3d8c6ae794f3"
+  },
+  "tests": {
+    "run": 51,
+    "passed": 51,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new": 18,
+    "inherited": 33,
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "duration_seconds": 19.008,
+    "compileall_exit": 0,
+    "standalone_cli": "pass",
+    "core_no_site_html_exit": 0,
+    "report_schema": "Draft202012Validator pass",
+    "sarif": "JSON structure and rule/fingerprint checks pass; formal SARIF schema and platform import not verified",
+    "junit": "XML parser/count checks pass; consumer import not verified",
+    "html": "markup escaping and offline CSP checks pass; browser rendering not verified",
+    "full_primary_cli": "not executed",
+    "full_project_suite": "not executed",
+    "final_artifacts": "not built"
+  },
+  "lab": {
+    "fixed": {
+      "cases": 36,
+      "passed": 36,
+      "failed": 0,
+      "findings": 0,
+      "blocking_gates": 0
+    },
+    "faulty_with_fixed_baseline": {
+      "cases": 36,
+      "passed": 28,
+      "failed": 8,
+      "findings": 20,
+      "blocking_gates": 1,
+      "sarif_results": 21,
+      "junit_tests": 37,
+      "junit_failures": 9,
+      "regression_candidates": 8,
+      "changed_inputs": 2
+    }
+  },
+  "network_requests": false,
+  "execution_authorized": false,
+  "public_release_authorized": false,
+  "actions": "deferred; no workflow changes or manual reruns"
+}

@@ -2,6 +2,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,27 @@ def run(args, expected=0):
     result = subprocess.run([sys.executable, *args], cwd=ROOT, env=ENV, check=False)
     if result.returncode != expected:
         raise SystemExit(f"Unexpected exit {result.returncode}; expected {expected}: {args}")
+
+
+def reporting_smoke():
+    with tempfile.TemporaryDirectory(prefix="authzproof-report-") as directory:
+        fixed = Path(directory) / "fixed.json"
+        faulty = Path(directory) / "faulty.json"
+        for path, variant, expected in ((fixed, "fixed", 0), (faulty, "vulnerable", 1)):
+            with path.open("w", encoding="utf-8") as stream:
+                result = subprocess.run([sys.executable, "-m", "authzproof", "orchestration", "--lab", variant],
+                                        cwd=ROOT, env=ENV, stdout=stream, check=False)
+            if result.returncode != expected:
+                raise SystemExit("Unexpected orchestration smoke exit")
+            for format in ("json", "sarif", "junit", "html", "evidence"):
+                result = subprocess.run([sys.executable, "-m", "authzproof", "report", "--evidence", str(path), "--format", format],
+                                        cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, check=False)
+                if result.returncode != expected:
+                    raise SystemExit("Unexpected report smoke exit")
+        result = subprocess.run([sys.executable, "-m", "authzproof", "report", "--evidence", str(faulty), "--baseline", str(fixed)],
+                                cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, check=False)
+        if result.returncode != 1:
+            raise SystemExit("Unexpected report comparison smoke exit")
 
 
 def main():
@@ -25,6 +47,8 @@ def main():
         run(["-c", "import yaml, jsonschema"])
     run(["scripts/run_tests.py", *(["--require-no-skips"] if args.require_extras else [])])
     run(["-m", "authzproof", "doctor"])
+    run(["-m", "authzproof", "schema", "report"])
+    reporting_smoke()
     run(["-m", "authzproof", "schema", "orchestration"])
     run(["-m", "authzproof", "orchestration", "--lab", "fixed"])
     run(["-m", "authzproof", "orchestration", "--lab", "vulnerable"], 1)

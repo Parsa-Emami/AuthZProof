@@ -133,3 +133,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-09 offline orchestration candidate
 
 [Orchestration](docs/ORCHESTRATION.md): three allowlisted synthetic domain adapters, versioned manifest/SDK, deterministic input/case/finding IDs, redacted aggregation, coverage gates, integrity validation and baseline comparison. 16 new plus 17 inherited mutation tests pass locally; fixed 36/36, faulty eight failed cases and 20 deduplicated findings. Primary CLI/full-suite, earlier status/transport/matrix/scope integration, independent acceptance and release gates pending. Next offline phase AZP-10 reporting.
+
+## AZP-10 offline reporting candidate
+
+[Advanced reporting](docs/REPORTING.md): five formats, executive totals and gate-aware baseline summaries, contextual OWASP mapping, unassessed vulnerability severity, deterministic fingerprints, checked evidence, escaped offline HTML and versioned JSON Schema. 18 new + 33 inherited tests pass locally. Primary CLI/full checkout, SARIF official schema and external consumer imports, independent browser/hosted acceptance and release gates remain pending. Next offline candidate: AZP-11 local dashboard.

@@ -80,3 +80,7 @@ Offline synthetic scope of AZP-08.01–02 implemented: property read/write contr
 ## AZP-09 checkpoint
 
 Offline three-domain-engine portion of AZP-09.01–02 implemented: serial orchestration, versioned SDK/manifest, deterministic case and finding identities, evidence normalization/verification, scope-aware comparison, declared control gates. 33 focused/inherited tests pass; 36 fixed cases and eight seeded failure cases detected. See ORCHESTRATION.md. Primary CLI/full-suite, other existing engine adapters, independent SDK compatibility and hosted acceptance remain pending. Next offline phase AZP-10.
+
+## AZP-10 checkpoint
+
+Offline reporting candidate: JSON/SARIF/JUnit/HTML/evidence rendering, gate-aware executive and comparison summaries, contextual OWASP tags, assertion-vulnerability separation, deterministic fingerprints, escaping/CSP, report schema and integration guidance. 51 focused/inherited tests pass (18 new). Primary CLI/full suite and formal SARIF/consumer validation, independent browser review and hosted acceptance remain pending; no live output or publication. See REPORTING.md. Next offline candidate AZP-11.
