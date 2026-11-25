@@ -48,3 +48,7 @@ Executed seven unittest methods against temporary synthetic Git repositories on 
 ## Q0 follow-up
 
 Run [45574932324](https://github.com/Parsa-Emami/AuthZProof/actions/runs/45574932324) on 4a7a3a4 also completed failure; all four jobs steps=null. Root cause unverified. The strict full-extras path now passes --require-extras to scripts/check.py and requires no skips in the test runner. The new runner emits actual counts and rejects an empty test suite. Four isolated runner tests passed; see Q1_SAFETY_REVIEW.md. This does not resolve the hosted runner failure or certify the entire suite. Q0 remains blocked.
+
+## Q2-H local integration evidence
+
+All baseline runtime/schema/test/script/example files were reconstructed and Git blob verified. Full 113-test suite revealed one incorrect matrix test; after correction both full-extras (113 passed, zero skips) and core-only (109 passed, four optional skips) scripts/check.py exit 0. See Q2_H_ACCEPTANCE.md and release/Q2_H_LOCAL_EVIDENCE.json. Full clean clone, hosted runner diagnosis, protection and merge acceptance remain pending.

@@ -33,3 +33,5 @@ Q0 update: see [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md). PR #8 has also failed hoste
 Q0/Q1 follow-up: PR #9 head 4a7a3a4 also failed hosted checks with null steps; no root cause verified. Strict extras test counts and no-skip enforcement added; preliminary scope review closes local drift/clock/directory gaps. See Q1_SAFETY_REVIEW.md. Independent review, full clean-clone suite, CI, merges and protection still block acceptance. No public release or live HTTP.
 
 Q2 preparation: see Q2_PUBLIC_ALPHA.md. History inventory and selected file screening recorded, local audit and core wheel SBOM tools tested with nine synthetic cases. Full content audit, independent review, built artifacts, extras SBOMs and actual public alpha remain blocked. Q0 remains first priority.
+
+Q2-H follow-up: complete reconstructed runtime/test suite locally exercised, one erroneous test fixed. Full extras 113/113, core-only 109/109 plus four optional skips; reproducible core wheel and local fresh install verified. See Q2_H_ACCEPTANCE.md. Independent full checkout, actual final artifacts, hosted checks, protections and full history/rights audit remain blocking; no claimed rubric score.

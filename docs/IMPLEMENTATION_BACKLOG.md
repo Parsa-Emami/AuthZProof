@@ -52,3 +52,7 @@ Track Q1-F01–F03 and Q0-F01 in Q1_SAFETY_REVIEW.md. Twenty-six focused tests p
 ## Q2 public alpha checkpoint
 
 Track Q2-01–12 in Q2_PUBLIC_ALPHA.md. Nine local synthetic tests pass for the history audit and wheel SBOM tools; full private history audit and real candidate packaging/install evidence remain outstanding.
+
+## Q2-H acceptance checkpoint
+
+See Q2_H_ACCEPTANCE.md for Q2-H01–09. Actual local full-suite and core wheel install evidence, corrected matrix determinism test; complete history/privacy/IP, full sdist, independent QA, hosted and release gates still blocked.

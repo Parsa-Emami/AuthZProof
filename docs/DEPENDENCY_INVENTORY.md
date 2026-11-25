@@ -14,3 +14,7 @@ This is a declaration inventory from pyproject.toml and .github/workflows/ci.yml
 | CI | actions/setup-python | v5 | Exact reviewed SHA/license pending |
 
 No mandatory third-party Python runtime package declared. Do not infer exact dependency versions from ranges or assume all dependencies inherit MIT. Review installed distribution metadata, package license files, transitive graphs, advisory status and source provenance for each environment. Capture exact tool versions, artifact SHA-256 and SBOM per scope. Optional packages must remain optional; no paid account or external service required for core use. Core wheel SBOM generator is separate from full extras/build/CI inventory. No fabricated version, license approval, CVE result or signed artifact.
+
+## Observed local versions for Q2-H
+
+Python 3.13.5, setuptools 82.0.1, pip 25.1.1. Full test environment: PyYAML 6.0.3, jsonschema 4.26.0, attrs 26.1.0, referencing 0.37.0, jsonschema-specifications 2025.9.1 and rpds-py 2026.5.1. These are observed installations, not a complete lockfile or reviewed license/advisory graph. The baseline core wheel has no unconditional third-party dependency and installed with --no-deps; see release/Q2_H_CORE_SBOM.json. Exact resolved full-environment license verification remains pending.

@@ -98,6 +98,10 @@ Q0 hosted run 45574932324 failed with null steps. Full-extras check now rejects 
 
 See [Q2 audit](docs/Q2_PUBLIC_ALPHA.md), [dependency inventory](docs/DEPENDENCY_INVENTORY.md) and [quickstart](docs/QUICKSTART.md). Branch-reachable history inventory and selected pattern screening are complete for the recorded baseline only. Redacted local history audit, core-wheel RECORD/SBOM checker, packaging metadata and English setup instructions added; nine focused synthetic tests passed. Full history, IP/privacy/license, actual built artifacts, independent installs and Q0/Q1 acceptance remain NO-GO. No visibility change.
 
+## Q2-H acceptance evidence
+
+See [Q2-H checkpoint](docs/Q2_H_ACCEPTANCE.md). Exact reconstructed code and test inputs enabled the complete local suite: one erroneous matrix test fixed; 113 full-extras passes, 109 core passes plus four optional skips; both smoke suites exit zero. Baseline wheel built twice byte-identically, RECORD and exact source content checked, core SBOM and fresh Linux offline install verified. This does not establish full-clone or final-SHA hosted acceptance; full history/IP/privacy/license, complete sdist and independent QA remain outstanding. Public visibility and live execution still NO-GO.
+
 ## 5. Next implementation batch
 
 **Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

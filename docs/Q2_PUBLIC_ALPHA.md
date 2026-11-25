@@ -36,3 +36,7 @@ Linux/Python 3.13.5: 9/9 focused synthetic tests passed and compileall succeeded
 ## Release decision
 
 Record all remaining approvals for an exact merged commit: full independent Q0 tests, Q1 review for advertised capabilities, full history and remote surface audit, license/IP signoff, resolved dependencies and SBOMs, clean installs, documentation and private vulnerability-reporting workflow, effective required checks and audited owner approval for visibility. Verify anonymous clone and settings after approved transition. No beta/GA, PyPI publication, tag or release until appropriate gates. No live network execution in public alpha.
+
+## Q2-H follow-up
+
+See [Q2-H acceptance](Q2_H_ACCEPTANCE.md). Actual locally built core wheel, identical two-build hashes, RECORD/SBOM, fresh Linux offline install and full 113-test suite now have evidence (one test correction). Full history, IP/privacy/license, complete sdist and final artifact/hosted/independent review remain NO-GO. No public visibility change.

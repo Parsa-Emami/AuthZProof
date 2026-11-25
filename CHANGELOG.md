@@ -33,6 +33,10 @@
 ### Q2 public alpha preparation
 - Add redacted local history pattern audit, core wheel RECORD/SBOM verification, packaging metadata/source manifest, English quickstart and dependency inventory. Nine targeted synthetic tests pass; full audit and release remain NO-GO.
 
+### Q2-H acceptance
+- Correct matrix determinism regression test to change a named allow rule after reversing rule order; all 113 local full-extras tests and core-only checks pass.
+- Record actual baseline wheel reproducibility, core SBOM, offline install and partial history screening evidence. Full clone, complete sdist and public release remain blocked.
+
 ### Changed
 - AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
 - Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.
