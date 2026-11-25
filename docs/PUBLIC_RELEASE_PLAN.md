@@ -26,3 +26,5 @@ Q2 evidence and remaining NO-GO gates are recorded in Q2_PUBLIC_ALPHA.md. Use th
 Q2-H checkpoint: see Q2_H_ACCEPTANCE.md. Local 113-test full-extras pass, core-only pass with expected optional skips, and actual repeatable core wheel with fresh Linux installation are recorded. Full clone, sdist, complete history/IP/privacy/license audit, SBOM official validation, hosted CI and owner acceptance remain outstanding. No public release.
 
 Use ALPHA_RELEASE_GATE.md and scripts/alpha_gate.py for the fifteen private exact-SHA evidence slots; scripts/distribution_check.py binds selected artifact source files to the trusted Git commit. These are structural validators, never an approval or publication mechanism. No visibility change until owner and reviewers verify the evidence and repository controls.
+
+Offline acceptance: see OFFLINE_ACCEPTANCE.md and release/LOCAL_DEPENDENCY_EVIDENCE.json. Local observed dependency/notice inventory and preliminary remote text screen only. Commit-email review, owner IP signoff, exact-SHA artifacts and independent acceptance remain required; Actions work deferred.

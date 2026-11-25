@@ -20,7 +20,7 @@ classifiers = [
 
 [project.optional-dependencies]
 yaml = ["PyYAML>=6.0.2,<7"]
-test = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5"]
+test = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5", "packaging>=24,<27"]
 
 [project.urls]
 Repository = "https://github.com/Parsa-Emami/AuthZProof"

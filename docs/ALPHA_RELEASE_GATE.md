@@ -53,3 +53,5 @@ The checker reads the Git tree, verifies expected package source files by Git bl
 ## Next action
 
 Do not add another implementation phase to conceal Q0/Q1/Q2 blockers. Obtain a trusted full clone and actual full artifact build, review all refs and remote surfaces/rights, obtain independent checks on three operating systems, validate SBOM/licensing, resolve issue #3 and effective branch controls, then merge PRs with evidence. Obtain explicit audited owner approval and verify anonymous clone and effective rules after a permitted transition. GA remains separate.
+
+Offline acceptance checkpoint: see OFFLINE_ACCEPTANCE.md. Local dependency evidence and preliminary remote-surface screen completed; non-noreply commit email fields require owner review. Full reconstructed 140-test extras check passed; subsequent core-only check interrupted. Final artifacts, independent reviews and full audit remain blocked. Actions deferred by owner; no automatic publication.

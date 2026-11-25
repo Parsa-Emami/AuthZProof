@@ -48,3 +48,7 @@
 ### Public alpha gate
 - Add fifteen-slot private exact-SHA evidence validator and distribution/source identity checks, with 21 new tests. Local reconstructed suite: 134 full-extras passes, 130 core passes and four optional skips.
 - Screen 177 enumerated branch-reachable file blobs against six common secret patterns; zero matches, not a comprehensive history/privacy/IP audit. Keep public release NO-GO pending full gates.
+
+### Offline acceptance
+- Add offline resolved dependency and license-file evidence with optional packaging test tool, six new tests, and recorded environment inventory. Full reconstructed extras suite 140/140 passed; core-only rerun interrupted.
+- Screen accessible issue/PR/comment text and classify commit email metadata without exposing addresses. Independent privacy/IP review and final acceptance remain pending; Actions deferred.

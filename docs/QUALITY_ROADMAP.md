@@ -37,3 +37,5 @@ Q2 preparation: see Q2_PUBLIC_ALPHA.md. History inventory and selected file scre
 Q2-H follow-up: complete reconstructed runtime/test suite locally exercised, one erroneous test fixed. Full extras 113/113, core-only 109/109 plus four optional skips; reproducible core wheel and local fresh install verified. See Q2_H_ACCEPTANCE.md. Independent full checkout, actual final artifacts, hosted checks, protections and full history/rights audit remain blocking; no claimed rubric score.
 
 Alpha gate checkpoint: see ALPHA_RELEASE_GATE.md. Full enumerated 177-blob file-content pattern screen complete for baseline only; 134 local tests pass in full extras, 130 core passes plus four expected skips. Exact candidate evidence and artifact source checks added; no release authorization or achieved quality score. Q0/Q1/Q2 still blocked pending independent and hosted evidence, full history/rights and distribution checks.
+
+Offline checkpoint: 140 full-extras local tests pass, observed installed dependency/license evidence and privacy screening recorded. Core-only rerun interrupted. Actions work deferred; no merge or public visibility change. See OFFLINE_ACCEPTANCE.md.

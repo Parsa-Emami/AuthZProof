@@ -18,3 +18,7 @@ No mandatory third-party Python runtime package declared. Do not infer exact dep
 ## Observed local versions for Q2-H
 
 Python 3.13.5, setuptools 82.0.1, pip 25.1.1. Full test environment: PyYAML 6.0.3, jsonschema 4.26.0, attrs 26.1.0, referencing 0.37.0, jsonschema-specifications 2025.9.1 and rpds-py 2026.5.1. These are observed installations, not a complete lockfile or reviewed license/advisory graph. The baseline core wheel has no unconditional third-party dependency and installed with --no-deps; see release/Q2_H_CORE_SBOM.json. Exact resolved full-environment license verification remains pending.
+
+## Offline resolved inventory
+
+See [observed Linux dependency metadata and license-file hashes](release/LOCAL_DEPENDENCY_EVIDENCE.json) and OFFLINE_ACCEPTANCE.md. Optional test tooling now includes packaging>=24,<27 for marker/version checks. No core dependency. Installed Python 3.13.5 test closure: seven packages; build roots: three. Vendor/native, cross-platform, provenance, official SBOM validation and current advisories remain outstanding.

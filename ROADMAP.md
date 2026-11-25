@@ -109,3 +109,7 @@ See [Q2-H checkpoint](docs/Q2_H_ACCEPTANCE.md). Exact reconstructed code and tes
 ## Public alpha gate implementation
 
 See [alpha release gate](docs/ALPHA_RELEASE_GATE.md). Fifteen exact-SHA evidence slots, distribution/source identity checks, 21 new tests and branch-reachable file-blob pattern screening of 177 unique hashes implemented. Full local reconstructed check: 134/134 extras, 130 core passes and four expected skips. Prior Wheel source comparison passed. Gate remains NO-GO: full remote/history/rights review, complete final sdist, independent cross-platform checks, green hosted CI and protected merged main are outstanding. No new live execution or public release.
+
+## Offline acceptance checkpoint
+
+See [offline acceptance](docs/OFFLINE_ACCEPTANCE.md): local resolved dependency and license evidence, six new tests, full-extras 140/140 on reconstructed files, remote text pattern screening, and commit metadata privacy review item. Actions deferred; final artifacts, independent checks, rights and CI still open.
