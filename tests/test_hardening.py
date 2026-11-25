@@ -27,7 +27,7 @@ class StrictInputTests(unittest.TestCase):
                 self.read_bytes(raw)
 
     def test_nonfinite(self):
-        for token in (b'NaN', b'Infinity', b'-Infinity'):
+        for token in (b'NaN', b'Infinity', b'-Infinity', b'1e999'):
             with self.subTest(token=token), self.assertRaises(InputError):
                 self.read_bytes(b'{"a":' + token + b'}')
 
@@ -35,6 +35,13 @@ class StrictInputTests(unittest.TestCase):
         for raw in (b'{', b'{"a":"\xff"}', b'{"a":' + b'[' * 2000 + b'0' + b']' * 2000 + b'}'):
             with self.subTest(size=len(raw)), self.assertRaises(InputError):
                 self.read_bytes(raw)
+
+    def test_depth_limit(self):
+        valid = b'{"a":' + b'[' * 62 + b'0' + b']' * 62 + b'}'
+        self.assertIsInstance(self.read_bytes(valid), dict)
+        invalid = b'{"a":' + b'[' * 63 + b'0' + b']' * 63 + b'}'
+        with self.assertRaises(InputError):
+            self.read_bytes(invalid)
 
     def test_size_limit(self):
         with self.assertRaises(InputError):
