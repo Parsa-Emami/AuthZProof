@@ -11,6 +11,7 @@ from .contracts import migrate_v1, schema_document
 from .openapi import inspect_spec, load_spec
 from .matrix import generate_matrix, export_policy
 from .scope import ScopeError, scope_plan, check_scope
+from .fixture_transport import FixtureError, simulate
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -41,6 +42,12 @@ def main(argv: list[str] | None = None) -> int:
     migrate.add_argument("--policy", required=True, type=Path)
     migrate.add_argument("--observations", type=Path)
     migrate.add_argument("--target-version", default="1")
+    replay = commands.add_parser("simulate", help="offline synthetic fixture outcomes; no transport or permit")
+    replay.add_argument("--spec", required=True, type=Path)
+    replay.add_argument("--policy", required=True, type=Path)
+    replay.add_argument("--fixture", required=True, type=Path)
+    replay.add_argument("--timeout-ms", type=int, default=1000)
+    replay.add_argument("--budget-ms", type=int, default=10000)
     plan = commands.add_parser("plan", help="generate test matrix from OpenAPI JSON and policy JSON")
     check = commands.add_parser("verify", help="compare recorded HTTP status observations to policy")
     for sub in (plan, check):
@@ -84,6 +91,14 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if result["summary"]["conflict"] or (args.require_complete and incomplete) else 0
         policy = read_json(args.policy)
         cases = policy_cases(policy, operations)
+        if args.command == "simulate":
+            try:
+                result = simulate({case["id"]: case["expected_status"] for case in cases},
+                                  read_json(args.fixture), timeout_ms=args.timeout_ms, budget_ms=args.budget_ms)
+            except FixtureError as exc:
+                raise InputError(str(exc)) from exc
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["failed"] else 0
         if args.command == "migrate":
             if args.observations is None:
                 result = migrate_v1(policy, "policy", args.target_version)

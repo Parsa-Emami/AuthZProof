@@ -26,6 +26,8 @@ def main():
     run(["-m", "authzproof", "schema", "scope"])
     run(["-m", "authzproof", "scope", "--spec", "examples/openapi.json", "--matrix", "examples/matrix.json"])
     common = ["--spec", "examples/openapi.json", "--policy", "examples/policy.json"]
+    run(["-m", "authzproof", "simulate", *common, "--fixture", "examples/transport-pass.json"])
+    run(["-m", "authzproof", "simulate", *common, "--fixture", "examples/transport-fail.json"], 1)
     run(["-m", "authzproof", "plan", *common, "--format", "json"])
     run(["-m", "authzproof", "verify", *common, "--observations", "examples/observations-pass.json", "--format", "sarif"])
     run(["-m", "authzproof", "verify", *common, "--observations", "examples/observations-fail.json"], 1)

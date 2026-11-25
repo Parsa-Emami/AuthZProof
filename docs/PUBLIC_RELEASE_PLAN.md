@@ -16,3 +16,7 @@ Goal: make AuthZProof source, tests, documentation, schemas and build recipes fr
 ## Required evidence
 
 For each gate record date, reviewer, exact commit SHA, commands, sanitized results and residual risks. Review all public claims against passing tests. No fake badges, certifications, download counts or coverage. No secrets, proprietary work or real customer API definitions in public history. No public visibility change or release is performed by AZP-02; this document is an execution plan. An early public alpha preview may precede v1 only when OSS-01/02/03/04/05 are satisfied and owner approves OSS-06. Stable release still requires all mandatory gates.
+
+## Quality and early alpha checkpoint
+
+See QUALITY_ROADMAP.md. Bring privacy/IP/history and license audit, independent clean-clone installation, CI remediation and public preview preparation forward after Q0. The owner intends public MIT distribution; actual visibility still requires the audited change and anonymous clone verification. A public alpha may be limited to working offline capabilities and must not advertise live testing. Stable GA remains subject to all release gates.

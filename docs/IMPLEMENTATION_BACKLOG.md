@@ -1,6 +1,6 @@
 # Executable implementation backlog
 
-This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are implementation candidates with selected module-level tests passing (see CONTRACTS.md); full acceptance remains pending. AZP-03.01–02 are implementation candidates with 11 targeted local harness checks passed (see MATRIX.md), pending full acceptance. AZP-04.01–02 have an offline preflight implementation candidate with 15 targeted local tests passing; real transport enforcement and full acceptance are outstanding (see SCOPE_GATE.md). Other tasks are pending except the implemented portions of AZP-00-H. Public release work is tracked separately in PUBLIC_RELEASE_PLAN.md. Each ID is a reviewable work item; use one phase PR, trace tasks to tests, and record exact SHA/CI evidence. All mandatory acceptance criteria in ROADMAP.md and RELEASE_GATE.md still apply.
+This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are implementation candidates with selected module-level tests passing (see CONTRACTS.md); full acceptance remains pending. AZP-03.01–02 are implementation candidates with 11 targeted local harness checks passed (see MATRIX.md), pending full acceptance. AZP-04.01–02 have an offline preflight implementation candidate with 15 targeted local tests passing; real transport enforcement and full acceptance are outstanding (see SCOPE_GATE.md). AZP-05A offline fixture simulation candidate has 11 focused tests passing; full integration and AZP-05B live transport are pending. Q0 acceptance and OSS quality tasks are tracked in QUALITY_ROADMAP.md. Other tasks are pending except the implemented portions of AZP-00-H. Public release work is tracked separately in PUBLIC_RELEASE_PLAN.md. Each ID is a reviewable work item; use one phase PR, trace tasks to tests, and record exact SHA/CI evidence. All mandatory acceptance criteria in ROADMAP.md and RELEASE_GATE.md still apply.
 
 | Phase / task | Deliverable | Acceptance evidence |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are i
 | AZP-03.02 | Positive/negative controls and coverage gaps | Deterministic matrix, missing/unknown counts, mutation of expected policies detected |
 | AZP-04.01 | Operator-approved scope manifest, expiry, method/route budgets | Dry-run default, invalid/expired scope refused |
 | AZP-04.02 | Destination policy, redirect/DNS validation and cancellation | Isolated lab tests deny every out-of-scope destination; no traffic by default |
+| AZP-05A | Offline fixture outcomes, virtual budget and failure states | 11 local focused unit tests; full CLI/hosted acceptance pending |
 | AZP-05.01 | Bounded authorized lab-only executor and transport adapter | TLS verification, timeout/cancel, safe retry/rate limits with synthetic server |
 | AZP-05.02 | In-memory redaction and fault behavior | No sensitive log/report values; scoped negative network tests |
 | AZP-06.01 | Seeded vulnerable/fixed lab, role and ownership checks | Both controls reproducible; resource semantics, not status alone |

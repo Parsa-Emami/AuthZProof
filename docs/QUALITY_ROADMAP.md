@@ -1,0 +1,29 @@
+# AuthZProof — Evidence-led OSS quality roadmap
+
+Target: 93/100 on the maintainer's weighted engineering rubric (aspirational, not measured), OpenSSF Scorecard >=9/10 as a separate aspiration, and independently reproducible evidence. Never equate planned features or a private branch with a released product. Do not fabricate community/adoption metrics. All criteria below are targets, not current scores.
+
+| Dimension | Weight | Required evidence | Work package |
+| --- | ---: | --- | --- |
+| Architecture and code | 12 | Documented stable contracts, reviewed boundaries, bounded parsing, clean lint/type checks and ADRs | AZP-02–05, AZP-13 |
+| Core functionality | 15 | Reproducible authorized synthetic lab positive/negative controls and honest coverage | AZP-03–10 |
+| Security/threat model | 15 | Independent review; zero untriaged exploitable high/critical findings; no secrets/public scope escape | AZP-04–08, AZP-13 |
+| Tests | 10 | >=85% measured branch coverage for security-sensitive logic, parser fuzz/property tests, mutation baseline with surviving mutants triaged | AZP-13 |
+| Reliability/recovery | 8 | Deterministic replay, faults/cancellation, bounded resource usage and recovery evidence | AZP-05, AZP-09, AZP-12 |
+| Independent installation | 8 | Clean-clone and wheel install across Linux/macOS/Windows; offline JSON path, optional OSS extras | AZP-14 |
+| Documentation | 5 | English quickstart, examples, API/schema reference, honest limitations and safe public docs/demo | AZP-14 |
+| CI/supply chain | 7 | Green required checks on exact SHA, pinned reviewed actions, dependency/secret scan, SBOM/provenance | AZP-00-H, AZP-13/14 |
+| Release/versioning | 5 | SemVer, reproducible artifacts, checksums/signatures and independent verification | AZP-15 |
+| License/governance | 4 | MIT authored code, third-party license inventory, CONTRIBUTING/SECURITY, full history/IP review | OSS-01/02 |
+| Differentiation | 5 | Transparent benchmark vs relevant alternatives using same synthetic cases, false-positive/negative denominators and reproducible commands | AZP-06/12 |
+| Community | 6 | Real independent installs, feedback, issue response and contributor onboarding; report actual numbers only | AZP-16 |
+
+## Priority order and exit criteria
+
+- Q0 (P0, immediate): stop treating stacked PRs as accepted. Resolve runner/account issue #3; independently obtain full clean-clone tests on final candidate and hosted green exact-SHA checks. Review and merge PR #4, #5, #6, #7 and subsequent PRs in order, retarget each child as needed, verify branch protection eligibility, no forced bypass.
+- Q1 (P0, before any real I/O): complete AZP-04 independent scope review; keep AZP-05A fixture-only; AZP-05B requires separately reviewed actual transport and isolated tests, not just metadata checks. No unsafe feature enabled while CI is red.
+- Q2 (P0, early public alpha): bring OSS-01–05 forward after Q0. Audit all reachable history/branches and rights, redact sensitive fixtures, verify clean installs and release docs. Obtain owner approval for Public visibility; verify anonymous clone. If private-plan protection is unavailable, document the limitation and recheck effective rules immediately after approved visibility change before accepting contributions. Alpha is not GA.
+- Q3 (P0): finish core product, reproducible ground-truth tests and all G01–G14. Publish signed/checksummed release, SBOM, provenance and independent verification instructions. No unverified Production or compliance claims.
+- Q4 (P1): report actual coverage and fuzz/mutation evidence, OpenSSF Scorecard output with tool version and exceptions, comparative benchmarks, external security review, accessibility and platform QA.
+- Q5 (P2): publish English docs, maintain response policy, collect real community feedback, track adoption and fix issues. No target score awarded without evidence.
+
+As of 2026-11-25 main remains at 45c0571; PRs #4–#7 unmerged; latest AZP-04 hosted run 45573574290 failed with all four jobs steps=null. No root cause confirmed, no Scorecard/coverage score measured, no release or public visibility verified. Record exact SHAs, tool versions, test commands, reviewer, outcomes and residual risk for each gate. The 12-dimension rubric is a project-specific assessment, not an industry certification.

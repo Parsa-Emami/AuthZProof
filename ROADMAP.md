@@ -78,6 +78,14 @@ A bounded, offline v1 authorization expectation matrix with explicit RBAC/ABAC/d
 
 Offline safety preflight with versioned manifest, explicit digest confirmation, loopback-only origin validation, exact read-only route/case allowlist, expiry/revocation, bounded simulated budgets, stop-file checks and sanitized audit output. See [scope gate](docs/SCOPE_GATE.md). Fifteen targeted local tests passed; exact-SHA full CI and prior gates remain pending. The pass never authorizes actual execution; real transport/peer validation, runtime request budgets and in-flight cancellation require AZP-05 integration and independent acceptance.
 
+## AZP-05A fixture transport candidate
+
+Offline deterministic outcome simulation with independent fixture inputs, bounded virtual budgets, fault and cancellation states, and status-only reports. Eleven focused local tests pass; no HTTP client or live permission added. See [fixture transport](docs/FIXTURE_TRANSPORT.md). AZP-05B remains blocked.
+
+## High-quality public OSS target
+
+See [weighted quality roadmap](docs/QUALITY_ROADMAP.md) for 12 evidence dimensions (100 points), aspirational 93/100 and Scorecard 9/10, measured sensitive-logic branch coverage target >=85%, independent audit, reproducible releases and real community adoption. Prioritize Q0 clean-clone/CI acceptance and early audited alpha rather than adding unaccepted phases indefinitely.
+
 ## 5. Next implementation batch
 
-**AZP-05 next (blocked for live execution):** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.
+**Q0 acceptance next; AZP-05B blocked for live execution:** first accept AZP-00-H/AZP-02/AZP-03/AZP-04 with full tests and hosted CI; then build an independently reviewed lab-only transport with real enforcement, preserving actor/resource/case bindings. Treat unknown/conflicting expectations and offline preflight output as non-executable. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

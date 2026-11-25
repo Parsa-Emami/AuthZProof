@@ -37,6 +37,7 @@ Portable local verification: `python scripts/check.py` (Python 3.11+). Hosted CI
 - Bundled v1 JSON Schemas, deterministic canonicalization and server declaration provenance (no raw URLs in inspect output).
 - Explicit offline RBAC/ABAC/direct ReBAC expectation matrix with unknown/conflict states and guarded v1 policy export; see [matrix contract](docs/MATRIX.md).
 - Offline safety scope preflight with explicit confirmation, loopback-only origin, allowlist, expiry and stop-file checks; see [scope gate](docs/SCOPE_GATE.md). A dry-run pass never authorizes live execution.
+- Offline synthetic outcome simulation (virtual timeout, budget, cancellation and mismatch); see [fixture transport](docs/FIXTURE_TRANSPORT.md). Not an HTTP client.
 - Strict, finite JSON policy cases (operation, role, actor/target tenant, expected status, intent label).
 - Offline exact status comparison, missing-case detection and nonzero exit on failures.
 - Machine-readable JSON and SARIF 2.1.0 for CI annotation; synthetic failing and passing fixtures.
@@ -53,6 +54,7 @@ Operate against your own synthetic fixtures or systems for which you have explic
 ## Design and documentation
 
 - [Implementation roadmap: AZP-00 through AZP-16](ROADMAP.md)
+- [Evidence-led quality roadmap](docs/QUALITY_ROADMAP.md)
 - [Public open-source distribution plan](docs/PUBLIC_RELEASE_PLAN.md)
 - [Input contracts and schemas](docs/CONTRACTS.md)
 - [Task-level implementation backlog](docs/IMPLEMENTATION_BACKLOG.md)
