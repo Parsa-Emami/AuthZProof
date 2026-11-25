@@ -62,7 +62,7 @@ class MatrixTests(unittest.TestCase):
         for row in self.doc["operation_resources"]:
             row["resource_ids"].reverse()
         self.assertEqual(baseline, self.generate())
-        self.doc["rules"][0]["expected_status"] = 201
+        next(rule for rule in self.doc["rules"] if rule["id"] == "read-same")["expected_status"] = 201
         changed = self.generate()
         self.assertNotEqual(baseline["expectation_digest"], changed["expectation_digest"])
         self.assertEqual([r["case_id"] for r in baseline["rows"]], [r["case_id"] for r in changed["rows"]])

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import stat
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -92,14 +93,27 @@ def scope_plan(report: dict[str, Any], operations: dict[str, Any]) -> dict[str, 
             "dry_run": True, "network_requests": False, "execution_authorized": False}
 
 
-def _active(issued: datetime, expires: datetime, now: datetime, stop_file: Path) -> None:
+def _parent_identity(stop_file: Path) -> tuple[int, int]:
+    try:
+        info = stop_file.parent.stat()
+    except OSError as exc:
+        raise ScopeError("stop_file_parent_unavailable") from exc
+    if not stat.S_ISDIR(info.st_mode):
+        raise ScopeError("stop_file_parent_unavailable")
+    return info.st_dev, info.st_ino
+
+
+def _active(issued: datetime, expires: datetime, now: datetime, stop_file: Path,
+            parent_identity: tuple[int, int]) -> None:
     if now.tzinfo is None or not issued <= now < expires:
         raise ScopeError("approval_not_current")
+    if _parent_identity(stop_file) != parent_identity:
+        raise ScopeError("stop_file_parent_changed")
     try:
-        if not stop_file.parent.is_dir():
-            raise ScopeError("stop_file_parent_unavailable")
         stop_file.lstat()
     except FileNotFoundError:
+        if _parent_identity(stop_file) != parent_identity:
+            raise ScopeError("stop_file_parent_changed")
         return
     except OSError as exc:
         raise ScopeError("stop_file_unavailable") from exc
@@ -107,7 +121,8 @@ def _active(issued: datetime, expires: datetime, now: datetime, stop_file: Path)
 
 
 def check_scope(manifest: dict[str, Any], plan: dict[str, Any], *, confirm: str | None,
-                stop_file: Path, clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> dict[str, Any]:
+                stop_file: Path, clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+                manifest_loader: Callable[[], dict[str, Any]] | None = None) -> dict[str, Any]:
     exact_fields(manifest, FIELDS, "scope manifest")
     if manifest["version"] != "1" or manifest["purpose"] != "synthetic-local-lab":
         raise ScopeError("unsupported_manifest_contract")
@@ -120,7 +135,10 @@ def check_scope(manifest: dict[str, Any], plan: dict[str, Any], *, confirm: str 
     issued, expires = _timestamp(manifest["issued_at"]), _timestamp(manifest["expires_at"])
     if not timedelta(0) < expires - issued <= MAX_TTL:
         raise ScopeError("invalid_approval_ttl")
-    _active(issued, expires, clock(), stop_file)
+    stop_file = stop_file.absolute()
+    parent_identity = _parent_identity(stop_file)
+    initial_time = clock()
+    _active(issued, expires, initial_time, stop_file, parent_identity)
     if not isinstance(manifest["plan_digest"], str) or not DIGEST.fullmatch(manifest["plan_digest"]) or manifest["plan_digest"] != plan["plan_digest"]:
         raise ScopeError("plan_digest_mismatch")
     limit = _bounded(manifest["max_requests"], MAX_REQUESTS)
@@ -149,19 +167,37 @@ def check_scope(manifest: dict[str, Any], plan: dict[str, Any], *, confirm: str 
     if approved_routes != required:
         raise ScopeError("route_allowlist_mismatch")
     manifest_digest = digest(manifest)
+    last_time = initial_time
+
+    def recheck() -> None:
+        nonlocal last_time
+        now = clock()
+        _active(issued, expires, now, stop_file, parent_identity)
+        if now < last_time:
+            raise ScopeError("approval_clock_reversed")
+        last_time = now
+        try:
+            current = manifest if manifest_loader is None else manifest_loader()
+            current_digest = digest(current)
+        except (InputError, OSError, TypeError, ValueError, RecursionError) as exc:
+            raise ScopeError("manifest_reload_failed") from exc
+        if current_digest != manifest_digest:
+            raise ScopeError("manifest_changed_during_review")
+
     result = {"version": "1", "approval_id": approval_id, "manifest_digest": manifest_digest,
               "plan_digest": plan["plan_digest"], "dry_run": True, "network_requests": False,
               "execution_authorized": False, "selected_cases": len(ids), "request_budget": limit,
               "declared_concurrency_cap": concurrency, "simulated_concurrency": 1,
               "dns": False, "redirects": False, "proxy": False, "audit": []}
     if confirm is None:
+        recheck()
         result["decision"] = "review_only"
         return result
     if not isinstance(confirm, str) or not DIGEST.fullmatch(confirm) or confirm != manifest_digest:
         raise ScopeError("explicit_manifest_confirmation_mismatch")
     for index, case_id in enumerate(sorted(ids), 1):
-        _active(issued, expires, clock(), stop_file)
+        recheck()
         result["audit"].append({"sequence": index, "case_id": case_id, "event": "dry_run_scope_match"})
-    _active(issued, expires, clock(), stop_file)
+    recheck()
     result["decision"] = "dry_run_pass"
     return result

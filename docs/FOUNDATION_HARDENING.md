@@ -30,3 +30,7 @@ The initial input-module check on Python 3.13.5 exposed that deeply nested JSON 
 
 ## Known boundaries
 No live HTTP client, credential processing, security certification or verified isolation. Strict fields intentionally reject unrecognized policy/observation metadata; versioned schema migration belongs in AZP-02. Input size is bounded; comprehensive parser fuzzing and schema validation remain pending.
+
+## Q0 update
+
+See [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md) for current failure evidence, exact-SHA snapshot checks and sequential PR acceptance. H-05–H-07 remain blocked; workflow refactoring is not a diagnosis or proof of restored runner allocation.

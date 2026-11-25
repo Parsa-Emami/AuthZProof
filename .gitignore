@@ -23,3 +23,9 @@ build/
 
 /local-scope.json
 /STOP
+
+/.wheel-test/
+/private-audit/
+
+/.venv-core/
+/.venv-extras/

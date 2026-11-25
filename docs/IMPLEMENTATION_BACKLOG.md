@@ -40,3 +40,67 @@ This supplements ROADMAP.md, not a claim of completed work. AZP-02.01–03 are i
 
 ## Definition of done
 Every task must have a reviewed change, reproducible positive and negative tests, no sensitive fixture content, updated documentation, exact tested commit and green hosted CI. Record remaining limitations. Scope-related work must stay strictly within explicitly authorized local synthetic labs. Publication, credentials, network-enabled testing and infrastructure changes require the relevant gates; do not treat a task checklist as evidence.
+
+## Q0 acceptance checkpoint
+
+See [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md) for Q0-01–09, evidence, commands and blocked items. Seven targeted tests of the new harness passed; full-suite and hosted acceptance remain unverified.
+
+## Q1 preliminary review checkpoint
+
+Track Q1-F01–F03 and Q0-F01 in Q1_SAFETY_REVIEW.md. Twenty-six focused tests pass; full independent acceptance is pending. AZP-05B remains blocked.
+
+## Q2 public alpha checkpoint
+
+Track Q2-01–12 in Q2_PUBLIC_ALPHA.md. Nine local synthetic tests pass for the history audit and wheel SBOM tools; full private history audit and real candidate packaging/install evidence remain outstanding.
+
+## Q2-H acceptance checkpoint
+
+See Q2_H_ACCEPTANCE.md for Q2-H01–09. Actual local full-suite and core wheel install evidence, corrected matrix determinism test; complete history/privacy/IP, full sdist, independent QA, hosted and release gates still blocked.
+
+## Alpha gate checkpoint
+
+See ALPHA_RELEASE_GATE.md. Added exact candidate evidence validator, distribution source checker, 21 focused tests and complete six-pattern screening of the enumerated branch-reachable file blobs. Current release state NO-GO; prioritize independent acceptance and infrastructure, not more feature phases.
+
+## Offline build and QA checkpoint
+
+See OFFLINE_BUILD_AND_QA.md. Trusted exact-tree build helper, canonical sdist, four new tests, synthetic integration and targeted advisory review completed. Obtain complete clean clone and patched/reviewed build tools; run full artifact/SBOM/advisory and independent OS checks, owner signoff and deferred CI before publication.
+
+## AZP-06 checkpoint
+
+AZP-06.01–02 offline synthetic scope implemented: fixed/fault-seeded role/ownership/tenant lab, explicit resource/effect checks, schema, CLI and fixture corpus with allow/deny controls and ground-truth counts. 13 new tests, 157/157 local full extras, 146 core passes plus 11 optional skips. See SEMANTIC_FIXTURES.md. Actual HTTP adapter, real response extraction, independent benchmark and full acceptance remain pending. Next offline phase AZP-07; live transport remains gated.
+
+## AZP-07 checkpoint
+
+Offline synthetic portion of AZP-07.01–02 implemented: persona and metadata contracts, token purpose, issuer/audience/subject/scope/nonce, temporal and revocation/replacement fixture cases, claim-value omission, CLI and schema. Local issuer, real credential handling and scoped transport not implemented. 19 built-in cases, 14 new tests; full reconstructed 171 extras passes, 159 core passes plus 12 optional skips. See AUTHN_CONTRACTS.md. Next offline phase AZP-08.
+
+## AZP-08 checkpoint
+
+Offline synthetic scope of AZP-08.01–02 implemented: property read/write controls, full state/effect checks, explicit synthetic consent, reset per case, actor-scoped replay and stale revision schedule. 17 focused tests pass; 3 CLI integration tests added but unexecuted. See MUTATION_FIXTURES.md. Real property observations, external consent/rollback and concurrent race evidence remain outstanding. Next offline phase AZP-09.
+
+## AZP-09 checkpoint
+
+Offline three-domain-engine portion of AZP-09.01–02 implemented: serial orchestration, versioned SDK/manifest, deterministic case and finding identities, evidence normalization/verification, scope-aware comparison, declared control gates. 33 focused/inherited tests pass; 36 fixed cases and eight seeded failure cases detected. See ORCHESTRATION.md. Primary CLI/full-suite, other existing engine adapters, independent SDK compatibility and hosted acceptance remain pending. Next offline phase AZP-10.
+
+## AZP-10 checkpoint
+
+Offline reporting candidate: JSON/SARIF/JUnit/HTML/evidence rendering, gate-aware executive and comparison summaries, contextual OWASP tags, assertion-vulnerability separation, deterministic fingerprints, escaping/CSP, report schema and integration guidance. 51 focused/inherited tests pass (18 new). Primary CLI/full suite and formal SARIF/consumer validation, independent browser review and hosted acceptance remain pending; no live output or publication. See REPORTING.md. Next offline candidate AZP-11.
+
+## AZP-11 checkpoint
+
+Read-only local dashboard candidate implemented: verified snapshot, overview, coverage and findings navigation/filtering, baseline and evidence views, four export formats, responsive accessible markup and local capability/request restrictions. 63 focused/inherited tests pass, loopback HTTP and static Chromium rendering checked. Browser-to-server E2E blocked by environment policy; full primary CLI, independent browser/accessibility/security and hosted acceptance pending. See DASHBOARD.md. Next AZP-12.
+
+## AZP-12 checkpoint
+
+Local performance candidate implemented: fixed 36/1,026-case workloads, child deadline, measured latency/CPU/heap metrics, budget checks, integrity, baseline comparison, optional structured events and standalone metrics HTML. 12 focused tests passed; actual 10 standard and five large samples recorded. Hard OS memory limits, system CPU utilization, signal-driven cancellation test, full suite and independent benchmarks remain open. See PERFORMANCE.md.
+
+## AZP-13 checkpoint
+
+Offline supply-chain candidate implemented: trusted SHA-256 lock and wheelhouse closure, strict RECORD/member checks, bundle digest/identity, build version floors and preflight. 23 focused tests pass; old installed toolchain rejected. Full real wheelhouse, current advisory/license/vendor review, final artifacts, SBOM official validation, signed provenance, CI pins and independent acceptance remain pending. See SUPPLY_CHAIN.md. Next AZP-14.
+
+## AZP-14 checkpoint
+
+Portable developer launcher and guides implemented; eight new tests and 98 inherited tests pass locally. README and contributor/install docs aligned with AZP-13. Complete checkout, actual platform-specific locks, Windows/macOS/Python 3.11, final artifacts, complete regression, independent reviews and deferred CI remain open. See PORTABILITY.md. Next AZP-15 acceptance; no automatic public release.
+
+## AZP-15 checkpoint
+
+See FINAL_ACCEPTANCE.md for all 15 tasks and closure criteria. Snapshot verifier/manifest implemented and tested, remote baseline inventory verified, 117 focused tests pass, core 91 pass/26 skips, current-source pattern screen completed. Local snapshot incomplete (22/145), build preflight blocked, final artifacts/complete regression/independent reviews/CI and merge remain open. NO-GO; finish acceptance, not additional feature development.

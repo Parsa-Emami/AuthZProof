@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "baseline_commit": "b590a37e0b6086c699f533d9966a2a916636a67b",
+  "baseline_tree": "2e6f0c3d40b0a8e568a543975b9616f4c23f42f2",
+  "date": "2026-11-25",
+  "platform": "Linux",
+  "python": "3.13.5",
+  "setuptools": "82.0.1",
+  "tests": {
+    "scope": "local reconstructed runtime, tests, fixtures and scripts with two new tested files; not a full remote clone",
+    "full_extras": {
+      "tests": 144,
+      "passed": 144,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "check_exit": 0
+    },
+    "core_only": {
+      "tests": 144,
+      "passed": 134,
+      "skipped": 10,
+      "errors": 0,
+      "failures": 0,
+      "check_exit": 0
+    },
+    "new_tests": 4,
+    "verified_new_blobs": {
+      "scripts/release_build.py": "2ffda5ac13d13044672fe5c4f466927776a59efc",
+      "tests/test_release_build.py": "67be84b294f78ae2429811b23d8b98527f2bc9a1"
+    }
+  },
+  "build_integration": {
+    "scope": "synthetic Git integration repository containing baseline real runtime, schemas, README, license, NOTICE, manifest, pyproject and test scripts; synthetic remaining root documents and one guide; not a full candidate source tree",
+    "synthetic_commit": "9d129c4d19571a50b75842293cabc18ce1c1d403",
+    "synthetic_tree": "d5e439c3de84e6bdb6abcdee6728b5154d2bcc22",
+    "source_date_epoch": 1795599596,
+    "selected_source_files": 59,
+    "initial_sdist_reproducible": false,
+    "normalized_sdist": {
+      "filename": "authzproof-0.1.0.tar.gz",
+      "sha256": "be805cd58dcc83b4f8b1ae35f77d813ab6409f259fa0e4284c4dfba5d6605c96",
+      "repeated_builds": 2,
+      "byte_reproducible": true,
+      "source_files_matched": 59,
+      "final_candidate_artifact": false
+    },
+    "wheel": {
+      "filename": "authzproof-0.1.0-py3-none-any.whl",
+      "bytes": 28370,
+      "sha256": "5d8ce4c4d16dd7f8309ffccc5f5dfcf0edd4dab542bac1ff3bb28ec76916662f",
+      "repeated_builds": 2,
+      "byte_reproducible": true,
+      "source_runtime_files_matched": 14,
+      "baseline_readme_matches_metadata": true,
+      "baseline_package_inputs_git_hashes_matched": 19,
+      "core_sbom_generated": true,
+      "fresh_venv_install": true,
+      "doctor": 0,
+      "all_four_schema_commands": 0,
+      "verify_positive": 0,
+      "verify_negative": 1,
+      "pip_check": 0,
+      "full_remote_commit_artifact": false
+    }
+  },
+  "advisory_review": {
+    "scope": "targeted official advisories only; no comprehensive current CVE database audit",
+    "findings": [
+      {
+        "package": "pip",
+        "observed": "25.1.1",
+        "id": "CVE-2026-1703",
+        "affected": "<26.0",
+        "patched": "26.0",
+        "severity": "low",
+        "source": "https://github.com/advisories/GHSA-6vgw-5pg2-w6jp",
+        "state": "open_toolchain_upgrade"
+      },
+      {
+        "package": "pip",
+        "observed": "25.1.1",
+        "id": "CVE-2026-13346",
+        "affected": "<26.2.0",
+        "patched": "26.2.0",
+        "severity": "moderate",
+        "source": "https://github.com/advisories/GHSA-qwm4-qh6w-59xr",
+        "state": "open_toolchain_upgrade"
+      },
+      {
+        "package": "setuptools",
+        "observed": "82.0.1",
+        "id": "GHSA-h35f-9h28-mq5c",
+        "affected": "<=82.0.1",
+        "patched": null,
+        "severity": "moderate",
+        "source": "https://github.com/pypa/setuptools/security/advisories/GHSA-h35f-9h28-mq5c",
+        "state": "open_upstream_patch_not_listed_in_reviewed_advisory"
+      }
+    ],
+    "other_components": "no clearance inferred from limited search",
+    "schema_validation": "official schema unavailable locally; network DNS failed",
+    "dependency_upgrade_tested": false
+  },
+  "actions": "deferred; no workflow modifications or manual reruns",
+  "public_release_authorized": false
+}

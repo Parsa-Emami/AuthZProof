@@ -27,3 +27,37 @@ Target: 93/100 on the maintainer's weighted engineering rubric (aspirational, no
 - Q5 (P2): publish English docs, maintain response policy, collect real community feedback, track adoption and fix issues. No target score awarded without evidence.
 
 As of 2026-11-25 main remains at 45c0571; PRs #4–#7 unmerged; latest AZP-04 hosted run 45573574290 failed with all four jobs steps=null. No root cause confirmed, no Scorecard/coverage score measured, no release or public visibility verified. Record exact SHAs, tool versions, test commands, reviewer, outcomes and residual risk for each gate. The 12-dimension rubric is a project-specific assessment, not an industry certification.
+
+Q0 update: see [Q0_ACCEPTANCE.md](Q0_ACCEPTANCE.md). PR #8 has also failed hosted CI; all four jobs steps=null and two log fetches returned BlobNotFound. A reproducible verified-snapshot acceptance harness is implemented and its seven focused synthetic tests passed. Full repository and hosted acceptance remain blocked.
+
+Q0/Q1 follow-up: PR #9 head 4a7a3a4 also failed hosted checks with null steps; no root cause verified. Strict extras test counts and no-skip enforcement added; preliminary scope review closes local drift/clock/directory gaps. See Q1_SAFETY_REVIEW.md. Independent review, full clean-clone suite, CI, merges and protection still block acceptance. No public release or live HTTP.
+
+Q2 preparation: see Q2_PUBLIC_ALPHA.md. History inventory and selected file screening recorded, local audit and core wheel SBOM tools tested with nine synthetic cases. Full content audit, independent review, built artifacts, extras SBOMs and actual public alpha remain blocked. Q0 remains first priority.
+
+Q2-H follow-up: complete reconstructed runtime/test suite locally exercised, one erroneous test fixed. Full extras 113/113, core-only 109/109 plus four optional skips; reproducible core wheel and local fresh install verified. See Q2_H_ACCEPTANCE.md. Independent full checkout, actual final artifacts, hosted checks, protections and full history/rights audit remain blocking; no claimed rubric score.
+
+Alpha gate checkpoint: see ALPHA_RELEASE_GATE.md. Full enumerated 177-blob file-content pattern screen complete for baseline only; 134 local tests pass in full extras, 130 core passes plus four expected skips. Exact candidate evidence and artifact source checks added; no release authorization or achieved quality score. Q0/Q1/Q2 still blocked pending independent and hosted evidence, full history/rights and distribution checks.
+
+Offline checkpoint: 140 full-extras local tests pass, observed installed dependency/license evidence and privacy screening recorded. Core-only rerun interrupted. Actions work deferred; no merge or public visibility change. See OFFLINE_ACCEPTANCE.md.
+
+Offline build checkpoint: 144 reconstructed full-extras tests pass; core 134 pass with ten optional skips. Exact-source staged candidate build and canonical sdist, actual updated Wheel input verification, synthetic two-build reproducibility and independent OS runbook recorded. Toolchain advisories open; final full clone, independent and hosted evidence, official SBOM and rights gates remain outstanding. See OFFLINE_BUILD_AND_QA.md.
+
+AZP-06 checkpoint: local offline product engineering candidate, 157/157 full extras, 146 core passes with 11 optional skips; four hand-authored seeded faults detected, three beyond status-only checks. No new quality score, independent or hosted acceptance, public release or live execution. See SEMANTIC_FIXTURES.md.
+
+AZP-07 offline checkpoint: 19 synthetic metadata scenarios, 14 new tests, full reconstructed extras 171/171, core 159 pass/12 optional skips. No live authentication, real issuer, cryptographic verification, independent or hosted acceptance. No quality score inferred. See AUTHN_CONTRACTS.md.
+
+AZP-08 offline candidate: 17 focused engine/schema tests passed, 7/7 fixed cases and 4/4 seeded fault cases detected in a deterministic serial model. Three CLI integration tests added but not run. Full clone, final artifacts, independent/hosted acceptance and all release gates remain open. See MUTATION_FIXTURES.md.
+
+AZP-09 offline candidate: 16 new plus 17 inherited mutation tests passed in local exact-blob reconstruction; three-engine fixed suite 36/36, eight synthetic fault cases and twenty distinct findings. No full project/main CLI or independent/hosted acceptance. See ORCHESTRATION.md. No quality score or release authorization.
+
+AZP-10 offline reporting candidate: 51 focused/inherited local tests passed, five output formats and gate-consistent synthetic reporting. Formal SARIF schema, platform imports, primary CLI/full checkout, final artifacts and independent/hosted acceptance remain pending. See REPORTING.md. No new quality score or release authorization.
+
+AZP-11 offline candidate: 63 focused/inherited local tests pass; actual loopback HTTP and static Chromium desktop/mobile markup checked. Chromium navigation blocked by administrator policy, full browser E2E and independent accessibility/security remain open, as do full checkout and final artifacts. See DASHBOARD.md. No release authorization.
+
+AZP-12: 12 focused local tests pass and actual instrumented 36/1,026-case workload reports recorded. No independent performance guarantees, final package, hosted CI, full suite or release authorization. See PERFORMANCE.md.
+
+AZP-13: 23 focused tests pass; trusted lock/closure/RECORD and bundle bytes checked with synthetic fixtures. Updated build-tool floors and installed preflight; actual old environment blocked. No comprehensive advisory clearance, real vetted locks, final builds, signed provenance, full suite or hosted acceptance. See SUPPLY_CHAIN.md.
+
+AZP-14 focused local run 106/106 (eight new) with source launcher and portability documentation. Actual full clone, Windows/macOS, Python 3.11, reviewed locks and final artifacts unverified. No quality score or release approval. See PORTABILITY.md.
+
+AZP-15 evidence: complete remote baseline tree manifest identity, local snapshot incomplete (22/145), 117 focused extras pass and 91 core passes/26 optional skips. Current file text screen with four pattern groups returns zero matches, not comprehensive audit. Installed toolchain preflight blocked; all final acceptance blockers remain recorded in FINAL_ACCEPTANCE.md. No measured quality score or release approval.

@@ -50,3 +50,17 @@ The network executor must not be implemented without scope enforcement, DNS+redi
 ## Change control
 
 ADR required for new network surface, secret storage mechanism, OAuth integration, cloud dependency, fixture mutation, or change of license. Every feature links a negative control, a passing control, and reproducible evidence. Architecture remains CLI-first; UI is optional, hosted SaaS is not mandatory.
+
+AZP-06: `semantic.py` implements a separate v1 synthetic semantic fixture evaluator and in-memory lab. CLI `semantic` selects a built-in lab variant or one local fixture; `schema semantic` exposes the structural contract. Existing policy, matrix and status-only verification interfaces remain unchanged. Synthetic observations contain IDs/status/count only; independent extraction, live execution and orchestration remain future work. See SEMANTIC_FIXTURES.md.
+
+AZP-07: `authn.py` evaluates separate versioned synthetic authentication metadata and persona/case expectations; `authn --lab` or `--fixture` and `schema authn` expose the offline module. Reuses bounded input and synthetic ID/integer helpers; no external dependency or actual authn protocol. Results contain case-level decisions and fixed reasons, no claim values. See AUTHN_CONTRACTS.md.
+
+AZP-08: mutation.py adds a separate v1 synthetic fixture evaluator with one in-memory state and actor-scoped key cache per case. Ordered read/write steps compare status, visible/changed fields, complete post-state and cumulative revisions/effects. No transport or storage; CLI mutation selects fixed/fault-seeded built-in lab or custom fixed-model fixture. See MUTATION_FIXTURES.md.
+
+AZP-09: orchestration.py exposes SDK contract v1 for three closed synthetic adapters. Jobs are independent and serial; normalized case/reason records feed deterministic evidence aggregation and checked baseline comparison. No dynamic adapters, live transport or cross-engine state. See ORCHESTRATION.md.
+
+AZP-10: reporting.py verifies orchestration evidence before building a gate-aware normalized report; five renderers emit JSON, SARIF, JUnit, HTML or verified evidence. Ordinary outputs hash job labels; evidence export preserves original logical content. No network or publishing adapter. See REPORTING.md.
+
+AZP-11: dashboard.py prepares an immutable-in-practice read-only report snapshot and four export payloads at launch, serves bounded allowlisted GET views over loopback using the standard library. No live scanner adapter, data upload, browser scripting or persistent state. See DASHBOARD.md.
+
+AZP-12: performance.py measures fixed synthetic orchestration workloads in trusted child processes; checked JSON summaries and static HTML are local artifacts. No dynamic adapter or telemetry. See PERFORMANCE.md.

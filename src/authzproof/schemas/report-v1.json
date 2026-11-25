@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthZProof synthetic reporting v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "mode", "network_requests", "execution_authorized", "run_id", "source_evidence_sha256", "passed", "summary", "jobs", "findings", "gates", "comparison", "limitation"],
+  "properties": {
+    "version": {"const": "1"},
+    "mode": {"const": "synthetic_reporting"},
+    "network_requests": {"const": false},
+    "execution_authorized": {"const": false},
+    "run_id": {"$ref": "#/$defs/digest"},
+    "source_evidence_sha256": {"$ref": "#/$defs/digest"},
+    "passed": {"type": "boolean"},
+    "summary": {"$ref": "#/$defs/summary"},
+    "jobs": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/job"}},
+    "findings": {"type": "array", "maxItems": 15000, "items": {"$ref": "#/$defs/finding"}},
+    "gates": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/gate"}},
+    "comparison": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/comparison"}]},
+    "limitation": {"const": "Synthetic offline assertions only; vulnerability severity unassessed. Hashes do not prove execution or authenticity."}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": "integer", "minimum": 0, "maximum": 15000},
+    "engine": {"enum": ["authn", "semantic", "mutation"]},
+    "reason": {"enum": ["missing_observation", "status_mismatch", "unexpected_resource", "missing_required_resource", "effect_count_mismatch", "visible_fields_mismatch", "changed_fields_mismatch", "revision_mismatch", "state_mismatch", "decision_mismatch"]},
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["jobs", "cases", "passed_cases", "failed_cases", "findings", "blocking_gates"],
+      "properties": {"jobs": {"$ref": "#/$defs/count"}, "cases": {"$ref": "#/$defs/count"}, "passed_cases": {"$ref": "#/$defs/count"}, "failed_cases": {"$ref": "#/$defs/count"}, "findings": {"$ref": "#/$defs/count"}, "blocking_gates": {"$ref": "#/$defs/count"}}
+    },
+    "case": {
+      "type": "object", "additionalProperties": false, "required": ["case_key", "passed", "reasons"],
+      "properties": {"case_key": {"$ref": "#/$defs/digest"}, "passed": {"type": "boolean"}, "reasons": {"type": "array", "maxItems": 10, "uniqueItems": true, "items": {"$ref": "#/$defs/reason"}}},
+      "if": {"properties": {"passed": {"const": true}}}, "then": {"properties": {"reasons": {"maxItems": 0}}}, "else": {"properties": {"reasons": {"minItems": 1}}}
+    },
+    "job": {
+      "type": "object", "additionalProperties": false, "required": ["job_key", "engine", "complete_controls", "cases"],
+      "properties": {"job_key": {"$ref": "#/$defs/digest"}, "engine": {"$ref": "#/$defs/engine"}, "complete_controls": {"type": "boolean"}, "cases": {"type": "array", "minItems": 1, "maxItems": 1500, "items": {"$ref": "#/$defs/case"}}}
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false, "required": ["id", "job_key", "case_key", "engine", "reason", "level", "vulnerability_severity", "owasp_context"],
+      "properties": {"id": {"$ref": "#/$defs/digest"}, "job_key": {"$ref": "#/$defs/digest"}, "case_key": {"$ref": "#/$defs/digest"}, "engine": {"$ref": "#/$defs/engine"}, "reason": {"$ref": "#/$defs/reason"}, "level": {"const": "error"}, "vulnerability_severity": {"const": "unassessed"}, "owasp_context": {"type": "array", "uniqueItems": true, "maxItems": 2, "items": {"enum": ["API1:2023", "API2:2023", "API3:2023", "API5:2023"]}}}
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false, "required": ["id", "code", "subject"],
+      "properties": {"id": {"$ref": "#/$defs/digest"}, "code": {"enum": ["incomplete_controls", "missing_engine", "baseline_scope_changed"]}, "subject": {"type": "string"}},
+      "allOf": [
+        {"if": {"properties": {"code": {"const": "incomplete_controls"}}}, "then": {"properties": {"subject": {"$ref": "#/$defs/digest"}}}},
+        {"if": {"properties": {"code": {"const": "missing_engine"}}}, "then": {"properties": {"subject": {"$ref": "#/$defs/engine"}}}},
+        {"if": {"properties": {"code": {"const": "baseline_scope_changed"}}}, "then": {"properties": {"subject": {"const": "comparison"}}}}
+      ]
+    },
+    "comparison": {
+      "type": "object", "additionalProperties": false,
+      "required": ["baseline_run_id", "baseline_evidence_sha256", "same_inputs", "passed", "changed_inputs", "added", "removed", "regression_candidates", "improvements", "new_findings", "resolved_findings"],
+      "properties": {"baseline_run_id": {"$ref": "#/$defs/digest"}, "baseline_evidence_sha256": {"$ref": "#/$defs/digest"}, "same_inputs": {"type": "boolean"}, "passed": {"type": "boolean"}, "changed_inputs": {"$ref": "#/$defs/count"}, "added": {"$ref": "#/$defs/count"}, "removed": {"$ref": "#/$defs/count"}, "regression_candidates": {"$ref": "#/$defs/count"}, "improvements": {"$ref": "#/$defs/count"}, "new_findings": {"$ref": "#/$defs/count"}, "resolved_findings": {"$ref": "#/$defs/count"}}
+    }
+  }
+}

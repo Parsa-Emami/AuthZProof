@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "baseline_commit": "597aa344f527af94ab950bf4c77212f7f36a9b3e",
+  "baseline_tree": "f70e676f26fd725554b40bc6815e8b3a99fe6a8d",
+  "history_pattern_scan": {
+    "scope": "18 enumerated branch-reachable Git trees (17 previous trees plus baseline); text returned by blob SHA; excludes tags not enumerated, commit metadata, remote-only/deleted refs, issues, PR discussions, logs and artifacts",
+    "current_files": 77,
+    "historical_only_blob_hashes": 100,
+    "unique_blob_hashes_screened": 177,
+    "tree_blob_entries": 822,
+    "pattern_families": [
+      "private key marker",
+      "GitHub token",
+      "AWS access ID",
+      "JWT-like token",
+      "credential URI",
+      "quoted secret assignment"
+    ],
+    "pattern_matches": 0,
+    "failed_blob_reads": 0,
+    "independent_scanner": "pending",
+    "privacy_ip_review": "pending",
+    "full_history_audit_complete": false
+  },
+  "local_tests": {
+    "scope": "Previously verified reconstructed runtime/schema/test/fixture/script files plus four new locally tested files; not full Git clone",
+    "platform": "Linux",
+    "python": "3.13.5",
+    "new_test_methods": 21,
+    "full_extras": {
+      "tests": 134,
+      "passed": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "check_exit": 0
+    },
+    "core_only": {
+      "tests": 134,
+      "passed": 130,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "check_exit": 0
+    },
+    "tested_blobs": {
+      "scripts/alpha_gate.py": "574996736e7f688f87e468ec876c2d053bc303cc",
+      "tests/test_alpha_gate.py": "2cfd7b67f15e9fcd5da5b90634338c1ef95eef07",
+      "scripts/distribution_check.py": "4c8c798b2e8a6ddc12cee9f55250d47c109adba2",
+      "tests/test_distribution_check.py": "4d421ae2f0d52359626b83958fb2b9e59b637a47"
+    }
+  },
+  "artifact": {
+    "prior_wheel_sha256": "ad508d752d5991684f28c63f892d63342e1e0e1274d32555b4a9956ca8cd5dcc",
+    "runtime_files_matched": 14,
+    "licenses_matched": true,
+    "entry_point_matched": true,
+    "record_verified": true,
+    "full_final_candidate_sdist": "pending",
+    "scope": "Prior built wheel only, compared with locally reconstructed baseline runtime and licenses; not a new final-commit build"
+  },
+  "hosted": {
+    "run": 45579256085,
+    "conclusion": "failure",
+    "job_steps": null,
+    "root_cause": "unknown",
+    "main_sha": "45c057101509d1d2bde3f1b098fbb7233cb6a261",
+    "main_protected": false,
+    "open_prs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "public_release_authorized": false
+}

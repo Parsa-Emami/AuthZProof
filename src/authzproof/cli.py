@@ -12,6 +12,13 @@ from .openapi import inspect_spec, load_spec
 from .matrix import generate_matrix, export_policy
 from .scope import ScopeError, scope_plan, check_scope
 from .fixture_transport import FixtureError, simulate
+from .semantic import evaluate as evaluate_semantic, lab as semantic_lab
+from .authn import evaluate as evaluate_authn, lab as authn_lab
+from .mutation import evaluate as evaluate_mutation, lab as mutation_lab
+from .orchestration import configure_parser as configure_orchestration, execute as execute_orchestration
+from .reporting import configure_parser as configure_reporting, execute as execute_reporting
+from .dashboard import configure_parser as configure_dashboard, execute as execute_dashboard
+from .performance import configure_parser as configure_performance, execute as execute_performance
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -24,7 +31,27 @@ def main(argv: list[str] | None = None) -> int:
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
-    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope"))
+    schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation", "orchestration", "report"))
+    benchmark = commands.add_parser("benchmark", help="measure and compare synthetic workload performance offline")
+    configure_performance(benchmark)
+    dashboard = commands.add_parser("dashboard", help="serve a read-only synthetic evidence snapshot on loopback")
+    configure_dashboard(dashboard)
+    reporting = commands.add_parser("report", help="render verified synthetic evidence in JSON, SARIF, JUnit or HTML")
+    configure_reporting(reporting)
+    orchestration = commands.add_parser("orchestration", help="aggregate synthetic checks and compare evidence offline")
+    configure_orchestration(orchestration)
+    mutation = commands.add_parser("mutation", help="check synthetic field access and replay schedules offline")
+    mutation_source = mutation.add_mutually_exclusive_group(required=True)
+    mutation_source.add_argument("--lab", choices=("fixed", "vulnerable"))
+    mutation_source.add_argument("--fixture", type=Path)
+    authn = commands.add_parser("authn", help="check synthetic OAuth2/OIDC claim contracts offline")
+    authn_source = authn.add_mutually_exclusive_group(required=True)
+    authn_source.add_argument("--lab", action="store_true")
+    authn_source.add_argument("--fixture", type=Path)
+    semantic = commands.add_parser("semantic", help="check synthetic resource and effect expectations offline")
+    source = semantic.add_mutually_exclusive_group(required=True)
+    source.add_argument("--lab", choices=("fixed", "vulnerable"))
+    source.add_argument("--fixture", type=Path)
     scope = commands.add_parser("scope", help="review or simulate a local scope manifest; never executes requests")
     scope.add_argument("--spec", required=True, type=Path)
     scope.add_argument("--matrix", required=True, type=Path)
@@ -64,6 +91,26 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "schema":
             print(json.dumps(schema_document(args.kind), indent=2))
             return 0
+        if args.command == "benchmark":
+            return execute_performance(args)
+        if args.command == "dashboard":
+            return execute_dashboard(args)
+        if args.command == "report":
+            return execute_reporting(args)
+        if args.command == "orchestration":
+            return execute_orchestration(args)
+        if args.command == "mutation":
+            result = mutation_lab(args.lab) if args.lab else evaluate_mutation(read_json(args.fixture))
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["failed"] or not result["complete_controls"] else 0
+        if args.command == "authn":
+            result = authn_lab() if args.lab else evaluate_authn(read_json(args.fixture))
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["failed"] or not result["complete_controls"] else 0
+        if args.command == "semantic":
+            result = semantic_lab(args.lab) if args.lab else evaluate_semantic(read_json(args.fixture))
+            print(json.dumps(result, indent=2))
+            return 1 if result["summary"]["failed"] or not result["complete_controls"] else 0
         if args.command == "inspect":
             print(json.dumps(inspect_spec(load_spec(args.spec)), indent=2))
             return 0
@@ -76,7 +123,10 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 if args.stop_file is None:
                     raise ScopeError("stop_file_required")
-                result = check_scope(read_json(args.manifest), result, confirm=args.confirm, stop_file=args.stop_file)
+                manifest_path = args.manifest.absolute()
+                result = check_scope(read_json(manifest_path), result, confirm=args.confirm,
+                                     stop_file=args.stop_file,
+                                     manifest_loader=lambda: read_json(manifest_path))
             print(json.dumps(result, indent=2))
             return 0
         if args.command == "matrix":

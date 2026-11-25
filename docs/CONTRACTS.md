@@ -15,17 +15,15 @@ The parser validates same-document JSON Pointer references only. External/file/H
 Bundled Draft 2020-12 policy and observation schemas describe v1. The runtime remains dependency-free for JSON and additionally enforces unique IDs, known operation/case references and actual integer HTTP statuses (no booleans or floating-point encodings). JSON Schema alone cannot express all these constraints. Unknown versions fail closed. Migration currently validates and canonicalizes v1 to v1; no invented v2 or lossy conversion. Introduce future versions with explicit migrations and compatibility tests.
 
 ```sh
-python -m pip install -e '.[yaml]'
 authzproof inspect --spec examples/openapi.yaml
 authzproof schema policy
 authzproof schema observations
 authzproof migrate --spec examples/openapi.json --policy examples/policy.json
 authzproof migrate --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
-python -m pip install -e '.[test]'
 python scripts/check.py
 ```
 
-After installation, use requires no cloud or network; dependency acquisition is separate. CLI exit 0 means valid or matching inputs, 1 means a status mismatch, 2 means invalid or unsupported input; typed diagnostics name the error class. Tests cover compatibility, canonical ordering, reference restrictions, unsafe YAML, schema resources and CLI commands. Optional dependency tests must actually execute, not skip, for acceptance. Full OpenAPI validation and generalized schema resolution are not claimed.
+Provision optional YAML/test dependencies only through the current [reviewed supply-chain process](SUPPLY_CHAIN.md). Source-mode commands via scripts/dev.py require no installation of AuthZProof. Dependency acquisition is separate. CLI exit 0 means valid or matching inputs, 1 means a status mismatch, 2 means invalid or unsupported input; typed diagnostics name the error class. Tests cover compatibility, canonical ordering, reference restrictions, unsafe YAML, schema resources and CLI commands. Optional dependency tests must actually execute, not skip, for acceptance. Full OpenAPI validation and generalized schema resolution are not claimed.
 
 ## Local module evidence (2026-11-25)
 
