@@ -62,6 +62,14 @@ AZP-00-H is an additional hardening checkpoint (not a replacement for the 17 ori
 - **Report generation:** escape HTML, scrub secrets/PII and prevent CSV formula injection; output no exploitable target enumeration.
 - **Releases:** every public statement maps to a passing test and explicit test environment; expose known limitations and confidence bounds.
 
+## Public distribution commitment
+
+The intended destination is a genuinely public MIT-licensed GitHub repository with anonymous clone, documented free local installation, source and test availability, reproducible releases and no mandatory paid services. Follow [public release plan](docs/PUBLIC_RELEASE_PLAN.md) (OSS-01–OSS-08). A sanitized public alpha may precede stable GA only after privacy/IP/history/license audit, verified core tests and explicit visibility approval; all G01–G14 still block v1.0.0.
+
+## AZP-02 implementation candidate
+
+Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation and canonical v1 migration, local OpenAPI 3.0/3.1 JSON and optional restricted YAML, bounded local reference inspection and server provenance are implemented in a stacked candidate branch. See [contracts](docs/CONTRACTS.md). Acceptance is pending exact-SHA tests and AZP-00-H infrastructure; no live runner or full OpenAPI validation is claimed.
+
 ## 5. Next implementation batch
 
 **AZP-02 → AZP-03:** formalize data schemas and policy coverage first. Follow with AZP-04 safety authorization gate *before* implementing any live HTTP adapter. Assign one PR per phase with strict definition-of-done, tests and reproducible proof. Do not create a v1 GitHub Release based only on documentation or initial offline CI.

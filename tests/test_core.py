@@ -34,11 +34,14 @@ class OfflineContractTests(unittest.TestCase):
         self.assertEqual(report["summary"]["failed"], 2)
         self.assertEqual({r["ruleId"] for r in sarif(report)["runs"][0]["results"]}, {"AZP001", "AZP002"})
 
-    def test_openapi_version_must_be_31(self):
+    def test_openapi_versions(self):
         spec = copy.deepcopy(self.spec)
         spec["openapi"] = "3.0.3"
-        with self.assertRaises(InputError):
-            operations_from_spec(spec)
+        self.assertEqual(operations_from_spec(spec), self.ops)
+        for version in ("2.0", "3.2.0", "3.1.invalid"):
+            spec["openapi"] = version
+            with self.subTest(version=version), self.assertRaises(InputError):
+                operations_from_spec(spec)
 
     def test_duplicate_operation_id_rejected(self):
         spec = copy.deepcopy(self.spec)

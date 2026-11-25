@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthZProof Policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "cases"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "operation_id",
+          "test_type",
+          "actor",
+          "target_tenant_id",
+          "allowed",
+          "expected_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "test_type": {
+            "enum": [
+              "AUTHN",
+              "BOLA",
+              "BFLA",
+              "SCOPE",
+              "TENANT",
+              "MASS_ASSIGNMENT",
+              "REPLAY",
+              "OTHER"
+            ]
+          },
+          "actor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "tenant_id"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "tenant_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              }
+            }
+          },
+          "target_tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "expected_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "allowed": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "expected_status": {
+                  "minimum": 200,
+                  "maximum": 299
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "expected_status": {
+                  "enum": [
+                    401,
+                    403,
+                    404
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

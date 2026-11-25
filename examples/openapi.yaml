@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Synthetic AuthZProof example
+  version: "1"
+paths:
+  /applications:
+    get:
+      operationId: listApplications
+      responses:
+        "200":
+          description: OK
+  /applications/{id}:
+    get:
+      operationId: getApplication
+      responses:
+        "200":
+          description: OK
+  /applications/{id}/review:
+    post:
+      operationId: reviewApplication
+      responses:
+        "200":
+          description: OK
+  /audit:
+    get:
+      operationId: listAudit
+      responses:
+        "200":
+          description: OK
