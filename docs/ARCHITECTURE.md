@@ -24,6 +24,8 @@ AZP-00-H tightens JSON ingestion: bounded binary reads, depth limit 64, strict U
 
 AZP-02 adds a bounded OpenAPI 3.0/3.1 registry, optional restricted YAML loader, same-document pointer validation, declaration provenance and bundled v1 schemas. See [contracts](CONTRACTS.md) for limits and migration behavior. The implementation remains offline; server provenance is not authorization.
 
+AZP-03 adds an offline matrix compiler: explicit synthetic declarations and operation-resource scope produce a deterministic report and guarded v1 policy export. See [MATRIX.md](MATRIX.md). Unknown/conflict rows do not become executable cases; actor/resource bindings remain in the report and require future scope enforcement.
+
 ## Target v1.0 architecture (NOT IMPLEMENTED)
 
 ```mermaid

@@ -19,6 +19,10 @@ def main():
     run(["-m", "compileall", "-q", "src"])
     run(["-m", "unittest", "discover", "-s", "tests", "-v"])
     run(["-m", "authzproof", "doctor"])
+    matrix = ["-m", "authzproof", "matrix", "--spec", "examples/openapi.json", "--matrix", "examples/matrix.json"]
+    run(matrix)
+    run(matrix + ["--require-complete"], 1)
+    run(matrix + ["--format", "policy", "--allow-partial"])
     common = ["--spec", "examples/openapi.json", "--policy", "examples/policy.json"]
     run(["-m", "authzproof", "plan", *common, "--format", "json"])
     run(["-m", "authzproof", "verify", *common, "--observations", "examples/observations-pass.json", "--format", "sarif"])
