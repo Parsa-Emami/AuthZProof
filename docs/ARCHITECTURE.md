@@ -20,6 +20,8 @@ No outbound HTTP, credential ingestion or token storage exists in the shipped Py
 
 **Outputs:** Markdown or JSON matrix from `plan`, JSON report and SARIF 2.1.0 from `verify`; `0` success, `1` mismatches, `2` invalid input. SARIF currently represents only unexpected/missing status regressions, never a confirmed exploit or full vulnerability scan.
 
+AZP-00-H tightens JSON ingestion: bounded binary reads, strict UTF-8, duplicate member/non-finite constant rejection and controlled malformed input errors. Policy and observation documents reject unexpected fields. OpenAPI is still a limited operation registry, not a full schema validator.
+
 ## Target v1.0 architecture (NOT IMPLEMENTED)
 
 ```mermaid

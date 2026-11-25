@@ -1,0 +1,41 @@
+# Executable implementation backlog
+
+This supplements ROADMAP.md, not a claim of completed work. All tasks below are pending except the implemented portions of AZP-00-H. Each ID is a reviewable work item; use one phase PR, trace tasks to tests, and record exact SHA/CI evidence. All mandatory acceptance criteria in ROADMAP.md and RELEASE_GATE.md still apply.
+
+| Phase / task | Deliverable | Acceptance evidence |
+| --- | --- | --- |
+| AZP-02.01 | JSON Schema for policy/observations, version migration | Unknown fields/versions rejected; backwards-compatible v1 fixtures |
+| AZP-02.02 | OpenAPI 3.0/3.1 JSON and safe YAML loader, bounded references | Contract goldens; malformed, duplicate, recursive and oversize input tests; no remote ref fetch |
+| AZP-02.03 | Stable operation/case IDs, typed diagnostics and schema docs | Deterministic IDs across ordering; CLI 0/1/2 regression |
+| AZP-03.01 | Explicit role/tenant/ownership/scopes and RBAC/ABAC/ReBAC representations | Matrix goldens; undeclared permissions unknown, never inferred |
+| AZP-03.02 | Positive/negative controls and coverage gaps | Deterministic matrix, missing/unknown counts, mutation of expected policies detected |
+| AZP-04.01 | Operator-approved scope manifest, expiry, method/route budgets | Dry-run default, invalid/expired scope refused |
+| AZP-04.02 | Destination policy, redirect/DNS validation and cancellation | Isolated lab tests deny every out-of-scope destination; no traffic by default |
+| AZP-05.01 | Bounded authorized lab-only executor and transport adapter | TLS verification, timeout/cancel, safe retry/rate limits with synthetic server |
+| AZP-05.02 | In-memory redaction and fault behavior | No sensitive log/report values; scoped negative network tests |
+| AZP-06.01 | Seeded vulnerable/fixed lab, role and ownership checks | Both controls reproducible; resource semantics, not status alone |
+| AZP-06.02 | Tenant isolation and false-positive/negative accounting | Ground truth corpus with documented denominators; no real customer data |
+| AZP-07.01 | Synthetic OAuth2/OIDC personas and token lifecycle | Local test issuer, wrong audience/issuer, expiry and revocation tests |
+| AZP-07.02 | Memory-only secret handling and scoped adapter | Secret canaries absent from artifacts/logs; no raw tokens in argv |
+| AZP-08.01 | Property-level assertions and mutation consent/rollback | Local fixture reset, permitted field controls, no external state mutation |
+| AZP-08.02 | Replay/idempotency and concurrency controls | Deterministic local one-effect checks, bounded test budget |
+| AZP-09.01 | Run orchestration, stable IDs, sanitized evidence and baseline diff | Re-run equivalence; missing/unknown cases tracked |
+| AZP-09.02 | Versioned adapters and public Python SDK contract | Compatibility tests, clear interfaces, no vendor lock-in |
+| AZP-10.01 | Validated JSON/SARIF/JUnit and HTML reports | Schema goldens, escaping/XSS tests, truthful severity |
+| AZP-10.02 | CI adapters and OWASP mapping | GitHub/GitLab/Jenkins local fixtures; no certification claim |
+| AZP-11.01 | Optional offline/local UI | Keyboard, accessibility and CSP tests; no mandatory account |
+| AZP-11.02 | Plan/results navigation and redacted export | Headless E2E, no cloud telemetry |
+| AZP-12.01 | Opt-in metrics, benchmark harness | Reproducible p95, memory, CPU and error metrics with workload recorded |
+| AZP-12.02 | Cancellation/recovery and comparison | Fault injection; benchmark methodology and limitations |
+| AZP-13.01 | Threat-model review, SAST/dependency/secret/license scans | Triaged findings; no untriaged exploitable high/critical issues |
+| AZP-13.02 | Fuzz/property/mutation testing and independent review | Reproducible seeds, coverage baseline, negative controls |
+| AZP-13.03 | Reproducible wheel/sdist/OCI, SBOM and provenance | Independent verification of checksums/signatures and dependencies |
+| AZP-14.01 | Windows/macOS/Linux clean-clone CI and protections | Green exact SHA and effective required checks |
+| AZP-14.02 | Contributor, SDK/API, quickstart and public docs site | Clean-clone reproduction, documented supported versions |
+| AZP-15.01 | RC, PyPI/OCI/GitHub distribution preparation | Verified artifacts and all G01–G14 evidence; owner approval to publish |
+| AZP-15.02 | Independent lab reproduction and GA decision | Release gate PASS; public visibility verified before GA |
+| AZP-16.01 | Patch cadence, security response, compatibility support | First patch and published version support policy |
+| AZP-16.02 | Technical debt register, issue triage, adoption feedback | Tracked owner/priority/evidence; documented maintenance cadence |
+
+## Definition of done
+Every task must have a reviewed change, reproducible positive and negative tests, no sensitive fixture content, updated documentation, exact tested commit and green hosted CI. Record remaining limitations. Scope-related work must stay strictly within explicitly authorized local synthetic labs. Publication, credentials, network-enabled testing and infrastructure changes require the relevant gates; do not treat a task checklist as evidence.

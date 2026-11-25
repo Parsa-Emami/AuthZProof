@@ -29,6 +29,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 Optional installation (requires fetching the open-source `setuptools` build dependency if not cached): `python -m pip install -e .`, then `authzproof doctor`.
 
+Portable local verification: `python scripts/check.py` (Python 3.11+). Hosted CI remains unverified; see [foundation hardening status](docs/FOUNDATION_HARDENING.md). The repository is currently private with MIT-licensed source; public distribution is planned, not completed.
+
 ## What exists today
 
 - OpenAPI **3.1.x JSON** operation registry with duplicate operation-ID checks.
@@ -46,6 +48,8 @@ Operate against your own synthetic fixtures or systems for which you have explic
 ## Design and documentation
 
 - [Implementation roadmap: AZP-00 through AZP-16](ROADMAP.md)
+- [Task-level implementation backlog](docs/IMPLEMENTATION_BACKLOG.md)
+- [Foundation hardening status](docs/FOUNDATION_HARDENING.md)
 - [Architecture and data contracts](docs/ARCHITECTURE.md)
 - [Threat model and safe testing](docs/THREAT_MODEL.md)
 - [Open-source and self-hosting commitments](docs/OPEN_SOURCE_POLICY.md)

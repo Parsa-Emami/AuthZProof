@@ -7,5 +7,10 @@
 - Stdlib unit/CLI tests and GitHub Actions verification matrix.
 - Public OSS roadmap, security/privacy threat model, project architecture, community documentation and release Go/No-Go gates.
 
+### Changed
+- AZP-00-H: bounded strict JSON parsing, duplicate-key/non-finite constant rejection, exact policy and observation fields, controlled input errors and negative tests.
+- Portable local check command, task-level roadmap and PR evidence template; hosted CI and branch protection remain blocked.
+- Corrected repository visibility claims; no public release or network capability added.
+
 ### Limitations
 - No live API testing, YAML input, authentication adapter, request-body inspection, leakage detection, active BOLA/BFLA proof, token verification or self-hosted dashboard. These are planned milestones, **not implemented**. A matching status is only a regression signal.

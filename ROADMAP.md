@@ -1,6 +1,6 @@
 # AuthZProof — 100% Open-Source Engineering Roadmap
 
-**Baseline: 2026-11-23** · **License: MIT** · **Repository: Public** · **Target: verifiable, free/self-hosted v1.0.0**
+**Baseline: 2026-11-23** · **License: MIT** · **Repository: Private (verified 2026-11-25); public distribution planned** · **Target: verifiable, free/self-hosted v1.0.0**
 
 **Scope:** authorized testing and repeatable evidence for API authentication/authorization contracts, especially OWASP API1 BOLA, API5 BFLA, multi-tenant separation, scopes, role enforcement, mass assignment, replay and access-control regressions. The first working vertical slice is strictly offline. **No milestone beyond AZP-01 is accepted by merely having this roadmap.**
 
@@ -37,6 +37,10 @@
 | AZP-14 | ◻ pending | P0 | Portable CI scripts, contributor guide, threat model, triaged Issues, changelog, documentation of exactly supported modes | Public clean-clone install on Linux/macOS/Windows + CI pass on release SHA |
 | AZP-15 | ◻ pending | P0 | v1.0.0 Release Candidate and public GA: verified artifacts, evidence, docs, signatures/checksums, coverage and release notes | Every required [release gate](docs/RELEASE_GATE.md) PASS, independent authorized lab reproduction |
 | AZP-16 | ◻ pending | P1 | Maintenance/security response, version support, backwards-compatible policy migration, community contribution and adoption | First patch release, documented response routing and public support cadence |
+
+## Foundation acceptance checkpoint
+
+AZP-00-H is an additional hardening checkpoint (not a replacement for the 17 original phases). See [hardening status](docs/FOUNDATION_HARDENING.md) and [task-level implementation backlog](docs/IMPLEMENTATION_BACKLOG.md). The repository remains private, CI is blocked, and no foundation phase is fully release-accepted. Complete H-05–H-07 before accepting AZP-02; do not bypass required checks or change visibility automatically.
 
 ## 3. Dependencies and delivery milestones
 

@@ -1,6 +1,6 @@
 # AuthZProof v1.0.0 — Public GA Go/No-Go
 
-**Current state:** Public source repository; **NO v1.0.0 release**. Current foundation provides **offline-only status regression**, not a fully implemented authorization scanner. All below v1 gates are **NOT ASSESSED**. Do not label a feature complete or produce a GA tag from scaffolding alone.
+**Current state:** Private source repository as of 2026-11-25; public distribution planned; **NO v1.0.0 release**. Current foundation provides **offline-only status regression**, not a fully implemented authorization scanner. All below v1 gates are **NOT ASSESSED**. Do not label a feature complete or produce a GA tag from scaffolding alone.
 
 Create `docs/release/EVIDENCE.md` in AZP-13, recording for each gate: reviewer, UTC date, tested SHA, tool versions, commands, results, sanitized artifacts, residual risks and link to issue. Only mark PASS with independently reproducible proof.
 
