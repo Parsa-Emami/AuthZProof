@@ -17,7 +17,7 @@ def require_version(document: dict[str, Any], kind: str) -> None:
 
 
 def schema_document(kind: str) -> dict[str, Any]:
-    if kind not in ("policy", "observations", "matrix", "scope", "semantic", "authn"):
+    if kind not in ("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation"):
         raise InputError("Unknown contract schema")
     return json.loads(files("authzproof").joinpath("schemas", f"{kind}-v1.json").read_text(encoding="utf-8"))
 

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "phase": "AZP-08",
+  "baseline_commit": "c2fa4b4e50a5450de73181f62e9f39dfc355ef99",
+  "baseline_tree": "a05100910144368d5c60bc4e602575af2bd5acc3",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux"
+  },
+  "scope": "Focused new engine/schema/tests using exact reconstructed inherited input.py; no complete remote checkout",
+  "verified_local_blobs": {
+    "src/authzproof/input.py": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad",
+    "src/authzproof/mutation.py": "41c23bfd2c61a8a741fe3f54425920456ab8000f",
+    "src/authzproof/schemas/mutation-v1.json": "606ef0c64a73231b33fd93ed305b369b022ca1d0",
+    "tests/test_mutation.py": "44dff375fcb9ba5f678b43a3f7f6c00cb2175eda"
+  },
+  "tests": {
+    "focused": {
+      "run": 17,
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "compileall": "pass",
+    "cli_integration_tests_added": 3,
+    "cli_integration_tests_run": false,
+    "full_suite": "not run",
+    "final_artifact_build": "not run"
+  },
+  "lab": {
+    "fixed": {
+      "cases": 7,
+      "passed": 7,
+      "failed": 0,
+      "steps": 19,
+      "failed_steps": 0
+    },
+    "vulnerable": {
+      "cases": 7,
+      "passed": 3,
+      "failed": 4,
+      "steps": 19,
+      "failed_steps": 8,
+      "true_positive": 4,
+      "true_negative": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "scope": "hand-authored serial synthetic model only"
+  },
+  "network_requests": false,
+  "persistent_changes": false,
+  "execution_authorized": false,
+  "public_release_authorized": false,
+  "actions": "deferred"
+}

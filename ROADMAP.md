@@ -125,3 +125,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-07 offline authentication candidate
 
 [Authentication contracts](docs/AUTHN_CONTRACTS.md): synthetic personas, access/ID purpose separation, issuer/audience/subject/scope/nonce checks, virtual time and revocation/replacement fixture simulation, claim-value omission, versioned schema and CLI. Built-in 19/19 cases and 14 new test methods pass; full reconstructed extras 171/171, core 159 pass/12 optional skips. Real JWT/issuer, independent review, final artifacts and hosted acceptance remain outstanding. Next offline phase AZP-08: property-level and replay/idempotency simulation, without external state mutation.
+
+## AZP-08 offline mutation candidate
+
+[Mutation fixtures](docs/MUTATION_FIXTURES.md): bounded synthetic state and read/write policies, explicit synthetic mutation consent, full-state and effect assertions, atomic rejection, actor-scoped idempotency, stale-revision schedules and fixed/fault-seeded corpus. 17 focused tests pass, 7 cases/19 steps in the fixed lab and 4/4 seeded fault cases detected. CLI/schema/packaging integration and three CLI tests added, full integration not yet executed. Live transport, independent/hosted acceptance and public release remain gated. Next offline candidate: AZP-09 orchestration and sanitized evidence aggregation.

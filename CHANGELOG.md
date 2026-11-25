@@ -64,3 +64,7 @@
 ### AZP-07 synthetic authentication contracts
 - Add bounded synthetic claim metadata evaluator, access/ID token-purpose checks, virtual lifetime/revocation/replacement scenarios, deterministic control coverage, redacted claim values, CLI and v1 schema.
 - Add 19 built-in cases, four-case example and 14 tests; local reconstructed full extras 171/171, core 159 pass/12 optional skips. No real token verification or issuer, network execution or independent acceptance.
+
+### AZP-08 synthetic property and replay fixtures
+- Add bounded offline read/write model, explicit synthetic consent, full post-state assertions, atomic rejected writes, actor-scoped idempotency and stale revision checks.
+- Add schema, CLI, custom fixture and packaging checks; 17 focused tests passed, three CLI tests added but not executed locally. Seven built-in cases, nineteen steps, four seeded fault cases detected. No actual mutation or concurrent API test.

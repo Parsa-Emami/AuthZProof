@@ -72,3 +72,7 @@ AZP-06.01–02 offline synthetic scope implemented: fixed/fault-seeded role/owne
 ## AZP-07 checkpoint
 
 Offline synthetic portion of AZP-07.01–02 implemented: persona and metadata contracts, token purpose, issuer/audience/subject/scope/nonce, temporal and revocation/replacement fixture cases, claim-value omission, CLI and schema. Local issuer, real credential handling and scoped transport not implemented. 19 built-in cases, 14 new tests; full reconstructed 171 extras passes, 159 core passes plus 12 optional skips. See AUTHN_CONTRACTS.md. Next offline phase AZP-08.
+
+## AZP-08 checkpoint
+
+Offline synthetic scope of AZP-08.01–02 implemented: property read/write controls, full state/effect checks, explicit synthetic consent, reset per case, actor-scoped replay and stale revision schedule. 17 focused tests pass; 3 CLI integration tests added but unexecuted. See MUTATION_FIXTURES.md. Real property observations, external consent/rollback and concurrent race evidence remain outstanding. Next offline phase AZP-09.

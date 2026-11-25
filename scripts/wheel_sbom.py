@@ -18,7 +18,8 @@ REQUIRED = {"authzproof/cli.py", "authzproof/core.py", "authzproof/openapi.py", 
             "authzproof/schemas/observations-v1.json", "authzproof/schemas/matrix-v1.json",
             "authzproof/schemas/scope-v1.json", "authzproof/semantic.py",
             "authzproof/schemas/semantic-v1.json", "authzproof/authn.py",
-            "authzproof/schemas/authn-v1.json"}
+            "authzproof/schemas/authn-v1.json", "authzproof/mutation.py",
+            "authzproof/schemas/mutation-v1.json"}
 EXTRA = re.compile(r'[^;\r\n]+;\s*extra\s*==\s*["\'](?:yaml|test)["\']\s*')
 
 

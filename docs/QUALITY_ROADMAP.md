@@ -45,3 +45,5 @@ Offline build checkpoint: 144 reconstructed full-extras tests pass; core 134 pas
 AZP-06 checkpoint: local offline product engineering candidate, 157/157 full extras, 146 core passes with 11 optional skips; four hand-authored seeded faults detected, three beyond status-only checks. No new quality score, independent or hosted acceptance, public release or live execution. See SEMANTIC_FIXTURES.md.
 
 AZP-07 offline checkpoint: 19 synthetic metadata scenarios, 14 new tests, full reconstructed extras 171/171, core 159 pass/12 optional skips. No live authentication, real issuer, cryptographic verification, independent or hosted acceptance. No quality score inferred. See AUTHN_CONTRACTS.md.
+
+AZP-08 offline candidate: 17 focused engine/schema tests passed, 7/7 fixed cases and 4/4 seeded fault cases detected in a deterministic serial model. Three CLI integration tests added but not run. Full clone, final artifacts, independent/hosted acceptance and all release gates remain open. See MUTATION_FIXTURES.md.

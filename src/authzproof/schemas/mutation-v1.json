@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthZProof synthetic property and replay fixture v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "mode", "mutation_consent", "cases"],
+  "properties": {
+    "version": {"const": "1"}, "mode": {"const": "synthetic"},
+    "mutation_consent": {"type": "boolean"},
+    "cases": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^synthetic-[a-z0-9][a-z0-9-]{0,59}$"},
+    "fields": {"type": "array", "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "values": {"type": "object", "maxProperties": 32, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 1000000}},
+    "count": {"type": "integer", "minimum": 0, "maximum": 100},
+    "policy": {"type": "object", "additionalProperties": false, "required": ["read", "write"], "properties": {"read": {"$ref": "#/$defs/fields"}, "write": {"$ref": "#/$defs/fields"}}},
+    "expectation": {
+      "type": "object", "additionalProperties": false, "required": ["status", "visible", "changed", "revision", "effects", "state"],
+      "properties": {"status": {"enum": [200, 403, 409]}, "visible": {"$ref": "#/$defs/fields"}, "changed": {"$ref": "#/$defs/fields"}, "revision": {"$ref": "#/$defs/count"}, "effects": {"$ref": "#/$defs/count"}, "state": {"$ref": "#/$defs/values"}},
+      "if": {"properties": {"status": {"enum": [403, 409]}}},
+      "then": {"properties": {"visible": {"maxItems": 0}, "changed": {"maxItems": 0}}}
+    },
+    "step": {
+      "type": "object", "additionalProperties": false, "required": ["actor", "action", "fields", "revision", "key", "expected"],
+      "properties": {"actor": {"$ref": "#/$defs/id"}, "action": {"enum": ["read", "write"]}, "fields": {"$ref": "#/$defs/values"}, "revision": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/count"}]}, "key": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]}, "expected": {"$ref": "#/$defs/expectation"}},
+      "if": {"properties": {"action": {"const": "read"}}},
+      "then": {"properties": {"fields": {"maxProperties": 0}, "revision": {"type": "null"}, "key": {"type": "null"}, "expected": {"properties": {"changed": {"maxItems": 0}}}}},
+      "else": {"properties": {"fields": {"minProperties": 1}, "revision": {"$ref": "#/$defs/count"}, "key": {"$ref": "#/$defs/id"}, "expected": {"properties": {"visible": {"maxItems": 0}}}}}
+    },
+    "case": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "initial", "actors", "steps"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["PROPERTY", "MASS_ASSIGNMENT", "REPLAY"]}, "initial": {"$ref": "#/$defs/values", "minProperties": 1}, "actors": {"type": "object", "minProperties": 1, "maxProperties": 16, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/policy"}}, "steps": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/step"}}}
+    }
+  }
+}
