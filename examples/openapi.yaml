@@ -1,29 +1,38 @@
 openapi: 3.0.3
 info:
-  title: Synthetic AuthZProof example
-  version: "1"
+  title: "Synthetic Tenant API"
+  version: "0.1.0"
+  description: "Invented endpoints for local authorization test fixtures only."
 paths:
-  /applications:
+  "/v1/tenants/{tenantId}/applications":
     get:
       operationId: listApplications
       responses:
         "200":
-          description: OK
-  /applications/{id}:
+          description: "Visible applications"
+        "403":
+          description: "Denied"
+  "/v1/tenants/{tenantId}/applications/{applicationId}":
     get:
       operationId: getApplication
       responses:
         "200":
-          description: OK
-  /applications/{id}/review:
+          description: "Own application"
+        "404":
+          description: "Unavailable"
+  "/v1/tenants/{tenantId}/applications/{applicationId}/review":
     post:
       operationId: reviewApplication
       responses:
         "200":
-          description: OK
-  /audit:
+          description: "Decision recorded"
+        "403":
+          description: "Denied"
+  "/v1/tenants/{tenantId}/audit":
     get:
       operationId: listAudit
       responses:
         "200":
-          description: OK
+          description: "Audit events"
+        "403":
+          description: "Denied"

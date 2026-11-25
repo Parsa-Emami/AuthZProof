@@ -68,7 +68,7 @@ The intended destination is a genuinely public MIT-licensed GitHub repository wi
 
 ## AZP-02 implementation candidate
 
-Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation and canonical v1 migration, local OpenAPI 3.0/3.1 JSON and optional restricted YAML, bounded local reference inspection and server provenance are implemented in a stacked candidate branch. See [contracts](docs/CONTRACTS.md). Acceptance is pending exact-SHA tests and AZP-00-H infrastructure; no live runner or full OpenAPI validation is claimed.
+Policy/observation v1 JSON Schemas, deterministic IDs/order, version validation and canonical v1 migration, local OpenAPI 3.0/3.1 JSON and optional restricted YAML, bounded local reference inspection and server provenance are implemented in a stacked candidate branch. See [contracts](docs/CONTRACTS.md). Targeted module checks passed (see contracts evidence); acceptance is pending full-suite exact-SHA tests and AZP-00-H infrastructure; no live runner or full OpenAPI validation is claimed.
 
 ## 5. Next implementation batch
 

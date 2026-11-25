@@ -1,6 +1,6 @@
 # AZP-02 — Local input contracts
 
-Implementation candidate; acceptance awaits tests on the exact SHA, dependency review and the AZP-00-H infrastructure gates.
+Implementation candidate; selected module-level tests passed locally against the exact Git blobs listed below. Full-suite and hosted exact-SHA acceptance, dependency review and AZP-00-H infrastructure gates remain outstanding.
 
 ## Supported subset
 
@@ -26,3 +26,17 @@ python scripts/check.py
 ```
 
 After installation, use requires no cloud or network; dependency acquisition is separate. CLI exit 0 means valid or matching inputs, 1 means a status mismatch, 2 means invalid or unsupported input; typed diagnostics name the error class. Tests cover compatibility, canonical ordering, reference restrictions, unsafe YAML, schema resources and CLI commands. Optional dependency tests must actually execute, not skip, for acceptance. Full OpenAPI validation and generalized schema resolution are not claimed.
+
+## Local module evidence (2026-11-25)
+
+Python 3.13.5, PyYAML 6.0.3, local Linux environment. The byte-identical modules and schema files were verified with `git hash-object`:
+
+| File | Git blob |
+| --- | --- |
+| openapi.py | e7270c2e940f37fc8c1bb5c4c36f4784d37f2227 |
+| input.py (inherited) | 1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad |
+| contracts.py | 4c9718861712ed5ecde40319851d21fb214dae42 |
+| policy-v1.json | 859e362514b0a507facc134ff18927d1eb465b88 |
+| observations-v1.json | 7a628e721c8ee6ffdfa7e1877813a3f13d5e0bf0 |
+
+Passed targeted checks: OpenAPI 3.0/3.1 registry, same-document pointer resolution, rejection of external and invalid pointers and cycles, YAML duplicate/anchor/tag/nonfinite/malformed/multi-document/deep inputs, deterministic order and URL-free provenance, Draft 2020-12 schema validation, conditional status restrictions, unknown-field/type rejection, canonical and idempotent v1 migration, unknown-version rejection. This is not a complete repository test run, installed wheel test or security audit. The separate CI contracts matrix requires PyYAML and jsonschema and runs the full check script. Hosted CI must execute successfully before acceptance.

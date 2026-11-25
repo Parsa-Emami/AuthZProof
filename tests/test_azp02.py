@@ -81,6 +81,10 @@ class YAMLTests(unittest.TestCase):
         spec = self.load("openapi: 3.0.3\npaths:\n  /a:\n    get:\n      operationId: read\n")
         self.assertEqual(operations_from_spec(spec)["read"]["path"], "/a")
 
+    def test_yaml_json_equivalence(self):
+        self.assertEqual(operations_from_spec(load_spec(ROOT / "examples/openapi.yaml")),
+                         operations_from_spec(load_spec(ROOT / "examples/openapi.json")))
+
     def test_yaml_bad_inputs(self):
         for data in ("a: 1\na: 2", "a: &x [1]\nb: *x", "a: !!python/object:builtins.object {}", "a: .inf", "a: [", "a: 1\n---\nb: 2", "a: " + "[" * 70 + "0" + "]" * 70):
             with self.subTest(data=data[:30]), self.assertRaises(InputError):
