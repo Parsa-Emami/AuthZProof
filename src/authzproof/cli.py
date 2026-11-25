@@ -17,6 +17,7 @@ from .authn import evaluate as evaluate_authn, lab as authn_lab
 from .mutation import evaluate as evaluate_mutation, lab as mutation_lab
 from .orchestration import configure_parser as configure_orchestration, execute as execute_orchestration
 from .reporting import configure_parser as configure_reporting, execute as execute_reporting
+from .dashboard import configure_parser as configure_dashboard, execute as execute_dashboard
 
 from .core import (InputError, markdown_plan, operations_from_spec, policy_cases,
                    read_json, sarif, validate_observations, verify)
@@ -30,6 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     inspect.add_argument("--spec", required=True, type=Path)
     schema = commands.add_parser("schema", help="print bundled JSON Schema")
     schema.add_argument("kind", choices=("policy", "observations", "matrix", "scope", "semantic", "authn", "mutation", "orchestration", "report"))
+    dashboard = commands.add_parser("dashboard", help="serve a read-only synthetic evidence snapshot on loopback")
+    configure_dashboard(dashboard)
     reporting = commands.add_parser("report", help="render verified synthetic evidence in JSON, SARIF, JUnit or HTML")
     configure_reporting(reporting)
     orchestration = commands.add_parser("orchestration", help="aggregate synthetic checks and compare evidence offline")
@@ -85,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "schema":
             print(json.dumps(schema_document(args.kind), indent=2))
             return 0
+        if args.command == "dashboard":
+            return execute_dashboard(args)
         if args.command == "report":
             return execute_reporting(args)
         if args.command == "orchestration":

@@ -76,3 +76,7 @@
 ### AZP-10 synthetic reporting
 - Render verified evidence to JSON, locationless SARIF, JUnit XML, self-contained HTML and evidence JSON. Gate-aware summaries, contextual OWASP tags, unassessed vulnerability severity, hashed job labels and scope-aware baseline reporting.
 - Add versioned report schema, standalone CLI tests, primary CLI wiring, smoke/packaging checks and CI interoperability guidance. 51 focused/inherited local tests passed; complete checkout and external consumer validation pending. No hosted workflow change or public release.
+
+### AZP-11 local dashboard
+- Add stdlib loopback-only read-only dashboard with private per-launch capability, validated evidence snapshot, overview, coverage, findings filters, baseline and evidence views, four report exports, responsive system/light/dark interface and security headers.
+- 63 focused/inherited tests pass; local HTTP checked, static Chromium layout/keyboard/details checked; browser-to-server blocked by administrator policy. Primary CLI and wheel membership wired, full checkout acceptance pending.

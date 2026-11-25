@@ -51,3 +51,5 @@ AZP-08 offline candidate: 17 focused engine/schema tests passed, 7/7 fixed cases
 AZP-09 offline candidate: 16 new plus 17 inherited mutation tests passed in local exact-blob reconstruction; three-engine fixed suite 36/36, eight synthetic fault cases and twenty distinct findings. No full project/main CLI or independent/hosted acceptance. See ORCHESTRATION.md. No quality score or release authorization.
 
 AZP-10 offline reporting candidate: 51 focused/inherited local tests passed, five output formats and gate-consistent synthetic reporting. Formal SARIF schema, platform imports, primary CLI/full checkout, final artifacts and independent/hosted acceptance remain pending. See REPORTING.md. No new quality score or release authorization.
+
+AZP-11 offline candidate: 63 focused/inherited local tests pass; actual loopback HTTP and static Chromium desktop/mobile markup checked. Chromium navigation blocked by administrator policy, full browser E2E and independent accessibility/security remain open, as do full checkout and final artifacts. See DASHBOARD.md. No release authorization.

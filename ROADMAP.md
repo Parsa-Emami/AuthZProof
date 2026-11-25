@@ -137,3 +137,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-10 offline reporting candidate
 
 [Advanced reporting](docs/REPORTING.md): five formats, executive totals and gate-aware baseline summaries, contextual OWASP mapping, unassessed vulnerability severity, deterministic fingerprints, checked evidence, escaped offline HTML and versioned JSON Schema. 18 new + 33 inherited tests pass locally. Primary CLI/full checkout, SARIF official schema and external consumer imports, independent browser/hosted acceptance and release gates remain pending. Next offline candidate: AZP-11 local dashboard.
+
+## AZP-11 local dashboard candidate
+
+[Dashboard](docs/DASHBOARD.md): read-only verified snapshot, executive overview, expandable coverage, findings search/filter/sort, baseline and evidence inspection, four report exports, system/light/dark and responsive accessible markup, loopback capability and request/security headers. 12 new + 51 inherited tests pass. Static Chromium rendering checked; browser loopback navigation blocked by environment policy. Full checkout/primary CLI, independent browser/accessibility/security and hosted acceptance pending. Next offline candidate: AZP-12 performance and observability.

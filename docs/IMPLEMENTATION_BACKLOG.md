@@ -84,3 +84,7 @@ Offline three-domain-engine portion of AZP-09.01–02 implemented: serial orches
 ## AZP-10 checkpoint
 
 Offline reporting candidate: JSON/SARIF/JUnit/HTML/evidence rendering, gate-aware executive and comparison summaries, contextual OWASP tags, assertion-vulnerability separation, deterministic fingerprints, escaping/CSP, report schema and integration guidance. 51 focused/inherited tests pass (18 new). Primary CLI/full suite and formal SARIF/consumer validation, independent browser review and hosted acceptance remain pending; no live output or publication. See REPORTING.md. Next offline candidate AZP-11.
+
+## AZP-11 checkpoint
+
+Read-only local dashboard candidate implemented: verified snapshot, overview, coverage and findings navigation/filtering, baseline and evidence views, four export formats, responsive accessible markup and local capability/request restrictions. 63 focused/inherited tests pass, loopback HTTP and static Chromium rendering checked. Browser-to-server E2E blocked by environment policy; full primary CLI, independent browser/accessibility/security and hosted acceptance pending. See DASHBOARD.md. Next AZP-12.

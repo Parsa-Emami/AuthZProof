@@ -60,3 +60,5 @@ AZP-08: mutation.py adds a separate v1 synthetic fixture evaluator with one in-m
 AZP-09: orchestration.py exposes SDK contract v1 for three closed synthetic adapters. Jobs are independent and serial; normalized case/reason records feed deterministic evidence aggregation and checked baseline comparison. No dynamic adapters, live transport or cross-engine state. See ORCHESTRATION.md.
 
 AZP-10: reporting.py verifies orchestration evidence before building a gate-aware normalized report; five renderers emit JSON, SARIF, JUnit, HTML or verified evidence. Ordinary outputs hash job labels; evidence export preserves original logical content. No network or publishing adapter. See REPORTING.md.
+
+AZP-11: dashboard.py prepares an immutable-in-practice read-only report snapshot and four export payloads at launch, serves bounded allowlisted GET views over loopback using the standard library. No live scanner adapter, data upload, browser scripting or persistent state. See DASHBOARD.md.
