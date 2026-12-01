@@ -1,58 +1,66 @@
 # AuthZProof
 
-**Open-source, local-first authorization regression evidence for APIs.**  
-MIT licensed · Python 3.11+ · No paid APIs · No cloud account · No runtime dependencies in the offline CLI.
+**Local-first authorization regression evidence for APIs.**
 
-> **Status: v0.1.0 development foundation — not a production scanner or security certification.** This repository currently checks *recorded HTTP statuses* against an explicit authorization policy and OpenAPI 3.1 JSON operation IDs. It **does not send any HTTP requests**, prove tenant data isolation or detect BOLA/BFLA automatically. A complete, opt-in authorized API testing engine is planned in [ROADMAP.md](ROADMAP.md).
+MIT-licensed source · Python 3.11+ · No required runtime dependencies · No cloud account or paid API.
 
-## The problem
+> Pre-alpha development candidate. This repository is private; no public release is authorized. AuthZProof checks explicit offline contracts and synthetic fixtures, not live API security. The optional dashboard serves a read-only snapshot on IPv4 loopback; no outbound API scanning is implemented.
 
-An API endpoint returning HTTP 200 for one role and 403/404 for another is a contract that can regress. AuthZProof makes these expectations explicit, traceable and reviewable in a deterministic, fully offline workflow. Later releases will verify authorized test deployments with safe active probes and sanitized evidence rather than treating status codes as proof of security.
+## Quick start
 
-## Quick start — offline demo
-
-No third-party packages, API keys or network access are needed. From the repository root:
+Use a trusted checkout and Python 3.11 or newer. These source-mode commands work without installing the project or fetching build dependencies. Run from the repository root with your chosen Python interpreter (on Windows, e.g. py -3.13 instead of python if needed).
 
 ```sh
-# On Linux/macOS; on Windows PowerShell use $env:PYTHONPATH="src" first.
-PYTHONPATH=src python -m authzproof doctor
-PYTHONPATH=src python -m authzproof plan --spec examples/openapi.json --policy examples/policy.json
-PYTHONPATH=src python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
-PYTHONPATH=src python -m authzproof verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-fail.json --format sarif
+python scripts/dev.py doctor
+python scripts/dev.py cli --help
+python scripts/dev.py cli verify --spec examples/openapi.json --policy examples/policy.json --observations examples/observations-pass.json
+python scripts/dev.py cli orchestration --lab fixed
+python scripts/dev.py cli dashboard --lab fixed
 ```
 
-The final command intentionally exits with **code 1** (two failing cases: one unexpected 200 in a synthetic cross-tenant case, one missing observation). The successful fixture exits **0**; invalid inputs exit **2**. No response body, token or header fields are accepted in observation files.
+The dashboard prints a private local URL; stop with Ctrl+C. Do not expose that URL through a proxy, tunnel or port forwarding. The deliberately faulty synthetic suite returns exit 1, not an infrastructure failure. See [quickstart](docs/QUICKSTART.md), [CLI reference](docs/CLI_REFERENCE.md) and [portability](docs/PORTABILITY.md).
+
+## Capabilities and limits
+
+| Module | Implemented candidate | Important limitation |
+| --- | --- | --- |
+| OpenAPI and status contracts | JSON and optional restricted YAML, explicit matrix, recorded-status comparison | Not full OpenAPI validation or actual response inspection |
+| Scope and transport | Reviewed dry-run plan, synthetic fixture time/fault simulation | No live execution permit or HTTP client |
+| Semantic | Synthetic object, role and tenant resource/effect assertions | No real BOLA/BFLA detection |
+| Authentication | Synthetic claim, expiry, issuer, audience, scope and revocation expectations | No JWT signature or live issuer verification |
+| Property and replay | Isolated field/state and serial idempotency checks | No real mutations or concurrency guarantees |
+| Orchestration | Three closed domain adapters, deterministic evidence, baseline comparison | Other earlier adapters remain separate; hashes are not signatures |
+| Reports | JSON, locationless SARIF, JUnit, offline HTML and evidence | Severity unassessed; external consumer import pending |
+| Local dashboard | Read-only loopback overview, findings, filters and exports | Not a production multi-user web application |
+| Performance | Bounded synthetic latency/CPU/heap benchmarks | Not real API throughput or hard OS memory limits |
+| Supply chain | Trusted lock/wheelhouse/RECORD and bundle byte verification | Actual vetted locks, signatures, comprehensive advisories and final artifacts pending |
+
+## Example workflow
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/dev.py cli orchestration --lab fixed
+python scripts/dev.py cli orchestration --lab vulnerable
+python scripts/dev.py cli benchmark --run standard --iterations 5
+python scripts/dev.py check
 ```
 
-Optional installation (requires fetching the open-source `setuptools` build dependency if not cached): `python -m pip install -e .`, then `authzproof doctor`.
+Use the [reporting guide](docs/REPORTING.md) to save evidence and export reports with correct exit-code handling. Optional YAML/test packages must be acquired and verified separately; see [supply-chain guide](docs/SUPPLY_CHAIN.md). Install only an independently reviewed, hash-verified wheel in a dedicated environment. No default online installation is required.
 
-## What exists today
+## Documentation
 
-- OpenAPI **3.1.x JSON** operation registry with duplicate operation-ID checks.
-- Strict, finite JSON policy cases (operation, role, actor/target tenant, expected status, intent label).
-- Offline exact status comparison, missing-case detection and nonzero exit on failures.
-- Machine-readable JSON and SARIF 2.1.0 for CI annotation; synthetic failing and passing fixtures.
-- Small, dependency-free implementation and runnable `unittest` suite.
+- [Quickstart and installation/uninstallation](docs/QUICKSTART.md) · [Portability and platform acceptance](docs/PORTABILITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [CLI reference](docs/CLI_REFERENCE.md) · [Python SDK reference](docs/SDK_REFERENCE.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Portability ADR](docs/ADR-001-PORTABLE-OFFLINE.md) · [Threat model](docs/THREAT_MODEL.md)
+- [Input contracts](docs/CONTRACTS.md) · [Matrix](docs/MATRIX.md) · [Scope gate](docs/SCOPE_GATE.md) · [Fixture transport](docs/FIXTURE_TRANSPORT.md)
+- [Semantic](docs/SEMANTIC_FIXTURES.md) · [Authentication](docs/AUTHN_CONTRACTS.md) · [Mutation](docs/MUTATION_FIXTURES.md) · [Orchestration](docs/ORCHESTRATION.md)
+- [Reporting](docs/REPORTING.md) · [Dashboard](docs/DASHBOARD.md) · [Performance](docs/PERFORMANCE.md) · [Supply chain](docs/SUPPLY_CHAIN.md)
+- [Roadmap](ROADMAP.md) · [Implementation backlog](docs/IMPLEMENTATION_BACKLOG.md) · [Coverage matrix](docs/COVERAGE_MATRIX.md) · [Quality roadmap](docs/QUALITY_ROADMAP.md) · [Alpha gate](docs/ALPHA_RELEASE_GATE.md)
+- [Open-source policy](docs/OPEN_SOURCE_POLICY.md) · [Public release plan](docs/PUBLIC_RELEASE_PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Changelog](CHANGELOG.md)
 
-**Not available yet:** OpenAPI YAML parser, live API network client, automatic actor-token provisioning, response-body leakage inspection, mass-assignment/replay mutation engine, coverage metrics, request rate/concurrency limits, web UI, hosted service, public release and threat-model-based security verification. See milestones and release gates below.
+## Verification status
 
-## Responsible use
+[AZP-15A integrated regression](docs/INTEGRATED_REGRESSION.md) records complete source-tree reconstruction, Linux core and extras checks, and local candidate packaging. Windows, macOS, Python 3.11, hosted CI and independent release acceptance remain pending. The public release decision is NO-GO.
 
-Operate against your own synthetic fixtures or systems for which you have explicit written authorization. Never put real session tokens, credentials, PII, internal URLs or proprietary API definitions into public issues, reports or test fixtures. Status-only checks do not establish that unauthorized responses are free of data leaks. See [SECURITY.md](SECURITY.md).
+Use only invented fixture data. Never share credentials, private API definitions, proprietary code or raw audit evidence in public reports. A passing test is not security certification.
 
-## Design and documentation
-
-- [Implementation roadmap: AZP-00 through AZP-16](ROADMAP.md)
-- [Architecture and data contracts](docs/ARCHITECTURE.md)
-- [Threat model and safe testing](docs/THREAT_MODEL.md)
-- [Open-source and self-hosting commitments](docs/OPEN_SOURCE_POLICY.md)
-- [OWASP coverage scope and boundaries](docs/COVERAGE_MATRIX.md)
-- [Public v1.0.0 Go/No-Go acceptance gate](docs/RELEASE_GATE.md)
-- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [License](LICENSE) · [Changelog](CHANGELOG.md)
-
-## Support and governance
-
-This is a maintainable open-source project and is intentionally **not** a commercial SaaS. Public GitHub hosting is optional for users; all core features must remain self-hostable and portable. See [security policy](SECURITY.md) for private vulnerability reporting. A passing local check or a green CI run is **not** a claim of full API security.
+See [AZP-15 final acceptance](docs/FINAL_ACCEPTANCE.md) for the historical checkpoint and release gates.

@@ -1,0 +1,117 @@
+{
+  "budget": {
+    "deadline_ms": 60000,
+    "p95_ms": 2000,
+    "peak_bytes": 33554432
+  },
+  "environment": {
+    "implementation": "CPython",
+    "logical_cpus": 5,
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "system": "Linux"
+  },
+  "execution_authorized": false,
+  "iterations": 10,
+  "metrics": {
+    "cpu_ns": {
+      "max": 9538525,
+      "p50": 5325572,
+      "p95": 9538525,
+      "p99": 9538525
+    },
+    "peak_bytes": {
+      "max": 54086,
+      "p50": 54086,
+      "p95": 54086,
+      "p99": 54086
+    },
+    "wall_ns": {
+      "max": 9552569,
+      "p50": 5340899,
+      "p95": 9552569,
+      "p99": 9552569
+    }
+  },
+  "mode": "synthetic_performance",
+  "network_requests": false,
+  "passed": true,
+  "profile": "standard",
+  "report_sha256": "43f81fd543dc84dc2a66885b8662e8110aa9621f509715e7e89f620c7e99754c",
+  "samples": [
+    {
+      "cases": 36,
+      "cpu_ns": 6837585,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 6854126
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 5985066,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 5999406
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 7346527,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 7360168
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 4652651,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 4666278
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 5325572,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 5340899
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 4737134,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 4751553
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 9538525,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 9552569
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 5660312,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 5733230
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 5102459,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 5117198
+    },
+    {
+      "cases": 36,
+      "cpu_ns": 4357864,
+      "evidence_sha256": "b7e53b20d849681809558cf901787610c175b4da037f3d1a9713d9f6e403577e",
+      "peak_bytes": 54086,
+      "wall_ns": 4374806
+    }
+  ],
+  "source_sha256": "009b91c2f034f360a8c2ab44f365aaa4e453eee79a2aa140ec902ca56a1ec782",
+  "version": "1",
+  "violations": [],
+  "workload_sha256": "556cdcdfa4e54f24e3d0a0a3bfaf2041df5f617331d74dc8a504716995d93149"
+}

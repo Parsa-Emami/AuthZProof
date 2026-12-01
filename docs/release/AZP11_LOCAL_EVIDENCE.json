@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "phase": "AZP-11",
+  "baseline_commit": "5712ae06ac2ec4d73d103676e3ea873cbafd0333",
+  "baseline_tree": "cd6e86e8aed2a73543c2b6ce90cb869ad79ec65a",
+  "scope": "Reconstructed domain runtime, prior focused tests and new dashboard files; not complete remote checkout",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "chromium": "144.0.7559.96"
+  },
+  "verified_blobs": {
+    "src/authzproof/input.py": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad",
+    "src/authzproof/semantic.py": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd",
+    "src/authzproof/authn.py": "f516eae35dc00eb61a316680ac9cc168ea422157",
+    "src/authzproof/mutation.py": "41c23bfd2c61a8a741fe3f54425920456ab8000f",
+    "src/authzproof/orchestration.py": "c2741e820f66fd190febc235efb2a1dc06c7a866",
+    "src/authzproof/reporting.py": "a3a091e74aca804df5f06043a9def290d12ca6bb",
+    "src/authzproof/dashboard.py": "d29459ba7f1e8b1bc5b3c9eee7e17524e309c5e9",
+    "tests/test_dashboard.py": "010d410e3dc2a52a7d71e8ffc641a4e38f540ab2"
+  },
+  "tests": {
+    "new": 12,
+    "inherited": 51,
+    "run": 63,
+    "passed": 63,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration_seconds": 17.84,
+    "compileall": "pass",
+    "http_loopback": "pass via standard library HTTP client",
+    "browser_navigation": "blocked by environment administrator policy (ERR_BLOCKED_BY_ADMINISTRATOR); not accepted",
+    "offline_browser_markup": {
+      "desktop": "1440x1000 light",
+      "mobile": "390x844 dark filtered",
+      "no_page_horizontal_overflow_mobile": true,
+      "keyboard_skip_link": true,
+      "native_details": true,
+      "visual_review": "pass for tested views",
+      "network": "all browser requests blocked during static markup check"
+    },
+    "primary_cli": "wiring added, not executed",
+    "full_suite": "not executed",
+    "artifact_build": "not executed"
+  },
+  "fixture": {
+    "cases": 36,
+    "passed": 28,
+    "failed": 8,
+    "findings": 20,
+    "blocking_gates": 1,
+    "exports": [
+      "json",
+      "sarif",
+      "junit",
+      "html"
+    ]
+  },
+  "external_api_requests": false,
+  "local_http": true,
+  "execution_authorized": false,
+  "public_release_authorized": false,
+  "actions": "deferred; no workflow modifications or manual reruns"
+}

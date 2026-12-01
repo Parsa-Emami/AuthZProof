@@ -1,0 +1,41 @@
+{
+  "version": "1",
+  "outcomes": [
+    {
+      "case_id": "allow_owner_list",
+      "status": 500,
+      "fault": null,
+      "delay_ms": 5
+    },
+    {
+      "case_id": "deny_cross_tenant_bola",
+      "status": null,
+      "fault": "connection_error",
+      "delay_ms": 5
+    },
+    {
+      "case_id": "deny_member_review",
+      "status": 403,
+      "fault": null,
+      "delay_ms": 5
+    },
+    {
+      "case_id": "deny_missing_authn",
+      "status": 401,
+      "fault": null,
+      "delay_ms": 5
+    },
+    {
+      "case_id": "allow_reviewer_review",
+      "status": 200,
+      "fault": null,
+      "delay_ms": 5
+    },
+    {
+      "case_id": "deny_member_audit",
+      "status": 403,
+      "fault": null,
+      "delay_ms": 5
+    }
+  ]
+}

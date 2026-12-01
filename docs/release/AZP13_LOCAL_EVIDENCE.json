@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "phase": "AZP-13",
+  "baseline_commit": "f30008f3943dff54112e03de1a5849426202e105",
+  "baseline_tree": "decbb10b4c10512671ca65de23206b09a607c533",
+  "date": "2026-11-25",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "pip": "25.1.1",
+    "setuptools": "82.0.1",
+    "packaging": "25.0"
+  },
+  "verified_tested_blobs": {
+    "scripts/supply_chain.py": "8b448574f8cd367ec543aa4e6dc1571484e1d7ab",
+    "tests/test_supply_chain.py": "cb78a39326f38e795ad7e99825a20bd3fba43bbf"
+  },
+  "tests": {
+    "run": 23,
+    "passed": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 0.127,
+    "scope": "synthetic wheel/lock/bundle fixtures plus installed toolchain preflight",
+    "actual_installed_toolchain_preflight": "blocked: toolchain_below_security_floor",
+    "release_build_integration": "added; full checkout execution pending",
+    "full_suite": "not run",
+    "actual_approved_dependency_wheelhouse": "not provisioned",
+    "final_artifacts": "not built"
+  },
+  "advisories": {
+    "scope": "targeted upstream reviews only",
+    "items": [
+      {
+        "package": "pip",
+        "observed": "25.1.1",
+        "id": "CVE-2026-13346",
+        "fixed_in": "26.2.0",
+        "source": "https://github.com/advisories/GHSA-qwm4-qh6w-59xr"
+      },
+      {
+        "package": "setuptools",
+        "observed": "82.0.1",
+        "id": "CVE-2026-59890",
+        "fixed_in": "83.0.0",
+        "source": "https://github.com/advisories/GHSA-h35f-9h28-mq5c"
+      },
+      {
+        "package": "setuptools",
+        "observed": "82.0.1",
+        "id": "GHSA-xmj3-9gf7-h52w",
+        "fixed_in": "84.1.0",
+        "source": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w"
+      }
+    ],
+    "floors": {
+      "pip": "26.2.0",
+      "setuptools": "84.1.0"
+    },
+    "upgraded_in_test_environment": false,
+    "comprehensive_advisory_clearance": false
+  },
+  "workflow_review": {
+    "path": ".github/workflows/ci.yml",
+    "blob": "0b91461b051bf49f9eac28f497a229a4017fd584",
+    "observed": [
+      "contents: read",
+      "checkout persist-credentials false",
+      "actions/checkout@v4 (mutable tag)",
+      "actions/setup-python@v5 (mutable tag)",
+      "unhashed optional extras installation"
+    ],
+    "changes": false
+  },
+  "public_release_authorized": false
+}
