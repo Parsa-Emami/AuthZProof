@@ -1,7 +1,7 @@
 name: Sensitive tracked file guard
 "on":
   push:
-    branches: [main]
+    branches: [main, azp-final-01-integration]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,9 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify checkout identity
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Reject tracked environment files and runtime records
         run: |
           python3 - <<'PY'
