@@ -21,7 +21,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     suite = unittest.defaultTestLoader.discover(str(args.start_directory))
     result = unittest.TextTestRunner(verbosity=2, resultclass=TestResult).run(suite)
-    passed = bool(result.tests_passed > 0 and result.wasSuccessful() and
+    passed = bool(result.tests_passed > 0 and result.wasSuccessful() and not result.expectedFailures and
                   (not args.require_no_skips or not result.skipped))
     print(json.dumps({"tests_run": result.testsRun, "failures": len(result.failures),
                       "errors": len(result.errors), "skipped": len(result.skipped), "tests_passed": result.tests_passed,

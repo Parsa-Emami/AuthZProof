@@ -42,6 +42,18 @@ class TestRunnerTests(unittest.TestCase):
                 self.assertEqual(report["tests_run"], 1)
                 self.assertEqual(report["tests_passed"], 0)
 
+    def test_mixed_success_and_expected_failure_is_rejected(self):
+        source = ("import unittest\nclass Example(unittest.TestCase):\n"
+                  " def test_ok(self): pass\n @unittest.expectedFailure\n def test_expected(self): self.fail()\n")
+        for strict in (False, True):
+            with self.subTest(strict=strict):
+                code, report = self.execute(source, strict)
+                self.assertEqual(code, 1)
+                self.assertEqual(report["tests_run"], 2)
+                self.assertEqual(report["tests_passed"], 1)
+                self.assertEqual(report["expected_failures"], 1)
+                self.assertFalse(report["passed"])
+
     def test_failure(self):
         code, report = self.execute("import unittest\nclass Example(unittest.TestCase):\n def test_fail(self): self.fail()\n")
         self.assertEqual(code, 1)

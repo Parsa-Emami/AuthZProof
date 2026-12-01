@@ -66,5 +66,7 @@ jobs:
         run: python -m venv "$RUNNER_TEMP/authzproof-ci"
       - name: Install optional OSS test dependencies
         run: '"$RUNNER_TEMP/authzproof-ci/bin/python" -m pip install -e ".[test]"'
+      - name: Verify installed dependency consistency
+        run: '"$RUNNER_TEMP/authzproof-ci/bin/python" -m pip check'
       - name: Test exact checked-out commit with extras
         run: '"$RUNNER_TEMP/authzproof-ci/bin/python" scripts/acceptance.py --commit "$GITHUB_SHA" --require-extras'
