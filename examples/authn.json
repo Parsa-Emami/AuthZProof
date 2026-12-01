@@ -1,0 +1,14 @@
+{
+  "version": "1", "mode": "synthetic",
+  "personas": [{"id":"synthetic-alice","subject":"synthetic-alice-subject"}],
+  "tokens": [
+    {"id":"synthetic-access","kind":"access","issuer":"synthetic-issuer","audiences":["synthetic-api"],"subject":"synthetic-alice-subject","scopes":["synthetic-read"],"iat":100,"nbf":100,"exp":200,"revoked_at":160,"nonce":null,"signature_ok":true},
+    {"id":"synthetic-id","kind":"id","issuer":"synthetic-issuer","audiences":["synthetic-client"],"subject":"synthetic-alice-subject","scopes":[],"iat":100,"nbf":100,"exp":200,"revoked_at":null,"nonce":"synthetic-nonce","signature_ok":true}
+  ],
+  "cases": [
+    {"id":"synthetic-active","persona_id":"synthetic-alice","token_id":"synthetic-access","purpose":"access","issuer":"synthetic-issuer","audience":"synthetic-api","required_scopes":["synthetic-read"],"nonce":null,"now":159,"expected_allowed":true},
+    {"id":"synthetic-revoked","persona_id":"synthetic-alice","token_id":"synthetic-access","purpose":"access","issuer":"synthetic-issuer","audience":"synthetic-api","required_scopes":["synthetic-read"],"nonce":null,"now":160,"expected_allowed":false},
+    {"id":"synthetic-signin","persona_id":"synthetic-alice","token_id":"synthetic-id","purpose":"id","issuer":"synthetic-issuer","audience":"synthetic-client","required_scopes":[],"nonce":"synthetic-nonce","now":150,"expected_allowed":true},
+    {"id":"synthetic-wrong-nonce","persona_id":"synthetic-alice","token_id":"synthetic-id","purpose":"id","issuer":"synthetic-issuer","audience":"synthetic-client","required_scopes":[],"nonce":"synthetic-other","now":150,"expected_allowed":false}
+  ]
+}

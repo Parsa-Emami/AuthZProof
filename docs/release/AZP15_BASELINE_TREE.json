@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "commit": "48bd3a7eb53d08244da49622ab9fa6b67f8bed97",
+  "tree": "ae5b67cd72d5d4035d1d1c2e933856726d0a6a0e",
+  "entries": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "mode": "100644",
+      "sha": "c17221bf3f9ebed1e512bd89d907adf0f3b01431"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "mode": "100644",
+      "sha": "dca90251c5293e8cbd82716bb4bc10564c9edd5d"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "sha": "abd2e5876f0a80b7354e564b69ce6b34a4dc024e"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "mode": "100644",
+      "sha": "3c45520cb3a1bf76f0c1c8300fdb3f2853de0657"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "sha": "0b91461b051bf49f9eac28f497a229a4017fd584"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "c44551f6e3b99986fcf877b09b11be68f7ed11ee"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "sha": "fd61ba7c29fe8752f41dc29b65d60ce9404cf125"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "100644",
+      "sha": "cd7316bc3422e164f571df1d65e5a38e268029d8"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "sha": "8ab6b891b33b890075cabab86a9185aaaafe3ada"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "2f1ce90c712096858ed6c04250ce95a2e9282b30"
+    },
+    {
+      "path": "MANIFEST.in",
+      "mode": "100644",
+      "sha": "09c15993b04168379ef68154845f2c42366522fc"
+    },
+    {
+      "path": "NOTICE.md",
+      "mode": "100644",
+      "sha": "fe97fa4cb77c43351a826f2096d54f5603cd69ce"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "71d28bf8985abb941604f82c778c97e6dd66f5b6"
+    },
+    {
+      "path": "ROADMAP.md",
+      "mode": "100644",
+      "sha": "4a3d3d8edb2841c4078b59fdf09574ae83404be0"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "sha": "098b8afdd484a0222e7622ed886fcd0d0e48b1e8"
+    },
+    {
+      "path": "docs/ADR-001-PORTABLE-OFFLINE.md",
+      "mode": "100644",
+      "sha": "9c7bff70918333674801c62cf897280d2db51d97"
+    },
+    {
+      "path": "docs/ALPHA_RELEASE_GATE.md",
+      "mode": "100644",
+      "sha": "22048532913c6b986a52c37651079d2171dc0430"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "mode": "100644",
+      "sha": "f6579ff58d1aebfb0ada2da63b5e78839131d62e"
+    },
+    {
+      "path": "docs/AUTHN_CONTRACTS.md",
+      "mode": "100644",
+      "sha": "92c4e26ef997d73ec97edf5fbdf934f6e6181657"
+    },
+    {
+      "path": "docs/CLI_REFERENCE.md",
+      "mode": "100644",
+      "sha": "188b071204a4e0dbf010e2621144491872fcc039"
+    },
+    {
+      "path": "docs/CONTRACTS.md",
+      "mode": "100644",
+      "sha": "551adcdfabad193f2794ffbc601d2424b0577d31"
+    },
+    {
+      "path": "docs/COVERAGE_MATRIX.md",
+      "mode": "100644",
+      "sha": "d71f53a0f26639f37e93cce9bdd97d968e55fedc"
+    },
+    {
+      "path": "docs/DASHBOARD.md",
+      "mode": "100644",
+      "sha": "f65810680ed55bb0806f03e87fa05d7bb6daa355"
+    },
+    {
+      "path": "docs/DEPENDENCY_INVENTORY.md",
+      "mode": "100644",
+      "sha": "012c43be678a213c9fc078aa474ba85eecced8e9"
+    },
+    {
+      "path": "docs/FIXTURE_TRANSPORT.md",
+      "mode": "100644",
+      "sha": "a4121fd853d0d771524e57afc7d819b73871c37d"
+    },
+    {
+      "path": "docs/FOUNDATION_HARDENING.md",
+      "mode": "100644",
+      "sha": "7cc3b89bc6542839066fc4a74d1fd1fccfe140aa"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_BACKLOG.md",
+      "mode": "100644",
+      "sha": "e17c4b5c9b907a2d6236cc1387bf8494c8a16a31"
+    },
+    {
+      "path": "docs/MATRIX.md",
+      "mode": "100644",
+      "sha": "ab2e67f98a5fbe87855ff361e3f2aea019d4da12"
+    },
+    {
+      "path": "docs/MUTATION_FIXTURES.md",
+      "mode": "100644",
+      "sha": "274ff6385d7f112ba91ffbcd654f5f34a8680792"
+    },
+    {
+      "path": "docs/OFFLINE_ACCEPTANCE.md",
+      "mode": "100644",
+      "sha": "91043f9935fa11ce59c62b56f3007cdeb7d9bd85"
+    },
+    {
+      "path": "docs/OFFLINE_BUILD_AND_QA.md",
+      "mode": "100644",
+      "sha": "8463c1f6c1cc550cc8c168f543b372edc20b1b0e"
+    },
+    {
+      "path": "docs/OPEN_SOURCE_POLICY.md",
+      "mode": "100644",
+      "sha": "3edf6120b19251a67d4a0c96836ff02f3d484628"
+    },
+    {
+      "path": "docs/ORCHESTRATION.md",
+      "mode": "100644",
+      "sha": "a99c2c8e18b5f3aefc42df4e36979a66b47ade9b"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "mode": "100644",
+      "sha": "76d34cca6808103d72d0b90340a1d9af813a67b8"
+    },
+    {
+      "path": "docs/PORTABILITY.md",
+      "mode": "100644",
+      "sha": "8a475d1b6964a9c2ae2abd45ee593b3b67c8fe16"
+    },
+    {
+      "path": "docs/PUBLIC_RELEASE_PLAN.md",
+      "mode": "100644",
+      "sha": "cb62b4f034d97864023a750abb2ccadaf73d7c68"
+    },
+    {
+      "path": "docs/Q0_ACCEPTANCE.md",
+      "mode": "100644",
+      "sha": "8a22ea12f134c33bc5dc70248b67e58f2c754743"
+    },
+    {
+      "path": "docs/Q1_SAFETY_REVIEW.md",
+      "mode": "100644",
+      "sha": "e6cf33d1674e93692d285546e068f2551af937e4"
+    },
+    {
+      "path": "docs/Q2_H_ACCEPTANCE.md",
+      "mode": "100644",
+      "sha": "4b416fbf346e68ca7fd1731cfc429f5343027836"
+    },
+    {
+      "path": "docs/Q2_PUBLIC_ALPHA.md",
+      "mode": "100644",
+      "sha": "fc78b9a183e3be554f2abe626eabedb2fd676374"
+    },
+    {
+      "path": "docs/QUALITY_ROADMAP.md",
+      "mode": "100644",
+      "sha": "a248f6aa8a4a32faf77d479aae9a4e08f0e6d2c5"
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "mode": "100644",
+      "sha": "0f26ef0c532d1852ea96e9e2cf64f18bd8725365"
+    },
+    {
+      "path": "docs/RELEASE_GATE.md",
+      "mode": "100644",
+      "sha": "0c792b384328d16d035aa16a20d55b6306f4dcdd"
+    },
+    {
+      "path": "docs/REPORTING.md",
+      "mode": "100644",
+      "sha": "951f1d57ab615c4a4081a8d80e7cc9514279a1f7"
+    },
+    {
+      "path": "docs/SCOPE_GATE.md",
+      "mode": "100644",
+      "sha": "3359b7f7fd86b13d3efa1c5cd55f1853f33446af"
+    },
+    {
+      "path": "docs/SDK_REFERENCE.md",
+      "mode": "100644",
+      "sha": "037aa252461f68e664c76fc3436f37fea6f068f3"
+    },
+    {
+      "path": "docs/SEMANTIC_FIXTURES.md",
+      "mode": "100644",
+      "sha": "e8a59699c511645324c0278baaaf63601a2ea6d0"
+    },
+    {
+      "path": "docs/SUPPLY_CHAIN.md",
+      "mode": "100644",
+      "sha": "6e88a8c6aa06a8c127483e00cb8ff147c0bba176"
+    },
+    {
+      "path": "docs/THREAT_MODEL.md",
+      "mode": "100644",
+      "sha": "dfd4f1a7bfeebc95c24d29a9bd74753bfda3ee84"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "mode": "100644",
+      "sha": "0e49a286a3e169f28d9b0d0b5b147919902438c8"
+    },
+    {
+      "path": "docs/release/ALPHA_GATE_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "997589236c66ac511c3a0e090c7b9dc4b2300a16"
+    },
+    {
+      "path": "docs/release/AZP06_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "aa3d03a0c453bca6e0cfa046f5cb95690da7be00"
+    },
+    {
+      "path": "docs/release/AZP07_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "9f46806d71cecd90c8167456f85a90bbba36a67a"
+    },
+    {
+      "path": "docs/release/AZP08_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "1b627ee13c92b5a37a7053a0711acfdad073f1d9"
+    },
+    {
+      "path": "docs/release/AZP09_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "f3a8f0a35fb06dfb4283d52fc4d3d0adddd56451"
+    },
+    {
+      "path": "docs/release/AZP10_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "6930abf0ff5d6dd4e6a0447bba8826b4b1310e3b"
+    },
+    {
+      "path": "docs/release/AZP11_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "1fc61a380774c2267a0c22e500a85bf5cf688bba"
+    },
+    {
+      "path": "docs/release/AZP12_LARGE_BENCHMARK.json",
+      "mode": "100644",
+      "sha": "5e26d0f9414fd62b52c2d429ae73ae3a61bab6e3"
+    },
+    {
+      "path": "docs/release/AZP12_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "f4959cd8a0768413b6352f86bbeffacf250b3ea1"
+    },
+    {
+      "path": "docs/release/AZP12_STANDARD_BENCHMARK.json",
+      "mode": "100644",
+      "sha": "7e6802fb245e1c122e2f9f1e9f141196922a4f3c"
+    },
+    {
+      "path": "docs/release/AZP13_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "53fc933ce9caa0cdc4b20daaca05b66b6a83473a"
+    },
+    {
+      "path": "docs/release/AZP14_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "d6a1123c791f9086285302cabb777239674d35d1"
+    },
+    {
+      "path": "docs/release/LOCAL_DEPENDENCY_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "847882e5d9090fbe98fba9ba7bdb86572bed78a3"
+    },
+    {
+      "path": "docs/release/OFFLINE_BUILD_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "e47fac97506b66f28ca6b0af0f5b3b1a60dda1db"
+    },
+    {
+      "path": "docs/release/Q2_H_CORE_SBOM.json",
+      "mode": "100644",
+      "sha": "359237fcc9c7b6e86c5792c2cadc1c43c823cdb5"
+    },
+    {
+      "path": "docs/release/Q2_H_LOCAL_EVIDENCE.json",
+      "mode": "100644",
+      "sha": "ce1e14a7fa7ba76e2406b203cc532f21491d234a"
+    },
+    {
+      "path": "examples/authn.json",
+      "mode": "100644",
+      "sha": "7fc35df3587e545c4f3263ef847aa07a7ee3473c"
+    },
+    {
+      "path": "examples/matrix.json",
+      "mode": "100644",
+      "sha": "970db2bc0962d4f79cab589bd6a4b9bcb285c3c0"
+    },
+    {
+      "path": "examples/mutation.json",
+      "mode": "100644",
+      "sha": "9e4f9676df8f5b2b6751efb3a82f2b84f243c2cf"
+    },
+    {
+      "path": "examples/observations-fail.json",
+      "mode": "100644",
+      "sha": "5e6d1cd53ed380c3fc88b34ccf39c6ba9fa616be"
+    },
+    {
+      "path": "examples/observations-pass.json",
+      "mode": "100644",
+      "sha": "9c99bce37f0adbd2adcdbc70b4e646376c2983cd"
+    },
+    {
+      "path": "examples/openapi.json",
+      "mode": "100644",
+      "sha": "def029f7eb85f1f284daf452d0dd09ff4fed7b73"
+    },
+    {
+      "path": "examples/openapi.yaml",
+      "mode": "100644",
+      "sha": "907d17a98f4d1fd0cbc61327e7ac3aec7492ce42"
+    },
+    {
+      "path": "examples/orchestration.json",
+      "mode": "100644",
+      "sha": "f300789a701d36a9122c6fe4ee5651df116d17ec"
+    },
+    {
+      "path": "examples/policy.json",
+      "mode": "100644",
+      "sha": "0a667157883f0b2fa89a4aa2ad30febdd7170550"
+    },
+    {
+      "path": "examples/scope-manifest.template.json",
+      "mode": "100644",
+      "sha": "24bbc30788184fc3c6733b8090d961c3089379ff"
+    },
+    {
+      "path": "examples/semantic.json",
+      "mode": "100644",
+      "sha": "c44711e03440c8e3eec46b33b40bbb5819de3dde"
+    },
+    {
+      "path": "examples/transport-fail.json",
+      "mode": "100644",
+      "sha": "b161385eec57d327f0d610093d4076c0d53fb5dd"
+    },
+    {
+      "path": "examples/transport-pass.json",
+      "mode": "100644",
+      "sha": "9c392a700f1003d2f3456f03bed4dd79ffd09ae3"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "sha": "b5a3eb7f2066fa8deede641258690225ff8a594c"
+    },
+    {
+      "path": "scripts/acceptance.py",
+      "mode": "100644",
+      "sha": "adc63cd16790969958629673557c2dacbf0a93ce"
+    },
+    {
+      "path": "scripts/alpha_gate.py",
+      "mode": "100644",
+      "sha": "574996736e7f688f87e468ec876c2d053bc303cc"
+    },
+    {
+      "path": "scripts/check.py",
+      "mode": "100644",
+      "sha": "ef65ce523899268b6115f3bdec89d26ea136c46e"
+    },
+    {
+      "path": "scripts/dependency_evidence.py",
+      "mode": "100644",
+      "sha": "49ddf2e7c0a892dcffc5aae0eb4fe07e666537a3"
+    },
+    {
+      "path": "scripts/dev.py",
+      "mode": "100644",
+      "sha": "4f59a9814d5ef98801eb16776425ea85f8b6bd0b"
+    },
+    {
+      "path": "scripts/distribution_check.py",
+      "mode": "100644",
+      "sha": "4c8c798b2e8a6ddc12cee9f55250d47c109adba2"
+    },
+    {
+      "path": "scripts/release_audit.py",
+      "mode": "100644",
+      "sha": "21dcdd9725e1a3bb6edccab62e540fd7a15904ad"
+    },
+    {
+      "path": "scripts/release_build.py",
+      "mode": "100644",
+      "sha": "30ddc7ac4eafe56086f3b5b398e5cb7c03c62280"
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "mode": "100644",
+      "sha": "c890dbe55c6c55b7272a293b96aaca4d31e5bf5c"
+    },
+    {
+      "path": "scripts/supply_chain.py",
+      "mode": "100644",
+      "sha": "8b448574f8cd367ec543aa4e6dc1571484e1d7ab"
+    },
+    {
+      "path": "scripts/wheel_sbom.py",
+      "mode": "100644",
+      "sha": "4bc315fc1253b945add77f6c68dc615c06e6dafd"
+    },
+    {
+      "path": "src/authzproof/__init__.py",
+      "mode": "100644",
+      "sha": "4668163d2e07f2bd23b72544dde8e3cd3812b858"
+    },
+    {
+      "path": "src/authzproof/__main__.py",
+      "mode": "100644",
+      "sha": "bfdcd0c1158dff4fcc25157b317419f0a89dd33f"
+    },
+    {
+      "path": "src/authzproof/authn.py",
+      "mode": "100644",
+      "sha": "f516eae35dc00eb61a316680ac9cc168ea422157"
+    },
+    {
+      "path": "src/authzproof/cli.py",
+      "mode": "100644",
+      "sha": "220c4196442632aa83e799e0908fa7bab299bb17"
+    },
+    {
+      "path": "src/authzproof/contracts.py",
+      "mode": "100644",
+      "sha": "806754489e32a35aa4368fd16bfb522a0c9d73ef"
+    },
+    {
+      "path": "src/authzproof/core.py",
+      "mode": "100644",
+      "sha": "43dc5bee848f2ef9bfffec7cec676e14148c027f"
+    },
+    {
+      "path": "src/authzproof/dashboard.py",
+      "mode": "100644",
+      "sha": "d29459ba7f1e8b1bc5b3c9eee7e17524e309c5e9"
+    },
+    {
+      "path": "src/authzproof/fixture_transport.py",
+      "mode": "100644",
+      "sha": "1e1698767442347ffdf2c3b95e722715c9855fa3"
+    },
+    {
+      "path": "src/authzproof/input.py",
+      "mode": "100644",
+      "sha": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad"
+    },
+    {
+      "path": "src/authzproof/matrix.py",
+      "mode": "100644",
+      "sha": "33421afb3ad7b4bfac13d9c3b8aa7d4d491d61f1"
+    },
+    {
+      "path": "src/authzproof/mutation.py",
+      "mode": "100644",
+      "sha": "41c23bfd2c61a8a741fe3f54425920456ab8000f"
+    },
+    {
+      "path": "src/authzproof/openapi.py",
+      "mode": "100644",
+      "sha": "e7270c2e940f37fc8c1bb5c4c36f4784d37f2227"
+    },
+    {
+      "path": "src/authzproof/orchestration.py",
+      "mode": "100644",
+      "sha": "c2741e820f66fd190febc235efb2a1dc06c7a866"
+    },
+    {
+      "path": "src/authzproof/performance.py",
+      "mode": "100644",
+      "sha": "2e87beba01a91f0af5ed557bd47ebf471293c841"
+    },
+    {
+      "path": "src/authzproof/reporting.py",
+      "mode": "100644",
+      "sha": "a3a091e74aca804df5f06043a9def290d12ca6bb"
+    },
+    {
+      "path": "src/authzproof/schemas/authn-v1.json",
+      "mode": "100644",
+      "sha": "bf5be53aa7a6dcdb68cedf137184a9176cd4cf05"
+    },
+    {
+      "path": "src/authzproof/schemas/matrix-v1.json",
+      "mode": "100644",
+      "sha": "20be84bc1d1b8359babaedda12a74ad2acd6c383"
+    },
+    {
+      "path": "src/authzproof/schemas/mutation-v1.json",
+      "mode": "100644",
+      "sha": "606ef0c64a73231b33fd93ed305b369b022ca1d0"
+    },
+    {
+      "path": "src/authzproof/schemas/observations-v1.json",
+      "mode": "100644",
+      "sha": "7a628e721c8ee6ffdfa7e1877813a3f13d5e0bf0"
+    },
+    {
+      "path": "src/authzproof/schemas/orchestration-v1.json",
+      "mode": "100644",
+      "sha": "a5bc5c68325531f6297426159e26eee491f814fb"
+    },
+    {
+      "path": "src/authzproof/schemas/policy-v1.json",
+      "mode": "100644",
+      "sha": "859e362514b0a507facc134ff18927d1eb465b88"
+    },
+    {
+      "path": "src/authzproof/schemas/report-v1.json",
+      "mode": "100644",
+      "sha": "db5385d37ef107f7c7130379d9b6ee1ef6457197"
+    },
+    {
+      "path": "src/authzproof/schemas/scope-v1.json",
+      "mode": "100644",
+      "sha": "bc09b2b401044f7889e155ceea75f9930d173f18"
+    },
+    {
+      "path": "src/authzproof/schemas/semantic-v1.json",
+      "mode": "100644",
+      "sha": "87461d6cbba9ab823682df4f908d3b6d862f87a6"
+    },
+    {
+      "path": "src/authzproof/scope.py",
+      "mode": "100644",
+      "sha": "50b4ef6c4b655c5a1e2792d4cf6ad1bd12b00b06"
+    },
+    {
+      "path": "src/authzproof/semantic.py",
+      "mode": "100644",
+      "sha": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd"
+    },
+    {
+      "path": "tests/test_acceptance.py",
+      "mode": "100644",
+      "sha": "7a0e83bb360c026b8f517ecec6ba742dfc586dc1"
+    },
+    {
+      "path": "tests/test_alpha_gate.py",
+      "mode": "100644",
+      "sha": "2cfd7b67f15e9fcd5da5b90634338c1ef95eef07"
+    },
+    {
+      "path": "tests/test_authn.py",
+      "mode": "100644",
+      "sha": "e9534c066b144e7bfebf63236930c1cb53f6ad9a"
+    },
+    {
+      "path": "tests/test_azp02.py",
+      "mode": "100644",
+      "sha": "916a8bf063cce27639f4401ef09cf335a447bb57"
+    },
+    {
+      "path": "tests/test_core.py",
+      "mode": "100644",
+      "sha": "ad6a7af865203979bb4208132e32ce234f4ca465"
+    },
+    {
+      "path": "tests/test_dashboard.py",
+      "mode": "100644",
+      "sha": "010d410e3dc2a52a7d71e8ffc641a4e38f540ab2"
+    },
+    {
+      "path": "tests/test_dependency_evidence.py",
+      "mode": "100644",
+      "sha": "ae97029bad273abd2dcf0b35bba48004e19ae09b"
+    },
+    {
+      "path": "tests/test_dev.py",
+      "mode": "100644",
+      "sha": "6154f74efbf60b7b935e8b3273fe38563d47b083"
+    },
+    {
+      "path": "tests/test_distribution_check.py",
+      "mode": "100644",
+      "sha": "4d421ae2f0d52359626b83958fb2b9e59b637a47"
+    },
+    {
+      "path": "tests/test_fixture_transport.py",
+      "mode": "100644",
+      "sha": "51cde4da76c4a0f8386c6e3d785cc871295cae2e"
+    },
+    {
+      "path": "tests/test_hardening.py",
+      "mode": "100644",
+      "sha": "19cc8973432e79c94b3beda3ffa24acdd12fdeee"
+    },
+    {
+      "path": "tests/test_matrix.py",
+      "mode": "100644",
+      "sha": "ddd243ed7c43ad31259d64cb04ca0e2b2db77b2c"
+    },
+    {
+      "path": "tests/test_mutation.py",
+      "mode": "100644",
+      "sha": "44dff375fcb9ba5f678b43a3f7f6c00cb2175eda"
+    },
+    {
+      "path": "tests/test_mutation_cli.py",
+      "mode": "100644",
+      "sha": "92e978868faa0ba37f66c8302fed4d87502f3efd"
+    },
+    {
+      "path": "tests/test_orchestration.py",
+      "mode": "100644",
+      "sha": "0d34358251ac7e1cf99645369f472f749dfb149b"
+    },
+    {
+      "path": "tests/test_orchestration_cli.py",
+      "mode": "100644",
+      "sha": "82a20b2762d1afe691e324501af7820fe5e05d2e"
+    },
+    {
+      "path": "tests/test_performance.py",
+      "mode": "100644",
+      "sha": "dcae3c91f92d55da37759db2948ef564670bc51e"
+    },
+    {
+      "path": "tests/test_release_audit.py",
+      "mode": "100644",
+      "sha": "69cb61077b89d94618a75efde1090c4506ece305"
+    },
+    {
+      "path": "tests/test_release_build.py",
+      "mode": "100644",
+      "sha": "67be84b294f78ae2429811b23d8b98527f2bc9a1"
+    },
+    {
+      "path": "tests/test_reporting.py",
+      "mode": "100644",
+      "sha": "bd6fc4139d2889e30652498b9dfbab8697b0b7e1"
+    },
+    {
+      "path": "tests/test_reporting_cli.py",
+      "mode": "100644",
+      "sha": "084967b6ac5010b1e2fe1b47d65e3d8c6ae794f3"
+    },
+    {
+      "path": "tests/test_run_tests.py",
+      "mode": "100644",
+      "sha": "73d3925d550d39285f87cda61bec6d4143a7fc45"
+    },
+    {
+      "path": "tests/test_scope.py",
+      "mode": "100644",
+      "sha": "967044dc053c7701bb0de2c6a174b4fc09fa8c30"
+    },
+    {
+      "path": "tests/test_scope_cli.py",
+      "mode": "100644",
+      "sha": "9eef4240962c16c8ead656ad91e475efb8ce08fc"
+    },
+    {
+      "path": "tests/test_scope_review.py",
+      "mode": "100644",
+      "sha": "2def2fd039c0dfd9f13adf64ab032702613abf1e"
+    },
+    {
+      "path": "tests/test_semantic.py",
+      "mode": "100644",
+      "sha": "999894c1b61a367d91243efb22d068c41d1a7240"
+    },
+    {
+      "path": "tests/test_supply_chain.py",
+      "mode": "100644",
+      "sha": "cb78a39326f38e795ad7e99825a20bd3fba43bbf"
+    },
+    {
+      "path": "tests/test_wheel_sbom.py",
+      "mode": "100644",
+      "sha": "80d2f55fd10ac3831bba8927dd8c7d4873782e3d"
+    }
+  ]
+}

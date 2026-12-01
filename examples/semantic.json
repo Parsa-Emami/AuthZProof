@@ -1,0 +1,20 @@
+{
+  "version": "1",
+  "mode": "synthetic",
+  "cases": [
+    {"id":"synthetic-owner","kind":"BOLA","allowed":true,"status":200,"allowed_resources":["synthetic-a"],"required_resources":["synthetic-a"],"effect_count":0},
+    {"id":"synthetic-peer","kind":"BOLA","allowed":false,"status":404,"allowed_resources":[],"required_resources":[],"effect_count":0},
+    {"id":"synthetic-admin","kind":"BFLA","allowed":true,"status":200,"allowed_resources":[],"required_resources":[],"effect_count":1},
+    {"id":"synthetic-member","kind":"BFLA","allowed":false,"status":403,"allowed_resources":[],"required_resources":[],"effect_count":0},
+    {"id":"synthetic-own-tenant","kind":"TENANT","allowed":true,"status":200,"allowed_resources":["synthetic-a"],"required_resources":["synthetic-a"],"effect_count":0},
+    {"id":"synthetic-other-tenant","kind":"TENANT","allowed":false,"status":403,"allowed_resources":[],"required_resources":[],"effect_count":0}
+  ],
+  "observations": [
+    {"case_id":"synthetic-owner","status":200,"resource_ids":["synthetic-a"],"effect_count":0},
+    {"case_id":"synthetic-peer","status":404,"resource_ids":[],"effect_count":0},
+    {"case_id":"synthetic-admin","status":200,"resource_ids":[],"effect_count":1},
+    {"case_id":"synthetic-member","status":403,"resource_ids":[],"effect_count":0},
+    {"case_id":"synthetic-own-tenant","status":200,"resource_ids":["synthetic-a"],"effect_count":0},
+    {"case_id":"synthetic-other-tenant","status":403,"resource_ids":[],"effect_count":0}
+  ]
+}

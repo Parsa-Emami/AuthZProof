@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "phase": "AZP-06",
+  "baseline_commit": "c7997d90751fadf1d0d2599be37dd602a36cece9",
+  "baseline_tree": "52cc7f8f300d16a12429ce932521123d0e983977",
+  "scope": "Reconstructed local Linux inputs; not a complete remote clone or independent acceptance",
+  "python": "3.13.5",
+  "platform": "Linux",
+  "tests": {
+    "new_methods": 13,
+    "full_extras": {
+      "tests": 157,
+      "passed": 157,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "check_exit": 0
+    },
+    "core_only": {
+      "tests": 157,
+      "passed": 146,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11,
+      "check_exit": 0
+    },
+    "custom_fixture": {
+      "cases": 6,
+      "passed": 6,
+      "cli_exit": 0,
+      "json_schema_validation": "pass"
+    }
+  },
+  "lab": {
+    "fixed": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "ground_truth_fault_cases": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 10
+    },
+    "vulnerable": {
+      "total": 10,
+      "passed": 6,
+      "failed": 4,
+      "ground_truth_fault_cases": 4,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 6
+    },
+    "scope": "Deterministic hand-authored synthetic corpus only; three seeded faults preserve expected status; not a general detection benchmark"
+  },
+  "verified_blobs": {
+    "scripts/check.py": "95804dca0561c265aef42352ee223a995be58d43",
+    "scripts/wheel_sbom.py": "92bf8eb012b4b25f51df7ed616fe5450923fcd1c",
+    "src/authzproof/cli.py": "98b323fd300a6489a23cc47683af5097e02abdb5",
+    "src/authzproof/contracts.py": "bb87f1e25d25917a365a1e55f6f759e520fc6b78",
+    "src/authzproof/schemas/semantic-v1.json": "87461d6cbba9ab823682df4f908d3b6d862f87a6",
+    "src/authzproof/semantic.py": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd",
+    "tests/test_semantic.py": "999894c1b61a367d91243efb22d068c41d1a7240",
+    "examples/semantic.json": "c44711e03440c8e3eec46b33b40bbb5819de3dde"
+  },
+  "network_requests": false,
+  "execution_authorized": false,
+  "actions": "deferred; no workflow edits or manual reruns",
+  "public_release_authorized": false
+}

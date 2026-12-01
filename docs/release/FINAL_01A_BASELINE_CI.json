@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "tested_commit": "0d95bfe57cfd6e3401485619a54edcd3992e82b1",
+  "tested_tree": "e1220d013b341e7938c38c59a78738b5fafc3592",
+  "runs": [
+    {
+      "id": 46613953986,
+      "event": "push",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 142526035167,
+          "python": "3.11",
+          "profile": "core",
+          "passed": 258,
+          "skipped": 38,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "id": 142526035640,
+          "python": "3.11",
+          "profile": "extras",
+          "passed": 296,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "id": 142526035886,
+          "python": "3.13",
+          "profile": "core",
+          "passed": 258,
+          "skipped": 38,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "id": 142526035654,
+          "python": "3.13",
+          "profile": "extras",
+          "passed": 296,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "id": 46614021007,
+      "event": "pull_request",
+      "conclusion": "success",
+      "successful_jobs": 4
+    },
+    {
+      "id": 46614020498,
+      "event": "pull_request",
+      "conclusion": "success",
+      "successful_jobs": 1
+    }
+  ],
+  "main_sha": "ba6233986374e135552bd810297e390a788962bf",
+  "main_protected": false,
+  "rulesets_http": 403,
+  "branch_protection_http": 403,
+  "merge_authorized": false,
+  "public_release_authorized": false
+}

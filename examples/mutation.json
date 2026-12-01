@@ -1,0 +1,212 @@
+{
+  "version": "1",
+  "mode": "synthetic",
+  "mutation_consent": true,
+  "cases": [
+    {
+      "id": "synthetic-property",
+      "kind": "PROPERTY",
+      "initial": {
+        "synthetic-public": 0,
+        "synthetic-private": 0
+      },
+      "actors": {
+        "synthetic-member": {
+          "read": [
+            "synthetic-public"
+          ],
+          "write": [
+            "synthetic-public"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "actor": "synthetic-member",
+          "action": "read",
+          "fields": {},
+          "revision": null,
+          "key": null,
+          "expected": {
+            "status": 200,
+            "visible": [
+              "synthetic-public"
+            ],
+            "changed": [],
+            "revision": 0,
+            "effects": 0,
+            "state": {
+              "synthetic-public": 0,
+              "synthetic-private": 0
+            }
+          }
+        },
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-private": 1
+          },
+          "revision": 0,
+          "key": "synthetic-rejected",
+          "expected": {
+            "status": 403,
+            "visible": [],
+            "changed": [],
+            "revision": 0,
+            "effects": 0,
+            "state": {
+              "synthetic-public": 0,
+              "synthetic-private": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "synthetic-mixed",
+      "kind": "MASS_ASSIGNMENT",
+      "initial": {
+        "synthetic-public": 0,
+        "synthetic-private": 0
+      },
+      "actors": {
+        "synthetic-member": {
+          "read": [
+            "synthetic-public"
+          ],
+          "write": [
+            "synthetic-public"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-public": 1,
+            "synthetic-private": 1
+          },
+          "revision": 0,
+          "key": "synthetic-mixed",
+          "expected": {
+            "status": 403,
+            "visible": [],
+            "changed": [],
+            "revision": 0,
+            "effects": 0,
+            "state": {
+              "synthetic-public": 0,
+              "synthetic-private": 0
+            }
+          }
+        },
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-public": 1
+          },
+          "revision": 0,
+          "key": "synthetic-allowed",
+          "expected": {
+            "status": 200,
+            "visible": [],
+            "changed": [
+              "synthetic-public"
+            ],
+            "revision": 1,
+            "effects": 1,
+            "state": {
+              "synthetic-public": 1,
+              "synthetic-private": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "synthetic-replay",
+      "kind": "REPLAY",
+      "initial": {
+        "synthetic-public": 0,
+        "synthetic-private": 0
+      },
+      "actors": {
+        "synthetic-member": {
+          "read": [
+            "synthetic-public"
+          ],
+          "write": [
+            "synthetic-public"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-public": 1
+          },
+          "revision": 0,
+          "key": "synthetic-key",
+          "expected": {
+            "status": 200,
+            "visible": [],
+            "changed": [
+              "synthetic-public"
+            ],
+            "revision": 1,
+            "effects": 1,
+            "state": {
+              "synthetic-public": 1,
+              "synthetic-private": 0
+            }
+          }
+        },
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-public": 1
+          },
+          "revision": 0,
+          "key": "synthetic-key",
+          "expected": {
+            "status": 200,
+            "visible": [],
+            "changed": [],
+            "revision": 1,
+            "effects": 1,
+            "state": {
+              "synthetic-public": 1,
+              "synthetic-private": 0
+            }
+          }
+        },
+        {
+          "actor": "synthetic-member",
+          "action": "write",
+          "fields": {
+            "synthetic-public": 2
+          },
+          "revision": 0,
+          "key": "synthetic-key",
+          "expected": {
+            "status": 409,
+            "visible": [],
+            "changed": [],
+            "revision": 1,
+            "effects": 1,
+            "state": {
+              "synthetic-public": 1,
+              "synthetic-private": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

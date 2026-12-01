@@ -20,3 +20,12 @@ build/
 *.p12
 *.pfx
 .DS_Store
+
+/local-scope.json
+/STOP
+
+/.wheel-test/
+/private-audit/
+
+/.venv-core/
+/.venv-extras/
