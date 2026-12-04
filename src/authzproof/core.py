@@ -4,33 +4,16 @@ No HTTP clients or outbound networking are provided by this module.
 """
 from __future__ import annotations
 
-import json
+import html
 import re
-from pathlib import Path
 from typing import Any
+
+from .input import InputError, MAX_BYTES, exact_fields, read_json
 
 METHODS = frozenset({"get", "put", "post", "delete", "patch", "head", "options", "trace"})
 IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
 TEST_TYPES = frozenset({"AUTHN", "BOLA", "BFLA", "SCOPE", "TENANT", "MASS_ASSIGNMENT", "REPLAY", "OTHER"})
-MAX_BYTES = 2 * 1024 * 1024
 MAX_CASES = 10000
-
-
-class InputError(ValueError):
-    """An input is invalid or would make a verification misleading."""
-
-
-def read_json(path: str | Path) -> dict[str, Any]:
-    file_path = Path(path)
-    try:
-        if file_path.stat().st_size > MAX_BYTES:
-            raise InputError(f"JSON input exceeds {MAX_BYTES} bytes: {file_path.name}")
-        data = json.loads(file_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise InputError(f"Cannot read JSON input {file_path.name}: {type(exc).__name__}") from exc
-    if not isinstance(data, dict):
-        raise InputError(f"Expected a JSON object: {file_path.name}")
-    return data
 
 
 def _identifier(value: Any, label: str) -> str:
@@ -70,6 +53,7 @@ def operations_from_spec(spec: dict[str, Any]) -> dict[str, dict[str, str]]:
 
 
 def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
+    exact_fields(policy, {"version", "cases"}, "policy")
     if policy.get("version") != "1":
         raise InputError("Policy version must equal '1'")
     cases = policy.get("cases")
@@ -78,8 +62,7 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
     checked = []
     seen = set()
     for item in cases:
-        if not isinstance(item, dict):
-            raise InputError("Each policy case must be a JSON object")
+        exact_fields(item, {"id", "operation_id", "test_type", "actor", "target_tenant_id", "allowed", "expected_status"}, "policy case")
         case_id = _identifier(item.get("id"), "case.id")
         if case_id in seen:
             raise InputError(f"Duplicate case ID: {case_id}")
@@ -88,13 +71,12 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
         if operation_id not in operations:
             raise InputError(f"Unknown operation_id in case {case_id}: {operation_id}")
         actor = item.get("actor")
-        if not isinstance(actor, dict):
-            raise InputError(f"Missing actor in case {case_id}")
+        exact_fields(actor, {"role", "tenant_id"}, "actor")
         role = _identifier(actor.get("role"), "actor.role")
         actor_tenant = _tenant(actor.get("tenant_id"), "actor.tenant_id")
         target_tenant = _tenant(item.get("target_tenant_id"), "target_tenant_id")
         kind = item.get("test_type")
-        if kind not in TEST_TYPES:
+        if not isinstance(kind, str) or kind not in TEST_TYPES:
             raise InputError(f"Unsupported test_type in case {case_id}")
         allowed = item.get("allowed")
         if type(allowed) is not bool:
@@ -116,6 +98,7 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
 
 
 def validate_observations(data: dict[str, Any], cases: list[dict[str, Any]]) -> dict[str, int]:
+    exact_fields(data, {"version", "observations"}, "observations document")
     if data.get("version") != "1":
         raise InputError("Observations version must equal '1'")
     rows = data.get("observations")
@@ -186,7 +169,7 @@ def markdown_plan(cases: list[dict[str, Any]], operations: dict[str, dict[str, s
     for case in cases:
         op = operations[case["operation_id"]]
         # OpenAPI path is untrusted but may contain markdown control characters.
-        safe_path = op["path"].replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+        safe_path = html.escape(op["path"], quote=True).replace("`", "&#96;").replace("|", "&#124;").replace("\\", "&#92;").replace("\n", " ").replace("\r", " ")
         lines.append(f"| {case['id']} | {op['method']} | `{safe_path}` | {case['actor_role']} | {case['actor_tenant_id']} | {case['target_tenant_id']} | {case['test_type']} | {case['expected_status']} |")
     lines.extend(["", "This plan does NOT send HTTP requests. Use only synthetic identifiers; no credentials or personally identifying data.", ""])
     return "\n".join(lines)
