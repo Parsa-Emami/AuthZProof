@@ -111,3 +111,8 @@
 ### AZP-FINAL-02 candidate
 - Add read-only integration ancestry/tree validator, exact base and merge identity checks, nine regression tests and required-check candidate workflow.
 - Record prior PR ancestry and actual 299-test Linux baseline; retain all merge/release blockers.
+
+### AZP-FINAL-03 candidate
+- Harden tracked sensitive-path guard and history scanner, add count-only CI and metadata privacy counts; reject replace refs and unsupported ref roots.
+- Add exact dependency advisory coverage comparator and regression tests; align build inventory with existing pip and packaging requirements.
+- Record actual FINAL-02 CI and resolved test dependency observations. New CI and independent release acceptance remain pending.

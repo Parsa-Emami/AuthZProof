@@ -9,3 +9,7 @@ Supported release policy: no packaged release is currently supported; until v1.0
 Threat controls (planned): allowlisted targets with proof of authorization; no public-internet scanning by default; no raw credential logs; bounded rate/concurrency/time; network requests disabled until explicit safe opt-in; redaction; encrypted local temporary secrets; no scope bypasses; synthetic fixtures by default. See [threat model](docs/THREAT_MODEL.md) and [roadmap](ROADMAP.md).
 
 For public alpha, verify private vulnerability reporting and maintainer contact before publication. Never attach raw history scan results or unredacted findings to public Issues. No live HTTP is implemented.
+
+## Release audit handling
+
+Keep detailed history reports, external advisory results, private API definitions and audit material in ignored private-audit storage. Public CI emits only aggregate findings counts; do not attach private reports to Issues or PRs. See [security audit and limitations](docs/FINAL_03_SECURITY_AUDIT.md). The private vulnerability reporting setting and independent disclosure route still require owner verification.

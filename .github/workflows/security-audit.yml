@@ -1,0 +1,24 @@
+name: Redacted history security audit
+on:
+  push:
+    branches: [main, azp-final-01-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history-patterns:
+    name: history-patterns
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify checkout identity
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Scan reachable local history and redact findings
+        run: python3 scripts/release_audit.py --summary-only

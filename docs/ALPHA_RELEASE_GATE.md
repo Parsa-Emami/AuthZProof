@@ -65,3 +65,7 @@ AZP-15: [final acceptance checkpoint](FINAL_ACCEPTANCE.md) remains NO-GO. The ba
 ## Current status (FINAL-01C, 2026-12-08)
 
 Repository visibility is already public. Do not mistake observed visibility for an approved or audited transition. The gate still requires owner signoff, independent history/privacy/IP review, protected main and exact merged-SHA artifacts. Prior Linux hosted candidate checks passed; new platform workflow and current candidate remain unverified. See [FINAL-01C](FINAL_01C_RELEASE_READINESS.md). No automatic publication.
+
+## FINAL-03 follow-up
+
+See [FINAL-03 security audit](FINAL_03_SECURITY_AUDIT.md). Redacted history CI and structural dependency advisory comparison are engineering checks only; do not set history_secrets, privacy_ip, licenses_advisories or independent_security to pass automatically.

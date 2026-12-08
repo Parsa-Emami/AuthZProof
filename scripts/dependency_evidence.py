@@ -90,7 +90,7 @@ def report(project_file, lookup=metadata.distribution):
             'scopes': {'core': inventory(runtime, lookup),
                        'yaml': inventory(runtime + optional['yaml'], lookup),
                        'test': inventory(runtime + optional['test'], lookup),
-                       'build': inventory(config['build-system']['requires'] + ['pip', 'packaging'], lookup)},
+                       'build': inventory(config['build-system']['requires'] + ['pip>=26.2.0', 'packaging>=24,<27'], lookup)},
             'limitations': 'Installed metadata and license-file hashes only; vendored metadata is not a resolved vendored graph; no advisory, provenance, legal or cross-platform approval.',
             'public_release_authorized': False}
 

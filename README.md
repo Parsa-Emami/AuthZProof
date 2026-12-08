@@ -66,3 +66,5 @@ Use only invented fixture data. Never share credentials, private API definitions
 See [AZP-15 final acceptance](docs/FINAL_ACCEPTANCE.md) for the historical checkpoint and release gates.
 
 Current integration acceptance: [FINAL-02](docs/FINAL_02_INTEGRATED_ACCEPTANCE.md) records all seven prior development PR heads preserved in the integration branch and introduces a read-only history/tree gate. Main has not been merged or accepted; packaged release remains NO-GO.
+
+Release security controls: [FINAL-03](docs/FINAL_03_SECURITY_AUDIT.md) describes count-only history CI, stricter sensitive-path checks, and private dependency advisory evidence comparison. These are not security certification or release authorization.

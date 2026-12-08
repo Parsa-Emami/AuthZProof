@@ -35,3 +35,7 @@ The new read-only workflow verifies push history and, on PRs targeting main, the
 - Issue #3 remains open; runner-start symptom recovered on Linux, historical root cause unknown. Close only after accepted main CI.
 - No independent security, privacy/IP, dependency advisory or license approval inferred from green CI. Full source/history and package acceptance remain outstanding.
 - Next non-mutating work can proceed as FINAL-03 (security/privacy/license/supply-chain audit) while protection is deferred. FINAL-02 main acceptance remains pending until exact merged-main evidence is available. FINAL-04 builds exact reviewed main artifacts; FINAL-05 publishes only after all alpha slots and informed approval.
+
+## FINAL-03 follow-up
+
+FINAL-02 push and PR Linux CI, tracked guard and integrated-history succeeded. Both Linux extras jobs ran 308 passing tests; core jobs ran 270 passes and 38 skips each. Windows/macOS still queued when observed. See [security audit](FINAL_03_SECURITY_AUDIT.md); main remains unprotected and unmerged.

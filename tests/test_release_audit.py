@@ -74,3 +74,52 @@ class AuditTests(unittest.TestCase):
         self.addCleanup(setattr, audit, "MAX_OBJECT_BYTES", original)
         with self.assertRaisesRegex(audit.AuditError, "content_budget_exceeded"):
             audit.audit(self.repo)
+
+    def test_private_audit_and_nested_sensitive_paths(self):
+        for path in (b"vendor/private-audit/report.json", b"node_modules/.ENV",
+                     b"nested/CREDENTIALS.JSON", b"x/state.tfstate.backup", b"KEY.PEM"):
+            with self.subTest(path=path):
+                self.assertTrue(audit.sensitive_path(path))
+        self.assertFalse(audit.sensitive_path(b".env.example"))
+        self.assertTrue(audit.sensitive_path(b".env.example", historical=True))
+        self.assertFalse(audit.sensitive_path(b"examples/policy.json"))
+
+    def test_tracked_guard_redacts_paths(self):
+        path = self.repo / "private-audit"
+        path.mkdir()
+        (path / "report.json").write_text("synthetic")
+        self.git("add", "-A")
+        report = audit.tracked_audit(self.repo)
+        self.assertEqual(report["sensitive_path_count"], 1)
+        self.assertFalse(report["pattern_scan_clear"])
+        self.assertNotIn("private-audit", json.dumps(report))
+
+    def test_summary_omits_object_and_path_identifiers(self):
+        (self.repo / ".env").write_text("synthetic")
+        self.commit()
+        report = audit.summary(audit.audit(self.repo))
+        self.assertGreater(report["path_finding_count"], 0)
+        self.assertNotIn("path_findings", report)
+        self.assertNotIn("findings", report)
+        self.assertGreater(report["metadata_non_noreply_fields"], 0)
+        self.assertNotIn("synthetic@example.invalid", json.dumps(report))
+
+    def test_metadata_email_classification(self):
+        content = (b"author Example <example@users.noreply.github.com> 1 +0000\n"
+                   b"committer Example <synthetic@example.invalid> 1 +0000\n\n"
+                   b"author Fake <ignored@example.invalid> 1 +0000\n")
+        self.assertEqual(audit.email_counts(b"commit", content), (2, 1))
+        self.assertEqual(audit.email_counts(b"blob", content), (0, 0))
+
+    def test_non_commit_ref_fails_closed(self):
+        self.git("tag", "tree-root", "HEAD^{tree}")
+        with self.assertRaises(audit.AuditError):
+            audit.audit(self.repo)
+
+    def test_replace_ref_fails_closed(self):
+        previous = self.git("rev-parse", "HEAD")
+        (self.repo / "readme.txt").write_text("other")
+        self.commit()
+        self.git("replace", previous, "HEAD")
+        with self.assertRaisesRegex(audit.AuditError, "replace_ref_present"):
+            audit.audit(self.repo)

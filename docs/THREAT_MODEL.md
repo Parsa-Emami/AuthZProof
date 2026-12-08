@@ -51,3 +51,7 @@ AZP-11 dashboard explicitly binds IPv4 loopback, uses a private random capabilit
 AZP-12 benchmarks execute only built-in workloads in trusted Python subprocesses. Deadline bounds child waiting; allocation and latency budgets are observed gates, not a sandbox or OS resource limit. Reports are unsigned structural digests and environment summaries, not proof of execution. See PERFORMANCE.md.
 
 AZP-13: lock and bundle verification require externally trusted digest and trusted read-only local directories. No installation/execution of wheel content, no proof of provenance or authenticity; hash agreement alone cannot establish safety. Native/vendored graph, current advisories, actual installed files, TOCTOU and hostile OS remain separate risks. See SUPPLY_CHAIN.md.
+
+## FINAL-03 release boundary
+
+Tracked-path guard no longer exempts vendor/node_modules and rejects private-audit, wheel-test, key material filenames and other sensitive paths. Full local reachable history pattern scanning now has count-only public CI output, disables Git replace objects, rejects replace refs and non-commit-rooted refs, and counts commit/tag email fields without exposing addresses. A metadata count is a privacy review prompt, not a credential finding. No scan certifies secret absence or IP ownership. The advisory evidence gate rejects missing/skipped/drifted package coverage without printing vulnerability details; independent security and legal review remain required.

@@ -169,3 +169,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-FINAL-02 — Integrated main acceptance
 
 [Integrated acceptance](docs/FINAL_02_INTEGRATED_ACCEPTANCE.md) adds a strict full-history gate and exact merged-tree verification. Prior stack ancestry confirmed; effective branch protection, new CI and protected main acceptance remain pending. FINAL-03 audit may proceed on the candidate without bypassing the merge gate.
+
+## AZP-FINAL-03 — Security, privacy, license and supply-chain audit
+
+[Security audit](docs/FINAL_03_SECURITY_AUDIT.md): redacted history scanning, strict tracked-file checks and advisory inventory evidence gate. Current advisory, legal/IP, full independent source/security and release acceptance remain pending. FINAL-04 is artifact engineering; do not publish before all mandatory gates.
