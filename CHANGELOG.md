@@ -107,3 +107,7 @@
 - Add hosted Windows/macOS exact-snapshot checks for Python 3.11/3.13 core and extras with isolated virtual environments and pinned actions.
 - Normalize inherited Python environment keys case-insensitively and force UTF-8 for snapshot checks; regression tests cover environment isolation and non-ASCII Git paths.
 - Reconcile public repository visibility and historical Linux CI evidence in current release documentation. New candidate results and publication remain pending.
+
+### AZP-FINAL-02 candidate
+- Add read-only integration ancestry/tree validator, exact base and merge identity checks, nine regression tests and required-check candidate workflow.
+- Record prior PR ancestry and actual 299-test Linux baseline; retain all merge/release blockers.

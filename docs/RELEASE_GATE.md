@@ -1,6 +1,6 @@
 # AuthZProof v1.0.0 — Public GA Go/No-Go
 
-**Current state:** Private source repository as of 2026-11-25; public distribution planned; **NO v1.0.0 release**. Current foundation provides **offline-only status regression**, not a fully implemented authorization scanner. All below v1 gates are **NOT ASSESSED**. Do not label a feature complete or produce a GA tag from scaffolding alone.
+**Current state:** Public source visibility observed 2026-12-08; packaged distribution not yet authorized; **NO v1.0.0 release**. Current foundation provides **offline-only status regression**, not a fully implemented authorization scanner. All below v1 gates are **NOT ASSESSED**. Do not label a feature complete or produce a GA tag from scaffolding alone.
 
 Create `docs/release/EVIDENCE.md` in AZP-13, recording for each gate: reviewer, UTC date, tested SHA, tool versions, commands, results, sanitized artifacts, residual risks and link to issue. Only mark PASS with independently reproducible proof.
 
@@ -24,3 +24,5 @@ Create `docs/release/EVIDENCE.md` in AZP-13, recording for each gate: reviewer, 
 **No-Go rule:** any missing mandatory evidence = release blocked; a GitHub Actions green check for v0.1.0 does not satisfy G01–G14. Public repository visibility does not equal GA production readiness.
 
 AZP-15 [final acceptance checkpoint](FINAL_ACCEPTANCE.md) explicitly remains NO-GO for both offline alpha and GA. The developed synthetic modules, local dashboard and reports are not active security-scanner evidence. Do not mark G01–G14 passed based on partial local tests, snapshot inventory or pattern screening. Live executor and actual concurrency/tenant isolation proof remain unaccepted.
+
+FINAL-02 adds structural integration evidence only; see [integrated acceptance](FINAL_02_INTEGRATED_ACCEPTANCE.md). No G01–G14 gate is marked passed by that tool.

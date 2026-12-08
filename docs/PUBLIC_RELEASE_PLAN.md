@@ -36,3 +36,7 @@ AZP-15 current decision: NO-GO. See FINAL_ACCEPTANCE.md for verified baseline in
 ## FINAL-01C current release decision
 
 See [FINAL_01C_RELEASE_READINESS.md](FINAL_01C_RELEASE_READINESS.md). OSS-06 visibility is observed, not accepted: document the historical transition and audit current public exposure immediately. No release, protection bypass or inferred owner signoff. The new platform CI jobs are engineering evidence, not a substitute for independent acceptance or reviewed dependency locks.
+
+## FINAL-02 follow-up
+
+Use [integrated acceptance](FINAL_02_INTEGRATED_ACCEPTANCE.md) and scripts/integration_gate.py to verify preserved stack history and exact merged tree. Structural pass does not approve merge or release. Owner-deferred protection remains a hard gate; independent audit may proceed on the candidate.

@@ -165,3 +165,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-FINAL-01C — Protection gate and OSS readiness
 
 [Current acceptance and release blockers](docs/FINAL_01C_RELEASE_READINESS.md). Previous integration Linux CI recovered (297 full-extras tests, 259 core passes and 38 skips per Python version). Add macOS/Windows hosted CI and portable acceptance environment handling. New SHA checks, effective main protection, independent audits and artifact acceptance remain pending. No packaged release until these gates close; AZP-16 remains post-release maintenance.
+
+## AZP-FINAL-02 — Integrated main acceptance
+
+[Integrated acceptance](docs/FINAL_02_INTEGRATED_ACCEPTANCE.md) adds a strict full-history gate and exact merged-tree verification. Prior stack ancestry confirmed; effective branch protection, new CI and protected main acceptance remain pending. FINAL-03 audit may proceed on the candidate without bypassing the merge gate.

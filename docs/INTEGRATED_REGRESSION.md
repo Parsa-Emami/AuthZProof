@@ -30,3 +30,7 @@ python scripts/release_build.py --commit FULL_SHA --output NEW_LOCAL_ARTIFACT_DI
 ## Release gates
 
 The baseline [GitHub Actions run](https://github.com/Parsa-Emami/AuthZProof/actions/runs/45603844966) failed with four jobs and no recorded steps. A job log request returned 404. The runner failure still requires diagnosis. Python 3.11, Windows and macOS, browser rendering, external report consumers, and independent release evidence remain pending. The results qualify a local source candidate. The [public release gate](ALPHA_RELEASE_GATE.md) remains NO-GO.
+
+## FINAL-02 follow-up (2026-12-08)
+
+The later integration candidate passed hosted Linux Python 3.11/3.13 core/extras and guard; see [FINAL-02](FINAL_02_INTEGRATED_ACCEPTANCE.md) for exact SHA, actual job logs and history gate. Historical runner failure root cause remains unknown. Cross-platform and final main acceptance pending.

@@ -64,3 +64,5 @@ Use the [reporting guide](docs/REPORTING.md) to save evidence and export reports
 Use only invented fixture data. Never share credentials, private API definitions, proprietary code or raw audit evidence in public reports. A passing test is not security certification.
 
 See [AZP-15 final acceptance](docs/FINAL_ACCEPTANCE.md) for the historical checkpoint and release gates.
+
+Current integration acceptance: [FINAL-02](docs/FINAL_02_INTEGRATED_ACCEPTANCE.md) records all seven prior development PR heads preserved in the integration branch and introduces a read-only history/tree gate. Main has not been merged or accepted; packaged release remains NO-GO.

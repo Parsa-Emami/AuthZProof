@@ -27,3 +27,7 @@ In GitHub Settings > Rules > Rulesets, create an active branch ruleset for main 
 5. Complete all fifteen alpha gate evidence slots privately and obtain explicit informed owner approval for the exact version; use a pre-release label and document offline-only scope. GA requires its separate gates. PyPI publication is optional and requires verified package ownership.
 
 No visibility change, tag, release, active transport, or automatic approval is performed. Current SHA acceptance and independent review are pending. Historical records remain historical.
+
+## FINAL-02 follow-up
+
+[Integrated acceptance](FINAL_02_INTEGRATED_ACCEPTANCE.md) records subsequent Linux core/extras and guard success on FINAL-01C, 299 extras passes per version, and deferred owner protection. Cross-platform acceptance is pending; no protected merge or release.
