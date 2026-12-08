@@ -173,3 +173,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-FINAL-03 — Security, privacy, license and supply-chain audit
 
 [Security audit](docs/FINAL_03_SECURITY_AUDIT.md): redacted history scanning, strict tracked-file checks and advisory inventory evidence gate. Current advisory, legal/IP, full independent source/security and release acceptance remain pending. FINAL-04 is artifact engineering; do not publish before all mandatory gates.
+
+## AZP-FINAL-04 — Release engineering
+
+[Candidate engineering](docs/FINAL_04_RELEASE_ENGINEERING.md) adds a complete local candidate bundle and clean install acceptance workflow, plus targeted Windows/macOS fixes. Independent artifact validation, signatures, protected main and alpha approval remain required before FINAL-05.

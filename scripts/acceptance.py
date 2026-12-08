@@ -74,7 +74,10 @@ def verify_snapshot(repo, commit, checkout):
             header = f"blob {len(content)}\0".encode("ascii")
             actual[path.relative_to(checkout).as_posix()] = hashlib.sha1(header + content, usedforsecurity=False).hexdigest()
     if actual != expected:
-        raise AcceptanceError("archive content differs from committed tree")
+        raise AcceptanceError("archive content differs from committed tree: "
+                              f"missing={len(expected.keys() - actual.keys())}, "
+                              f"extra={len(actual.keys() - expected.keys())}, "
+                              f"changed={sum(expected[k] != actual[k] for k in expected.keys() & actual.keys())}")
 
 
 def acceptance_environment(inherited):
@@ -100,7 +103,7 @@ def acceptance(repo: Path, commit: str, *, require_extras=False, timeout=300):
         root = Path(tmp)
         archive = root / "snapshot.tar"
         with archive.open("wb") as output:
-            result = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", commit],
+            result = subprocess.run(["git", "-C", str(repo), "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", commit],
                                     stdout=output, stderr=subprocess.PIPE, timeout=30, check=False)
         if result.returncode:
             raise AcceptanceError("git archive failed")

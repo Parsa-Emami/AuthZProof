@@ -116,3 +116,8 @@
 - Harden tracked sensitive-path guard and history scanner, add count-only CI and metadata privacy counts; reject replace refs and unsupported ref roots.
 - Add exact dependency advisory coverage comparator and regression tests; align build inventory with existing pip and packaging requirements.
 - Record actual FINAL-02 CI and resolved test dependency observations. New CI and independent release acceptance remain pending.
+
+### AZP-FINAL-04 candidate
+- Add candidate bundle generation, metadata verification, core SBOM, manifest/checksums, isolated installed CLI and uninstall checks, unsigned build evidence and read-only CI.
+- Target Windows archive EOL drift and macOS dashboard startup timeout without relaxing test policy.
+- Retain development version 0.1.0 until approved alpha versioning; no release or tag.

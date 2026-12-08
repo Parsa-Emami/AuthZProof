@@ -92,7 +92,7 @@ def build(repo, commit, output):
         root = Path(tmp)
         archive = root / 'snapshot.tar'
         with archive.open('wb') as stream:
-            result = subprocess.run(['git', '-C', str(repo), 'archive', '--format=tar', commit],
+            result = subprocess.run(['git', '-C', str(repo), '-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=tar', commit],
                                     stdout=stream, stderr=subprocess.PIPE, timeout=30, check=False)
         if result.returncode:
             raise BuildError('git_archive_failed')

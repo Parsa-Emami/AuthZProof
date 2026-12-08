@@ -5,6 +5,7 @@ import html
 import secrets
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from socketserver import TCPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -78,6 +79,12 @@ def page(model, root, selected):
 
 
 class LocalServer(HTTPServer):
+    def server_bind(self):
+        # HTTPServer normally performs a reverse DNS lookup via getfqdn.
+        # The dashboard is bound to a literal loopback address and needs no DNS.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
     def get_request(self):
         conn, addr = super().get_request()
         conn.settimeout(3)

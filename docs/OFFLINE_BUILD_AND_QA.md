@@ -61,3 +61,7 @@ Real complete remote source snapshot and final-SHA artifacts; patched/independen
 ## Current portability follow-up
 
 The AZP-14 [portability matrix](PORTABILITY.md) and [quickstart](QUICKSTART.md) supersede earlier installation instructions; use AZP-13 reviewed toolchain floors and hash-verified platform-specific locks. Historical artifact results are not acceptance of the current candidate. Full actual clone, patched tools and independent Windows/macOS still required.
+
+## FINAL-04 follow-up
+
+See [release engineering](FINAL_04_RELEASE_ENGINEERING.md) for candidate bundle, installed smoke and explicit unsigned evidence. New hosted candidate verification is not independent reproducibility, reviewed offline toolchain or official SBOM validation.

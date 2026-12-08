@@ -35,3 +35,7 @@ Use a reviewed current pip-audit version in a separate trusted environment. Obta
 3. Actual independent full resolved license/build/CI/native inventories, reviewed locks, official SBOM schema and artifact provenance. No final wheel/sdist/SBOM produced in this phase.
 4. Windows/macOS acceptance, effective main protection, exact merged-main CI and reviewer approval; verify private vulnerability reporting and confidential route.
 5. FINAL-04 can develop artifact engineering while protection is deferred, but final candidate artifacts must be bound to reviewed merged main. FINAL-05 publication requires all fifteen alpha slots plus owner approval. No gate auto-passes from these scripts.
+
+## FINAL-04 follow-up
+
+Baseline push/PR security, Linux, history and guards passed. Both cross-platform workflows failed; [FINAL-04](FINAL_04_RELEASE_ENGINEERING.md) records observed failure categories and targeted remediations. No change to release blockers.

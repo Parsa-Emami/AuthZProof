@@ -44,6 +44,11 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(report["tree"], self.git("rev-parse", sha + "^{tree}"))
         self.assertEqual(report["steps"], [{"name": "full_check", "exit_code": 0}])
 
+    def test_archive_ignores_autocrlf_config(self):
+        self.git('config', 'core.autocrlf', 'true')
+        sha = self.commit('raise SystemExit(0)\n')
+        self.assertTrue(acceptance.acceptance(self.repo, sha)['passed'])
+
     def test_non_ascii_tracked_path(self):
         self.commit("raise SystemExit(0)\n")
         (self.repo / "café.txt").write_bytes(b"synthetic")

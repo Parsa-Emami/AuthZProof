@@ -3,6 +3,7 @@ import http.client
 import json
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
@@ -118,6 +119,15 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('No baseline supplied', output)
         self.assertIn('0 of 0 findings', output)
         self.assertIn('>PASS</p>', output)
+
+    def test_bind_avoids_reverse_dns(self):
+        with patch('socket.getfqdn', side_effect=AssertionError('unexpected DNS lookup')):
+            server, url = create_server(self.fixed)
+            try:
+                self.assertEqual(server.server_name, '127.0.0.1')
+                self.assertEqual(server.server_port, urlsplit(url).port)
+            finally:
+                server.server_close()
 
     def test_fresh_capability(self):
         server, url = create_server(self.fixed)

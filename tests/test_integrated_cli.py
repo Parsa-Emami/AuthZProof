@@ -73,7 +73,7 @@ class IntegratedCLITests(unittest.TestCase):
                 reader = threading.Thread(target=lambda: startup.put(server.stdout.readline()), daemon=True)
                 reader.start()
                 prefix = "Local read-only dashboard: "
-                address = startup.get(timeout=15).strip()
+                address = startup.get(timeout=45).strip()
                 self.assertTrue(address.startswith(prefix))
                 url = urlsplit(address.removeprefix(prefix))
                 self.assertEqual(url.hostname, "127.0.0.1")

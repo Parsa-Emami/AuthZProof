@@ -40,3 +40,7 @@ See [FINAL_01C_RELEASE_READINESS.md](FINAL_01C_RELEASE_READINESS.md). OSS-06 vis
 ## FINAL-02 follow-up
 
 Use [integrated acceptance](FINAL_02_INTEGRATED_ACCEPTANCE.md) and scripts/integration_gate.py to verify preserved stack history and exact merged tree. Structural pass does not approve merge or release. Owner-deferred protection remains a hard gate; independent audit may proceed on the candidate.
+
+## FINAL-04 follow-up
+
+[Release engineering](FINAL_04_RELEASE_ENGINEERING.md) generates a non-published candidate bundle. Independent signed provenance and final exact-main artifacts remain pending; do not publish development 0.1.0 outputs as alpha.
