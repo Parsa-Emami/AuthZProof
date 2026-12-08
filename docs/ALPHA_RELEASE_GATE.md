@@ -69,3 +69,7 @@ Repository visibility is already public. Do not mistake observed visibility for 
 ## FINAL-03 follow-up
 
 See [FINAL-03 security audit](FINAL_03_SECURITY_AUDIT.md). Redacted history CI and structural dependency advisory comparison are engineering checks only; do not set history_secrets, privacy_ip, licenses_advisories or independent_security to pass automatically.
+
+## FINAL-05 preflight
+
+After independent review, scripts/publication_gate.py combines the existing fifteen structural evidence slots with a separately authenticated evidence manifest digest, exact alpha package version, local fetched main identity, prior stack ancestry and verified bundle content/digest/SBOM/checksum checks. It cannot establish remote protection, actual reviewer identities or signed provenance and never grants release authorization. See [FINAL-05](FINAL_05_PUBLICATION.md).

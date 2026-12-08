@@ -13,3 +13,5 @@ For public alpha, verify private vulnerability reporting and maintainer contact 
 ## Release audit handling
 
 Keep detailed history reports, external advisory results, private API definitions and audit material in ignored private-audit storage. Public CI emits only aggregate findings counts; do not attach private reports to Issues or PRs. See [security audit and limitations](docs/FINAL_03_SECURITY_AUDIT.md). The private vulnerability reporting setting and independent disclosure route still require owner verification.
+
+Alpha candidate version 0.1.0a1 is not a supported released package until official publication. See [maintenance policy](docs/MAINTENANCE.md) for scope and best-effort handling; do not assume any SLA or private reporting feature activation.

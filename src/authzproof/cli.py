@@ -7,6 +7,7 @@ import platform
 import sys
 from pathlib import Path
 
+from . import __version__
 from .contracts import migrate_v1, schema_document
 from .openapi import inspect_spec, load_spec
 from .matrix import generate_matrix, export_policy
@@ -26,6 +27,7 @@ from .core import (InputError, markdown_plan, operations_from_spec, policy_cases
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="authzproof", description="Offline authorization contract regression checker. Never sends network requests.")
+    parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="check local Python runtime")
     inspect = commands.add_parser("inspect", help="inspect local OpenAPI operation and server provenance")
@@ -85,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--format", choices=("json", "sarif"), default="json")
     args = parser.parse_args(argv)
     if args.command == "doctor":
-        print(json.dumps({"tool": "AuthZProof", "version": "0.1.0", "python": platform.python_version(), "offline": True, "network_requests": False}, indent=2))
+        print(json.dumps({"tool": "AuthZProof", "version": __version__, "python": platform.python_version(), "offline": True, "network_requests": False}, indent=2))
         return 0 if sys.version_info >= (3, 11) else 2
     try:
         if args.command == "schema":

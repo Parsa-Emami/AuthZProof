@@ -44,3 +44,7 @@ Use [integrated acceptance](FINAL_02_INTEGRATED_ACCEPTANCE.md) and scripts/integ
 ## FINAL-04 follow-up
 
 [Release engineering](FINAL_04_RELEASE_ENGINEERING.md) generates a non-published candidate bundle. Independent signed provenance and final exact-main artifacts remain pending; do not publish development 0.1.0 outputs as alpha.
+
+## FINAL-05 follow-up
+
+Version 0.1.0a1 prepared, target tag v0.1.0-alpha.1, draft release notes and owner manual publication runbook available. See [FINAL-05](FINAL_05_PUBLICATION.md). No public package or tag created. PyPI publishing is out of scope until ownership and separate approval.

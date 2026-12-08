@@ -177,3 +177,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-FINAL-04 — Release engineering
 
 [Candidate engineering](docs/FINAL_04_RELEASE_ENGINEERING.md) adds a complete local candidate bundle and clean install acceptance workflow, plus targeted Windows/macOS fixes. Independent artifact validation, signatures, protected main and alpha approval remain required before FINAL-05.
+
+## AZP-FINAL-05 — Alpha publication preparation
+
+[Publication runbook](docs/FINAL_05_PUBLICATION.md) defines exact merged-main and trusted evidence/bundle preflight, owner-approved manual publication and independent post-publication verification. Candidate version 0.1.0a1; target Git tag v0.1.0-alpha.1. NO-GO until effective protection, independent review and signed exact-main artifacts are accepted.

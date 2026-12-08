@@ -121,3 +121,9 @@
 - Add candidate bundle generation, metadata verification, core SBOM, manifest/checksums, isolated installed CLI and uninstall checks, unsigned build evidence and read-only CI.
 - Target Windows archive EOL drift and macOS dashboard startup timeout without relaxing test policy.
 - Retain development version 0.1.0 until approved alpha versioning; no release or tag.
+
+## 0.1.0a1 — unpublished alpha candidate
+
+- Align Python package, CLI version and SARIF tool version with the alpha candidate; retain contract schema versions.
+- Add fail-closed final publication preflight, exact merged-main/artifact/evidence binding, release notes draft, maintenance policy and version regression tests.
+- Prior FINAL-04 hosted Linux, Windows and macOS acceptance and reproducible candidate build passed; this new SHA needs fresh checks. No publication, tag or signature implied.

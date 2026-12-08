@@ -42,7 +42,7 @@ Use an installed supported interpreter; replace 3.13 with the target version. No
 No final release wheel is currently approved. The following is the procedure for a future independently reviewed exact-commit artifact. Run distribution and bundle checks per [supply-chain guide](SUPPLY_CHAIN.md) before installation. In a dedicated clean environment with reviewed pip, create a requirements file with the actual verified version and independently authenticated SHA-256:
 
 ```text
-authzproof==0.1.0 --hash=sha256:TRUSTED_WHEEL_SHA256
+authzproof==0.1.0a1 --hash=sha256:TRUSTED_WHEEL_SHA256
 ```
 
 Replace the placeholder with the actual hash. Place only the reviewed project wheel in a trusted local directory. Use absolute paths and install in an OS-enforced offline environment:

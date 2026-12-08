@@ -22,3 +22,7 @@ CI uses pinned checkout/setup-python and read-only permissions, online toolchain
 - Owner protection, independent audit, review and ancestry-preserving merge remain required. Rebuild on actual reviewed merged SHA with approved hash-locked wheelhouses; validate CycloneDX 1.6 using a trusted official validator, independently reproduce and verify bytes, and perform independent fresh installs on each target.
 - Obtain trusted signing/attestation identity and independently verify signatures/digests. Keep private evidence and signoffs; verify advisory/license/privacy/IP gates and confidential reporting.
 - FINAL-05 publication remains blocked until all fifteen alpha evidence slots, owner approval and exact version/tag/artifact binding are complete. GA is separate.
+
+## FINAL-05 follow-up
+
+All six push and six PR workflows passed on FINAL-04 commit f20c22334da84e73bcb88364f16b35ef930d91c6. All eight cross-platform push jobs passed, 335 extras tests with zero skips and 297 core tests with 38 optional skips per version/OS. The new alpha candidate version and publication preflight are documented in [FINAL-05](FINAL_05_PUBLICATION.md). This is historical baseline evidence, not current or merged-main authorization.

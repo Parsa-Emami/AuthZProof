@@ -8,6 +8,7 @@ import html
 import re
 from typing import Any
 
+from . import __version__
 from .input import InputError, MAX_BYTES, exact_fields, read_json
 from .contracts import require_version
 from .openapi import operations_from_spec
@@ -121,7 +122,7 @@ def sarif(report: dict[str, Any]) -> dict[str, Any]:
         "version": "2.1.0",
         "runs": [{
             "tool": {"driver": {
-                "name": "AuthZProof", "version": "0.1.0",
+                "name": "AuthZProof", "version": __version__,
                 "informationUri": "https://github.com/Parsa-Emami/AuthZProof",
                 "rules": [
                     {"id": "AZP001", "name": "UnexpectedAuthorizationStatus", "shortDescription": {"text": "Unexpected authorization HTTP status"}},

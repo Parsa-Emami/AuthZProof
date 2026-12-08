@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from . import __version__
 from .input import InputError, read_json
 from .orchestration import compare, digest, verify_evidence
 
@@ -84,7 +85,7 @@ def sarif_report(model):
                         'partialFingerprints': {'authzproofGate/v1': gate['id']},
                         'properties': {'subject': gate['subject']}})
     return {'$schema': 'https://json.schemastore.org/sarif-2.1.0.json', 'version': '2.1.0', 'runs': [
-        {'tool': {'driver': {'name': 'AuthZProof', 'version': '0.1.0', 'rules': [rules[k] for k in sorted(rules)]}},
+        {'tool': {'driver': {'name': 'AuthZProof', 'version': __version__, 'rules': [rules[k] for k in sorted(rules)]}},
          'results': results, 'properties': {'run_id': model['run_id'], 'source_evidence_sha256': model['source_evidence_sha256'],
                                             'passed': model['passed'], 'limitation': LIMITATION}}]}
 

@@ -4,7 +4,7 @@
 
 MIT-licensed source · Python 3.11+ · No required runtime dependencies · No cloud account or paid API.
 
-> Pre-alpha development candidate. The repository is publicly visible under MIT; no packaged alpha or stable release has been published. AuthZProof checks explicit offline contracts and synthetic fixtures, not live API security. The optional dashboard serves a read-only snapshot on IPv4 loopback; no outbound API scanning is implemented.
+> Alpha candidate (`0.1.0a1`), not a published release. The repository is publicly visible under MIT; no packaged alpha or stable release has been published. AuthZProof checks explicit offline contracts and synthetic fixtures, not live API security. The optional dashboard serves a read-only snapshot on IPv4 loopback; no outbound API scanning is implemented.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Use the [reporting guide](docs/REPORTING.md) to save evidence and export reports
 
 ## Verification status
 
-[AZP-15A integrated regression](docs/INTEGRATED_REGRESSION.md) records complete source-tree reconstruction, Linux core and extras checks, and local candidate packaging. [FINAL-01C](docs/FINAL_01C_RELEASE_READINESS.md) records successful hosted Linux Python 3.11/3.13 core and extras runs on the previous integration SHA and adds cross-platform CI. Windows/macOS results, protected main, final distributions and independent release acceptance remain pending. Public visibility does not imply release acceptance; the release decision is NO-GO.
+[AZP-15A integrated regression](docs/INTEGRATED_REGRESSION.md) records complete source-tree reconstruction, Linux core and extras checks, and local candidate packaging. [FINAL-01C](docs/FINAL_01C_RELEASE_READINESS.md) records successful hosted Linux Python 3.11/3.13 core and extras runs on the previous integration SHA and adds cross-platform CI. FINAL-04 hosted Linux/Windows/macOS checks and repeat builds passed on the prior development SHA. The alpha candidate requires fresh checks; protected main, independent final distribution and release acceptance remain pending. Public visibility does not imply release acceptance; the release decision is NO-GO.
 
 Use only invented fixture data. Never share credentials, private API definitions, proprietary code or raw audit evidence in public reports. A passing test is not security certification.
 
@@ -70,3 +70,5 @@ Current integration acceptance: [FINAL-02](docs/FINAL_02_INTEGRATED_ACCEPTANCE.m
 Release security controls: [FINAL-03](docs/FINAL_03_SECURITY_AUDIT.md) describes count-only history CI, stricter sensitive-path checks, and private dependency advisory evidence comparison. These are not security certification or release authorization.
 
 Release candidate engineering: [FINAL-04](docs/FINAL_04_RELEASE_ENGINEERING.md) provides exact-source repeat builds, package checks, isolated wheel installation and removal, checksum manifest and unsigned build evidence. No packaged release is authorized.
+
+Alpha candidate: [release notes draft](docs/ALPHA_0_1_0_RELEASE_NOTES.md) · [publication readiness](docs/FINAL_05_PUBLICATION.md) · [maintenance policy](docs/MAINTENANCE.md). Version metadata is prepared; no release or tag is published. Source contracts and evidence schema versions are unchanged.
