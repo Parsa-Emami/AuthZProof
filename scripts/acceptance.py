@@ -25,7 +25,7 @@ class AcceptanceError(RuntimeError):
 
 def git(repo, *args):
     result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
-                            text=True, timeout=30, check=False)
+                            encoding="utf-8", timeout=30, check=False)
     if result.returncode:
         raise AcceptanceError("git command failed: " + args[0])
     return result.stdout.strip()
@@ -77,6 +77,14 @@ def verify_snapshot(repo, commit, checkout):
         raise AcceptanceError("archive content differs from committed tree")
 
 
+def acceptance_environment(inherited):
+    blocked = {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONINSPECT",
+               "PYTHONNOUSERSITE", "PYTHONUTF8", "PYTHONIOENCODING"}
+    env = {key: value for key, value in inherited.items() if key.upper() not in blocked}
+    env.update(PYTHONNOUSERSITE="1", PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    return env
+
+
 def acceptance(repo: Path, commit: str, *, require_extras=False, timeout=300):
     if not SHA.fullmatch(commit):
         raise AcceptanceError("full lowercase commit SHA required")
@@ -87,10 +95,7 @@ def acceptance(repo: Path, commit: str, *, require_extras=False, timeout=300):
                 "utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                 "platform": platform.system(), "require_extras": require_extras,
                 "snapshot": "git_archive", "steps": [], "passed": False}
-    env = dict(os.environ)
-    for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONINSPECT"):
-        env.pop(key, None)
-    env["PYTHONNOUSERSITE"] = "1"
+    env = acceptance_environment(os.environ)
     with tempfile.TemporaryDirectory(prefix="authzproof-acceptance-") as tmp:
         root = Path(tmp)
         archive = root / "snapshot.tar"

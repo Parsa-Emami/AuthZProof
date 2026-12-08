@@ -161,3 +161,7 @@ See [offline candidate build and QA](docs/OFFLINE_BUILD_AND_QA.md). Exact-tree c
 ## AZP-15A full source reconstruction and integrated regression
 
 [Integrated regression](docs/INTEGRATED_REGRESSION.md) records the complete verified AZP-15 source tree, Linux core and extras regression, primary CLI integration, and local wheel/sdist checks. Hosted runner recovery, clean-history and cross-platform verification, and release approvals remain open.
+
+## AZP-FINAL-01C — Protection gate and OSS readiness
+
+[Current acceptance and release blockers](docs/FINAL_01C_RELEASE_READINESS.md). Previous integration Linux CI recovered (297 full-extras tests, 259 core passes and 38 skips per Python version). Add macOS/Windows hosted CI and portable acceptance environment handling. New SHA checks, effective main protection, independent audits and artifact acceptance remain pending. No packaged release until these gates close; AZP-16 remains post-release maintenance.

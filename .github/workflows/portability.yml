@@ -1,0 +1,63 @@
+name: Cross-platform offline acceptance
+on:
+  push:
+    branches: [main, azp-final-01-integration]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portability:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / ${{ matrix.profile }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        python: ['3.11', '3.13']
+        profile: [core, extras]
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify checkout and run isolated exact-SHA acceptance
+        shell: python
+        env:
+          ACCEPTANCE_PROFILE: ${{ matrix.profile }}
+        run: |
+          import os
+          import subprocess
+          import sys
+          import tempfile
+          import venv
+          from pathlib import Path
+          sha = os.environ["GITHUB_SHA"]
+          actual = subprocess.check_output(["git", "rev-parse", "HEAD"], encoding="utf-8").strip()
+          if actual != sha:
+              raise SystemExit("Checkout identity mismatch")
+          profile = os.environ["ACCEPTANCE_PROFILE"]
+          if profile not in ("core", "extras"):
+              raise SystemExit("Invalid test profile")
+          extras = profile == "extras"
+          with tempfile.TemporaryDirectory(prefix="authzproof-ci-", dir=os.environ["RUNNER_TEMP"]) as root:
+              target = Path(root) / "venv"
+              venv.EnvBuilder(with_pip=extras).create(target)
+              interpreter = target / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              if extras:
+                  subprocess.run([str(interpreter), "-m", "pip", "install", "-e", ".[test]"], check=True)
+                  subprocess.run([str(interpreter), "-m", "pip", "check"], check=True)
+              else:
+                  subprocess.run([str(interpreter), "-c", "import importlib.util; assert all(importlib.util.find_spec(n) is None for n in ('yaml', 'jsonschema', 'packaging'))"], check=True)
+              args = [str(interpreter), "scripts/acceptance.py", "--commit", sha]
+              if extras:
+                  args.append("--require-extras")
+              subprocess.run(args, check=True)

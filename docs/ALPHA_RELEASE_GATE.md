@@ -61,3 +61,7 @@ Offline build follow-up: see OFFLINE_BUILD_AND_QA.md. Local builder validates ex
 AZP-13: offline wheelhouse and bundle integrity controls added, old build tools rejected. Do not interpret structural integrity or minimum version floors as a pass of licenses_advisories, artifacts_sbom or independent_security gates. Final exact artifacts, independent provenance, current comprehensive reviews and CI remain required; see SUPPLY_CHAIN.md.
 
 AZP-15: [final acceptance checkpoint](FINAL_ACCEPTANCE.md) remains NO-GO. The baseline 145-file tree manifest matched GitHub identity, but local reconstruction only matches 22 files. 117 focused extras tests passed; core 91 passes with 26 skips. Current baseline text pattern screen returned zero matches. None of these observations establishes final-SHA slot acceptance; retain all fifteen evidence requirements and independent review. Old toolchain remains blocked, CI deferred, no protected merge or public authorization.
+
+## Current status (FINAL-01C, 2026-12-08)
+
+Repository visibility is already public. Do not mistake observed visibility for an approved or audited transition. The gate still requires owner signoff, independent history/privacy/IP review, protected main and exact merged-SHA artifacts. Prior Linux hosted candidate checks passed; new platform workflow and current candidate remain unverified. See [FINAL-01C](FINAL_01C_RELEASE_READINESS.md). No automatic publication.

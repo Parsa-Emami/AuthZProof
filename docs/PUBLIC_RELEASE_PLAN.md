@@ -1,6 +1,6 @@
 # Public open-source distribution plan
 
-Goal: make AuthZProof source, tests, documentation, schemas and build recipes freely available to everyone on GitHub under MIT; no account, paid API, commercial dependency or cloud runtime required for core use. Repository is currently private. Public preview and stable GA are distinct decisions.
+Goal: make AuthZProof source, tests, documentation, schemas and build recipes freely available to everyone on GitHub under MIT; no account, paid API, commercial dependency or cloud runtime required for core use. Repository visibility was observed as public on 2026-12-08; the date and approval of the historical transition have not been established. No packaged release has been published. Public preview and stable GA are distinct decisions.
 
 | ID | Phase | Deliverable and gate |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ For each gate record date, reviewer, exact commit SHA, commands, sanitized resul
 
 ## Quality and early alpha checkpoint
 
-See QUALITY_ROADMAP.md. Bring privacy/IP/history and license audit, independent clean-clone installation, CI remediation and public preview preparation forward after Q0. The owner intends public MIT distribution; actual visibility still requires the audited change and anonymous clone verification. A public alpha may be limited to working offline capabilities and must not advertise live testing. Stable GA remains subject to all release gates.
+See QUALITY_ROADMAP.md. Bring privacy/IP/history and license audit, independent clean-clone installation, CI remediation and public preview preparation forward after Q0. The owner intends public MIT distribution; the repository is already publicly visible. Independent anonymous clone verification and retrospective visibility/privacy/IP review remain required. A public alpha may be limited to working offline capabilities and must not advertise live testing. Stable GA remains subject to all release gates.
 
 Q2 evidence and remaining NO-GO gates are recorded in Q2_PUBLIC_ALPHA.md. Use the redacted local history audit and actual core wheel SBOM after building a reviewed candidate, plus independent privacy/IP/license and full dependency review. Neither tool authorizes visibility change. Do not publish partial audit claims.
 
@@ -32,3 +32,7 @@ Offline acceptance: see OFFLINE_ACCEPTANCE.md and release/LOCAL_DEPENDENCY_EVIDE
 Offline build tooling and independent platform runbook: OFFLINE_BUILD_AND_QA.md. Local synthetic wheel/sdist reproducibility verified; baseline package Wheel install checked; final full-remote artifacts, current toolchain advisory clearance and official SBOM validation still pending. No publication.
 
 AZP-15 current decision: NO-GO. See FINAL_ACCEPTANCE.md for verified baseline inventory, focused test results, build blocker, exact ordered acceptance and explicit owner approval gate. No visibility change, tag or release.
+
+## FINAL-01C current release decision
+
+See [FINAL_01C_RELEASE_READINESS.md](FINAL_01C_RELEASE_READINESS.md). OSS-06 visibility is observed, not accepted: document the historical transition and audit current public exposure immediately. No release, protection bypass or inferred owner signoff. The new platform CI jobs are engineering evidence, not a substitute for independent acceptance or reviewed dependency locks.

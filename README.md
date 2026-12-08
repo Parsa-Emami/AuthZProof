@@ -4,7 +4,7 @@
 
 MIT-licensed source · Python 3.11+ · No required runtime dependencies · No cloud account or paid API.
 
-> Pre-alpha development candidate. This repository is private; no public release is authorized. AuthZProof checks explicit offline contracts and synthetic fixtures, not live API security. The optional dashboard serves a read-only snapshot on IPv4 loopback; no outbound API scanning is implemented.
+> Pre-alpha development candidate. The repository is publicly visible under MIT; no packaged alpha or stable release has been published. AuthZProof checks explicit offline contracts and synthetic fixtures, not live API security. The optional dashboard serves a read-only snapshot on IPv4 loopback; no outbound API scanning is implemented.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Use the [reporting guide](docs/REPORTING.md) to save evidence and export reports
 
 ## Verification status
 
-[AZP-15A integrated regression](docs/INTEGRATED_REGRESSION.md) records complete source-tree reconstruction, Linux core and extras checks, and local candidate packaging. Windows, macOS, Python 3.11, hosted CI and independent release acceptance remain pending. The public release decision is NO-GO.
+[AZP-15A integrated regression](docs/INTEGRATED_REGRESSION.md) records complete source-tree reconstruction, Linux core and extras checks, and local candidate packaging. [FINAL-01C](docs/FINAL_01C_RELEASE_READINESS.md) records successful hosted Linux Python 3.11/3.13 core and extras runs on the previous integration SHA and adds cross-platform CI. Windows/macOS results, protected main, final distributions and independent release acceptance remain pending. Public visibility does not imply release acceptance; the release decision is NO-GO.
 
 Use only invented fixture data. Never share credentials, private API definitions, proprietary code or raw audit evidence in public reports. A passing test is not security certification.
 

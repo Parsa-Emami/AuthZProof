@@ -44,6 +44,13 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(report["tree"], self.git("rev-parse", sha + "^{tree}"))
         self.assertEqual(report["steps"], [{"name": "full_check", "exit_code": 0}])
 
+    def test_non_ascii_tracked_path(self):
+        self.commit("raise SystemExit(0)\n")
+        (self.repo / "café.txt").write_bytes(b"synthetic")
+        self.git("add", "café.txt")
+        self.git("commit", "-qm", "unicode path fixture")
+        self.assertTrue(acceptance.acceptance(self.repo, self.git("rev-parse", "HEAD"))["passed"])
+
     def test_failed_check_not_accepted(self):
         report = acceptance.acceptance(self.repo, self.commit("raise SystemExit(7)\n"))
         self.assertFalse(report["passed"])
@@ -70,6 +77,16 @@ class SnapshotTests(unittest.TestCase):
     def test_reject_missing_commit(self):
         with self.assertRaises(acceptance.AcceptanceError):
             acceptance.acceptance(self.repo, "0" * 40)
+
+
+class EnvironmentTests(unittest.TestCase):
+    def test_case_insensitive_python_environment_and_utf8(self):
+        inherited = {"PythonPath": "unsafe", "PYTHONHOME": "unsafe", "pythonstartup": "unsafe",
+                     "PythonInspect": "1", "pythonutf8": "0", "PythonIOEncoding": "ascii",
+                     "PythonNoUserSite": "0", "Path": "keep"}
+        self.assertEqual(acceptance.acceptance_environment(inherited),
+                         {"Path": "keep", "PYTHONNOUSERSITE": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
+        self.assertEqual(inherited["PythonPath"], "unsafe")
 
 
 class ArchiveTests(unittest.TestCase):

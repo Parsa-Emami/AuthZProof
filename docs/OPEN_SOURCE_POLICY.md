@@ -9,4 +9,4 @@
 - Supported versions, security reporting, CONTRIBUTING, changelog, release artifacts and license inventory are mandatory at GA. Contributors retain ownership while granting rights under MIT for merged contributions unless otherwise documented.
 - Public distribution must not ship real credentials, exploitable target lists, private customer schemas or personal data. Even uploaded demo screenshots require rights and privacy checks.
 
-See [PUBLIC_RELEASE_PLAN.md](PUBLIC_RELEASE_PLAN.md) for the staged public preview and GA checklist. Public visibility is planned, not yet active.
+See [PUBLIC_RELEASE_PLAN.md](PUBLIC_RELEASE_PLAN.md) for the staged public preview and GA checklist. Public visibility was observed on 2026-12-08; release authorization and independent privacy/IP review remain separate, outstanding decisions. See [FINAL-01C](FINAL_01C_RELEASE_READINESS.md).

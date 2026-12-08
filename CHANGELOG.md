@@ -102,3 +102,8 @@
 - Reconstruct and verify the entire 150-file AZP-15 baseline tree, then run the complete Linux core and extras suites and build local wheel/sdist candidates.
 - Require at least one genuine test success and check every declared test extra before the strict regression run.
 - Exercise the matrix-to-policy round trip, dashboard/report export parity, and the benchmark workflow through the primary CLI. See [integrated regression](docs/INTEGRATED_REGRESSION.md).
+
+### AZP-FINAL-01C candidate
+- Add hosted Windows/macOS exact-snapshot checks for Python 3.11/3.13 core and extras with isolated virtual environments and pinned actions.
+- Normalize inherited Python environment keys case-insensitively and force UTF-8 for snapshot checks; regression tests cover environment isolation and non-ASCII Git paths.
+- Reconcile public repository visibility and historical Linux CI evidence in current release documentation. New candidate results and publication remain pending.

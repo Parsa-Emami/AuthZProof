@@ -26,3 +26,7 @@ For each run record OS, architecture, Python version, Git commit/tree, profile, 
 Actions remediation, exact complete clone, patched toolchain, final artifacts, actual cross-platform locks, full regression acceptance, independent reviews, protected main and public release remain NO-GO. No workflow changes.
 
 AZP-15 follow-up: 117 focused Linux extras tests passed, 91 core passes/26 skips; the exact baseline tree manifest shows local reconstruction 22/145. Complete clone and independent platform acceptance still pending. See FINAL_ACCEPTANCE.md.
+
+## FINAL-01C update (2026-12-08)
+
+The integration baseline `82eb009a9a6e50f92dc56f1aa65870cf2702f733` passed hosted Linux 3.11 and 3.13 checks: 297 extras passes and 259 core passes with 38 skips per version. See [current evidence](FINAL_01C_RELEASE_READINESS.md). New Windows/macOS CI covers both versions and profiles with separate disposable environments; not yet executed on this revision. Hosted dependency resolution is not a vetted offline lock or independent artifact acceptance. Existing no-skips extras policy remains unchanged.
