@@ -1,0 +1,52 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/authzproof@0.1.0",
+      "name": "authzproof",
+      "version": "0.1.0",
+      "purl": "pkg:pypi/authzproof@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad508d752d5991684f28c63f892d63342e1e0e1274d32555b4a9956ca8cd5dcc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "authzproof:scope",
+          "value": "core-wheel-only"
+        },
+        {
+          "name": "authzproof:optional-requirement",
+          "value": "PyYAML<7,>=6.0.2; extra == \"test\""
+        },
+        {
+          "name": "authzproof:optional-requirement",
+          "value": "PyYAML<7,>=6.0.2; extra == \"yaml\""
+        },
+        {
+          "name": "authzproof:optional-requirement",
+          "value": "jsonschema<5,>=4.23; extra == \"test\""
+        }
+      ]
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/authzproof@0.1.0",
+      "dependsOn": []
+    }
+  ]
+}

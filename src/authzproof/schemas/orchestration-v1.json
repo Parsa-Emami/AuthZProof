@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthZProof offline orchestration manifest v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "mode", "jobs"],
+  "properties": {
+    "version": {"const": "1"}, "mode": {"const": "synthetic"},
+    "jobs": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/job"}}
+  },
+  "$defs": {
+    "job": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "engine", "profile", "fixture"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^synthetic-[a-z0-9][a-z0-9-]{0,59}$"},
+        "engine": {"enum": ["authn", "semantic", "mutation"]},
+        "profile": {"enum": ["fixed", "vulnerable", "custom"]},
+        "fixture": {"type": ["object", "null"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"profile": {"const": "custom"}}}, "then": {"properties": {"fixture": {"type": "object"}}}, "else": {"properties": {"fixture": {"type": "null"}}}},
+        {"if": {"properties": {"engine": {"const": "authn"}}}, "then": {"properties": {"profile": {"enum": ["fixed", "custom"]}}}}
+      ]
+    }
+  }
+}

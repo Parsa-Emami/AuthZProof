@@ -1,0 +1,31 @@
+# AZP-04 — Safety and authorization preflight
+
+This is an offline candidate, not a network authorization service or HTTP executor. Even a confirmed dry-run pass returns execution_authorized=false and network_requests=false. A local approval flag and digest are operator assertions, not a digital signature, identity verification, proof of ownership or written authorization. Obtain written authorization for the isolated synthetic lab independently. Do not run against public systems.
+
+## Workflow
+
+1. Run `authzproof scope --spec examples/openapi.json --matrix examples/matrix.json` to derive the plan digest and eligible case IDs/routes from the current local spec and matrix. Unknown/conflict rows and non-read-only or unsafe templates are excluded. The digest binds the registry, matrix rows, policy and excluded operations, not raw OpenAPI bytes or a server identity.
+2. Copy the deliberately invalid and unapproved `examples/scope-manifest.template.json` to a local untracked file. Fill in the exact reviewed plan digest, selected eligible case IDs, only their corresponding operation IDs/methods/path templates, an opaque approval ID, current UTC issue/expiry timestamps (maximum 24 hours), exact local synthetic origin and declared budgets. Set approved=true only after written lab authorization; revoked=false. Never commit the local approved file.
+3. Choose a stop file in an existing operator-controlled local directory, initially absent. Review: `authzproof scope --spec examples/openapi.json --matrix examples/matrix.json --manifest local-scope.json --stop-file ./STOP`. The command returns review_only and the manifest digest; no execution authorization. Review the actual file contents yourself.
+4. For an explicitly confirmed simulation, use the same command plus `--confirm <reviewed-manifest-digest>`. The exact SHA-256 confirmation is bound to canonical JSON, including destination, route allowlist, approvals, timestamps and budgets. Changing any field invalidates the confirmation.
+5. Creating the stop file stops the simulation on the next check; expiry is rechecked before each planned case and at the end. Do not remove a stop file without independent review. Revocation is checked from the supplied manifest at load time; this is not a live revocation service.
+
+## Boundaries
+
+- Exact literal loopback origins only: http/https with 127.0.0.1 or [::1] and explicit port 1–65535; no hostnames, userinfo, query, fragment, paths or alternate IP representations. DNS, proxy and redirects must be false. No DNS lookup, socket or HTTP client exists here. Real DNS rebinding, redirect, peer, TLS and proxy enforcement are therefore not yet tested against a transport.
+- GET and HEAD only; even those can have side effects on a badly designed API, so no actual request is made. Path templates are restricted to simple ASCII segments and full-segment placeholders, no traversal, escapes, empty segments or query. No path interpolation or request construction.
+- Exact case and route allowlist; no wildcard routes; no unknown/conflict cases. No request attempts are allocated or consumed by this offline pass. Max 100 cases/declared requests, concurrency cap 1–4, actual simulation sequential. Real per-request, cross-run and concurrent budgets, replay resistance, rate limiting and cancellation of in-flight requests belong to AZP-05. A report cannot be reused as a live permit.
+- Audit output contains sequence, case ID, event, approval ID and digests, not raw target URLs, credentials or response data. It is ephemeral JSON, not signed, immutable or persistent audit logging. Rejections emit a bounded reason and exit 2; no partial pass is emitted. Exit 0 means scope plan, review or dry-run match only. Confirmed scope pass never means API security or consent verified.
+- Trust boundary: local operator controls manifest, trusted code, working directory, clock, stop file and isolated lab. A malicious local process can change local state; the stop-file check is best-effort at simulation boundaries and not atomic with future I/O.
+
+## AZP-04 acceptance evidence
+
+Fifteen targeted tests executed on Python 3.13.5/Linux: origin allowlist, route restrictions, method exclusion, missing/conflicting expectations, explicit confirmation and plan drift, expiry and future dates, invalid approvals, duplicate IDs/budgets, stop file and stop during simulation, expiry during simulation, unknown fields and socket/DNS calls patched to raise. Compiled scope module. Harness used the new scope module, test file, and copied inherited InputError/exact_fields definitions, not a clean clone. Git blob hashes: scope.py `b98d980b7f4015f453c0656387ee1b426714080c`; test_scope.py `967044dc053c7701bb0de2c6a174b4fc09fa8c30`. Full repository CLI/schema tests, platform portability, hosted CI and earlier phase acceptance remain pending. No release gate marked PASS.
+
+Before AZP-05 can send any request, require an independent review and green CI, immutable validated request bindings with actual peer checks, no proxy/redirect/DNS path, TLS verification, runtime budget reservation, cancellation and a separately isolated lab integration suite. Keep network unavailable until those controls pass.
+
+Three additional CLI integration test methods cover review/confirmation, drift/stop refusal, and bundled schema (with optional Draft 2020-12 validation). They are defined but not executed in the isolated module harness. The root local-scope.json and STOP are gitignored for convenience; this is not a guarantee against committing other sensitive local files. The exact stop-file path is an operator-supplied local control, not part of the manifest digest; a future live runner must bind that control and enforce it at runtime.
+
+## Q1 preliminary hardening
+
+The CLI reloads the manifest at review/case/final boundaries and denies any canonical digest drift or reload failure; wall-clock reversal and stop-file parent identity changes also deny. These supersede the earlier load-only revocation description for CLI use. Direct callers without a loader still only have in-memory consistency checks. See Q1_SAFETY_REVIEW.md for tested boundaries and remaining race/portability limitations. No execution permit or independent certification.

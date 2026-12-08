@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "baseline_commit": "b1e7f2d2a4e962ade50df5a9d1013a3f56d0005d",
+  "baseline_tree": "7c26a4a1cf0b3bc043947930a9ba8b74aa2ee699",
+  "scope": "Reconstructed executable/test/packaging subset; not a clean Git clone",
+  "environment": {
+    "platform": "Linux",
+    "python": "3.13.5",
+    "setuptools": "82.0.1",
+    "pip": "25.1.1",
+    "optional_installed": {
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "referencing": "0.37.0",
+      "jsonschema-specifications": "2025.9.1",
+      "rpds-py": "2026.5.1"
+    }
+  },
+  "verified_inputs": {
+    "count": 45,
+    "unchanged_baseline_files": 44,
+    "patched_file": {
+      "path": "tests/test_matrix.py",
+      "before": "74e04d757fee84e8562c47845c7ccf245b5f2b3a",
+      "after": "ddd243ed7c43ad31259d64cb04ca0e2b2db77b2c"
+    },
+    "runtime_and_schema_files": 14,
+    "test_files": 12,
+    "scripts": 5,
+    "examples": 9,
+    "packaging_and_root_metadata": 5
+  },
+  "before_fix": {
+    "tests": 113,
+    "errors": 1,
+    "failures": 0,
+    "skips": 0,
+    "reason": "Reversed rule list changes index zero; denied rule cannot have expected HTTP 201"
+  },
+  "after_fix": {
+    "full_extras": {
+      "command": "python scripts/check.py --require-extras",
+      "exit_code": 0,
+      "tests": 113,
+      "passed": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core_only": {
+      "command": "python scripts/check.py",
+      "exit_code": 0,
+      "tests": 113,
+      "passed": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "skip_reason": "optional YAML/jsonschema extras absent in fresh environment"
+    }
+  },
+  "wheel": {
+    "filename": "authzproof-0.1.0-py3-none-any.whl",
+    "size_bytes": 28006,
+    "sha256": "ad508d752d5991684f28c63f892d63342e1e0e1274d32555b4a9956ca8cd5dcc",
+    "source_date_epoch": 1760000000,
+    "build_command": "python -m pip wheel --no-deps --no-index --no-build-isolation . -w DIST",
+    "identical_builds": 2,
+    "runtime_files_equal_to_source": 14,
+    "record_verification": "pass",
+    "core_sbom_generated": true,
+    "official_sbom_schema_validation": "pending",
+    "fresh_venv_install": "pass",
+    "installed_cli": {
+      "doctor": 0,
+      "schema_policy": 0,
+      "schema_observations": 0,
+      "schema_matrix": 0,
+      "schema_scope": 0,
+      "verification_pass": 0,
+      "verification_fail": 1,
+      "pip_check": 0
+    },
+    "artifact_published": false,
+    "limitations": "Wheel built from exact runtime, schemas and packaging metadata of baseline; test-only patch does not change package code. README is baseline; later evidence-doc updates are not reflected. No full sdist or final candidate SHA build."
+  },
+  "history": {
+    "branch_reachable_trees": 17,
+    "tree_blob_entries": 745,
+    "distinct_blob_hashes": 164,
+    "distinct_blob_bytes": 672387,
+    "sensitive_path_matches": 0,
+    "selected_historical_blobs_screened": 20,
+    "selected_historical_pattern_matches": 0,
+    "reconstructed_current_files_screened": 45,
+    "reconstructed_current_pattern_matches": 0,
+    "coverage": "selected patterns only; overlap between subsets possible; no full historical content/PII/IP audit"
+  },
+  "hosted": {
+    "prior_run": 45577670775,
+    "conclusion": "failure",
+    "root_cause": "unknown",
+    "main_protected": false
+  },
+  "public_release_authorized": false
+}

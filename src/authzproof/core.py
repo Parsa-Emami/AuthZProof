@@ -4,33 +4,18 @@ No HTTP clients or outbound networking are provided by this module.
 """
 from __future__ import annotations
 
-import json
+import html
 import re
-from pathlib import Path
 from typing import Any
 
-METHODS = frozenset({"get", "put", "post", "delete", "patch", "head", "options", "trace"})
+from . import __version__
+from .input import InputError, MAX_BYTES, exact_fields, read_json
+from .contracts import require_version
+from .openapi import operations_from_spec
+
 IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
 TEST_TYPES = frozenset({"AUTHN", "BOLA", "BFLA", "SCOPE", "TENANT", "MASS_ASSIGNMENT", "REPLAY", "OTHER"})
-MAX_BYTES = 2 * 1024 * 1024
 MAX_CASES = 10000
-
-
-class InputError(ValueError):
-    """An input is invalid or would make a verification misleading."""
-
-
-def read_json(path: str | Path) -> dict[str, Any]:
-    file_path = Path(path)
-    try:
-        if file_path.stat().st_size > MAX_BYTES:
-            raise InputError(f"JSON input exceeds {MAX_BYTES} bytes: {file_path.name}")
-        data = json.loads(file_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise InputError(f"Cannot read JSON input {file_path.name}: {type(exc).__name__}") from exc
-    if not isinstance(data, dict):
-        raise InputError(f"Expected a JSON object: {file_path.name}")
-    return data
 
 
 def _identifier(value: Any, label: str) -> str:
@@ -44,42 +29,16 @@ def _tenant(value: Any, label: str) -> str:
     return _identifier(value, label)
 
 
-def operations_from_spec(spec: dict[str, Any]) -> dict[str, dict[str, str]]:
-    version = spec.get("openapi")
-    if not isinstance(version, str) or not version.startswith("3.1."):
-        raise InputError("OpenAPI JSON 3.1.x is required for the v0.1 offline CLI")
-    paths = spec.get("paths")
-    if not isinstance(paths, dict) or not paths:
-        raise InputError("OpenAPI 'paths' must be a nonempty object")
-    operations: dict[str, dict[str, str]] = {}
-    for path, path_item in paths.items():
-        if not isinstance(path, str) or not path.startswith("/") or not isinstance(path_item, dict):
-            raise InputError("Each OpenAPI path must begin with '/' and map to an object")
-        for method, entry in path_item.items():
-            if method not in METHODS:
-                continue
-            if not isinstance(entry, dict):
-                raise InputError(f"Operation {method.upper()} {path} must be an object")
-            operation_id = _identifier(entry.get("operationId"), "operationId")
-            if operation_id in operations:
-                raise InputError(f"Duplicate OpenAPI operationId: {operation_id}")
-            operations[operation_id] = {"method": method.upper(), "path": path}
-    if not operations:
-        raise InputError("No operations with operationId found")
-    return operations
-
-
 def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
-    if policy.get("version") != "1":
-        raise InputError("Policy version must equal '1'")
+    exact_fields(policy, {"version", "cases"}, "policy")
+    require_version(policy, "policy")
     cases = policy.get("cases")
     if not isinstance(cases, list) or not 1 <= len(cases) <= MAX_CASES:
         raise InputError(f"Policy 'cases' must contain 1 to {MAX_CASES} entries")
     checked = []
     seen = set()
     for item in cases:
-        if not isinstance(item, dict):
-            raise InputError("Each policy case must be a JSON object")
+        exact_fields(item, {"id", "operation_id", "test_type", "actor", "target_tenant_id", "allowed", "expected_status"}, "policy case")
         case_id = _identifier(item.get("id"), "case.id")
         if case_id in seen:
             raise InputError(f"Duplicate case ID: {case_id}")
@@ -88,13 +47,12 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
         if operation_id not in operations:
             raise InputError(f"Unknown operation_id in case {case_id}: {operation_id}")
         actor = item.get("actor")
-        if not isinstance(actor, dict):
-            raise InputError(f"Missing actor in case {case_id}")
+        exact_fields(actor, {"role", "tenant_id"}, "actor")
         role = _identifier(actor.get("role"), "actor.role")
         actor_tenant = _tenant(actor.get("tenant_id"), "actor.tenant_id")
         target_tenant = _tenant(item.get("target_tenant_id"), "target_tenant_id")
         kind = item.get("test_type")
-        if kind not in TEST_TYPES:
+        if not isinstance(kind, str) or kind not in TEST_TYPES:
             raise InputError(f"Unsupported test_type in case {case_id}")
         allowed = item.get("allowed")
         if type(allowed) is not bool:
@@ -112,12 +70,12 @@ def policy_cases(policy: dict[str, Any], operations: dict[str, dict[str, str]]) 
             "target_tenant_id": target_tenant, "allowed": allowed,
             "expected_status": expected,
         })
-    return checked
+    return sorted(checked, key=lambda case: case['id'])
 
 
 def validate_observations(data: dict[str, Any], cases: list[dict[str, Any]]) -> dict[str, int]:
-    if data.get("version") != "1":
-        raise InputError("Observations version must equal '1'")
+    exact_fields(data, {"version", "observations"}, "observations document")
+    require_version(data, "observations")
     rows = data.get("observations")
     if not isinstance(rows, list) or len(rows) > MAX_CASES:
         raise InputError("observations must be a list within the maximum case limit")
@@ -164,7 +122,7 @@ def sarif(report: dict[str, Any]) -> dict[str, Any]:
         "version": "2.1.0",
         "runs": [{
             "tool": {"driver": {
-                "name": "AuthZProof", "version": "0.1.0",
+                "name": "AuthZProof", "version": __version__,
                 "informationUri": "https://github.com/Parsa-Emami/AuthZProof",
                 "rules": [
                     {"id": "AZP001", "name": "UnexpectedAuthorizationStatus", "shortDescription": {"text": "Unexpected authorization HTTP status"}},
@@ -186,7 +144,7 @@ def markdown_plan(cases: list[dict[str, Any]], operations: dict[str, dict[str, s
     for case in cases:
         op = operations[case["operation_id"]]
         # OpenAPI path is untrusted but may contain markdown control characters.
-        safe_path = op["path"].replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+        safe_path = html.escape(op["path"], quote=True).replace("`", "&#96;").replace("|", "&#124;").replace("\\", "&#92;").replace("\n", " ").replace("\r", " ")
         lines.append(f"| {case['id']} | {op['method']} | `{safe_path}` | {case['actor_role']} | {case['actor_tenant_id']} | {case['target_tenant_id']} | {case['test_type']} | {case['expected_status']} |")
     lines.extend(["", "This plan does NOT send HTTP requests. Use only synthetic identifiers; no credentials or personally identifying data.", ""])
     return "\n".join(lines)

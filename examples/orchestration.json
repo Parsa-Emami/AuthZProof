@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "mode": "synthetic",
+  "jobs": [
+    {
+      "id": "synthetic-authn",
+      "engine": "authn",
+      "profile": "fixed",
+      "fixture": null
+    },
+    {
+      "id": "synthetic-semantic",
+      "engine": "semantic",
+      "profile": "fixed",
+      "fixture": null
+    },
+    {
+      "id": "synthetic-mutation",
+      "engine": "mutation",
+      "profile": "fixed",
+      "fixture": null
+    }
+  ]
+}

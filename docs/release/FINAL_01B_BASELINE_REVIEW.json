@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "reviewed_commit": "30593222d192641b4d943e095533db5221cf27de",
+  "reviewed_tree": "6785acaebc0e3c6c1e17bc58843b1da8f3fcc541",
+  "date": "2026-12-01",
+  "ci": {
+    "runs": [
+      46614504782,
+      46614513283,
+      46614504763,
+      46614515021
+    ],
+    "conclusion": "success",
+    "jobs": 10,
+    "extras_passed_each": 296,
+    "extras_skipped_each": 0
+  },
+  "diff_screen": {
+    "files": 145,
+    "complete_patches": 145,
+    "additions": 12551,
+    "deletions": 144,
+    "groups": {
+      "runtime": 24,
+      "tests": 30,
+      "scripts": 12,
+      "docs": 58,
+      "examples": 9,
+      "other": 12
+    },
+    "scope": "all changed patch additions screened; patch line counts reconciled against compare stats; targeted manual review only; not complete source review",
+    "credential_pattern_matches": 0
+  },
+  "findings": [
+    {
+      "id": "01B-DEF-01",
+      "description": "mixed successes and expected failures can be accepted by test runner",
+      "status": "fix_in_candidate_pending_ci"
+    },
+    {
+      "id": "01B-DEF-02",
+      "description": "dependency declaration inventory stale",
+      "status": "updated_in_candidate"
+    }
+  ],
+  "protection": {
+    "enabled": false,
+    "rulesets_http": 403,
+    "branch_protection_http": 403
+  },
+  "main_merge_authorized": false,
+  "public_release_authorized": false
+}

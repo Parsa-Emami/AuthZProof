@@ -1,0 +1,41 @@
+name: Integrated history acceptance
+on:
+  push:
+    branches: [main, azp-final-01-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history:
+    name: integrated-history
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Verify exact checkout and integrated ancestry
+        shell: python
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          import os
+          import subprocess
+          import sys
+          sha = os.environ["GITHUB_SHA"]
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], encoding="utf-8").strip() != sha:
+              raise SystemExit("Checkout identity mismatch")
+          args = [sys.executable, "scripts/integration_gate.py"]
+          if os.environ["GITHUB_EVENT_NAME"] == "pull_request":
+              args += ["--candidate", os.environ["PR_HEAD"], "--base", os.environ["PR_BASE"], "--merged", sha]
+          else:
+              args += ["--candidate", sha, "--base", "ba6233986374e135552bd810297e390a788962bf"]
+          subprocess.run(args, check=True)

@@ -1,0 +1,33 @@
+name: Release candidate verification
+on:
+  push:
+    branches: [main, azp-final-01-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Verify checkout and provision candidate build tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m venv "$RUNNER_TEMP/authzproof-build"
+          "$RUNNER_TEMP/authzproof-build/bin/python" -m pip install --upgrade "pip>=26.2.0" "setuptools>=84.1.0" "packaging>=24,<27"
+          "$RUNNER_TEMP/authzproof-build/bin/python" -m pip check
+      - name: Build twice and verify clean install and release bundle
+        run: |
+          "$RUNNER_TEMP/authzproof-build/bin/python" scripts/release_candidate.py --commit "$GITHUB_SHA" --output "$RUNNER_TEMP/authzproof-candidate"
+          digest="$(sha256sum "$RUNNER_TEMP/authzproof-candidate/bundle-manifest.json" | cut -d' ' -f1)"
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          "$RUNNER_TEMP/authzproof-build/bin/python" scripts/supply_chain.py --lock "$RUNNER_TEMP/authzproof-candidate/bundle-manifest.json" --bundle "$RUNNER_TEMP/authzproof-candidate/bundle" --sha256 "$digest" --commit "$GITHUB_SHA" --tree "$tree"

@@ -1,0 +1,5 @@
+# Maintenance and support policy
+
+The alpha is an early offline development product. No packaged release is currently published. After publication, maintain only the latest accepted alpha on a best-effort basis; no guaranteed response time, compatibility promise or availability SLA. Track reproducible bugs with synthetic examples and exact version/OS/Python details. Never submit production credentials or private API data. Follow SECURITY.md for confidential disclosure; private reporting availability must be verified by the owner.
+
+Use reviewed pull requests, required checks and exact-SHA release evidence. Treat contract schema changes separately from package versions. Document breaking changes and migrations; avoid silently replacing a published artifact or moving its tag. Fix or explicitly triage security findings before release. Re-audit resolved dependency, action and build tool updates. Publish corrected versions with new immutable tags and checksums; disclose affected versions and mitigations appropriately. Do not promise GA or a date until its separate release gates are satisfied.

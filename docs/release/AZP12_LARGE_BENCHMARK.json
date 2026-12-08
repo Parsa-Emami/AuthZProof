@@ -1,0 +1,82 @@
+{
+  "budget": {
+    "deadline_ms": 60000,
+    "p95_ms": 2000,
+    "peak_bytes": 33554432
+  },
+  "environment": {
+    "implementation": "CPython",
+    "logical_cpus": 5,
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "system": "Linux"
+  },
+  "execution_authorized": false,
+  "iterations": 5,
+  "metrics": {
+    "cpu_ns": {
+      "max": 138902331,
+      "p50": 126664166,
+      "p95": 138902331,
+      "p99": 138902331
+    },
+    "peak_bytes": {
+      "max": 742941,
+      "p50": 742941,
+      "p95": 742941,
+      "p99": 742941
+    },
+    "wall_ns": {
+      "max": 138955162,
+      "p50": 126782458,
+      "p95": 138955162,
+      "p99": 138955162
+    }
+  },
+  "mode": "synthetic_performance",
+  "network_requests": false,
+  "passed": true,
+  "profile": "large",
+  "report_sha256": "581338cf90a09f0e6e4ba4d71cf6e90004bc9d0386e7132e39f1fe457b2433ea",
+  "samples": [
+    {
+      "cases": 1026,
+      "cpu_ns": 133683080,
+      "evidence_sha256": "91ecf1d5f3ecc379d75d76e6789133d4729dd0fbc179be0fdb160b7e61efa983",
+      "peak_bytes": 742941,
+      "wall_ns": 133829669
+    },
+    {
+      "cases": 1026,
+      "cpu_ns": 126433310,
+      "evidence_sha256": "91ecf1d5f3ecc379d75d76e6789133d4729dd0fbc179be0fdb160b7e61efa983",
+      "peak_bytes": 742941,
+      "wall_ns": 126618383
+    },
+    {
+      "cases": 1026,
+      "cpu_ns": 138902331,
+      "evidence_sha256": "91ecf1d5f3ecc379d75d76e6789133d4729dd0fbc179be0fdb160b7e61efa983",
+      "peak_bytes": 742941,
+      "wall_ns": 138955162
+    },
+    {
+      "cases": 1026,
+      "cpu_ns": 126664166,
+      "evidence_sha256": "91ecf1d5f3ecc379d75d76e6789133d4729dd0fbc179be0fdb160b7e61efa983",
+      "peak_bytes": 742941,
+      "wall_ns": 126782458
+    },
+    {
+      "cases": 1026,
+      "cpu_ns": 123727854,
+      "evidence_sha256": "91ecf1d5f3ecc379d75d76e6789133d4729dd0fbc179be0fdb160b7e61efa983",
+      "peak_bytes": 742941,
+      "wall_ns": 123845325
+    }
+  ],
+  "source_sha256": "009b91c2f034f360a8c2ab44f365aaa4e453eee79a2aa140ec902ca56a1ec782",
+  "version": "1",
+  "violations": [],
+  "workload_sha256": "b9f8e31fae04beb2ac67ec5c33ba1aec413fe201bb53889c82b69716d864a094"
+}

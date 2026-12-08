@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "phase": "AZP-12",
+  "baseline_commit": "73c15b595a9f978a6130dc4dac321b3d82ab4a78",
+  "baseline_tree": "72f0d56410996bab97075b80558456b6b8681bb6",
+  "scope": "Focused reconstructed local runtime, not full remote checkout",
+  "environment": {
+    "implementation": "CPython",
+    "logical_cpus": 5,
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "system": "Linux"
+  },
+  "verified_blobs": {
+    "src/authzproof/input.py": "1cc2822ae6cae75b067fa55ef6d7c9a0a8a533ad",
+    "src/authzproof/authn.py": "f516eae35dc00eb61a316680ac9cc168ea422157",
+    "src/authzproof/semantic.py": "15e8a7fc11e51af15e8e7ed0f2d2751b056a5dbd",
+    "src/authzproof/mutation.py": "41c23bfd2c61a8a741fe3f54425920456ab8000f",
+    "src/authzproof/orchestration.py": "c2741e820f66fd190febc235efb2a1dc06c7a866",
+    "src/authzproof/performance.py": "2e87beba01a91f0af5ed557bd47ebf471293c841",
+    "tests/test_performance.py": "dcae3c91f92d55da37759db2948ef564670bc51e"
+  },
+  "tests": {
+    "run": 12,
+    "passed": 12,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 9.421,
+    "compileall": "pass",
+    "standalone_cli": "pass",
+    "timeout_failure_recovery": "mocked worker failure/timeout and subsequent real successful run",
+    "keyboard_interrupt": "handler implemented; not tested with OS signal",
+    "primary_cli": "wired; not executed",
+    "full_suite": "not executed",
+    "artifact_build": "not executed"
+  },
+  "benchmarks": {
+    "standard": {
+      "iterations": 10,
+      "cases": 36,
+      "report_sha256": "43f81fd543dc84dc2a66885b8662e8110aa9621f509715e7e89f620c7e99754c",
+      "metrics": {
+        "cpu_ns": {
+          "max": 9538525,
+          "p50": 5325572,
+          "p95": 9538525,
+          "p99": 9538525
+        },
+        "peak_bytes": {
+          "max": 54086,
+          "p50": 54086,
+          "p95": 54086,
+          "p99": 54086
+        },
+        "wall_ns": {
+          "max": 9552569,
+          "p50": 5340899,
+          "p95": 9552569,
+          "p99": 9552569
+        }
+      }
+    },
+    "large": {
+      "iterations": 5,
+      "cases": 1026,
+      "report_sha256": "581338cf90a09f0e6e4ba4d71cf6e90004bc9d0386e7132e39f1fe457b2433ea",
+      "metrics": {
+        "cpu_ns": {
+          "max": 138902331,
+          "p50": 126664166,
+          "p95": 138902331,
+          "p99": 138902331
+        },
+        "peak_bytes": {
+          "max": 742941,
+          "p50": 742941,
+          "p95": 742941,
+          "p99": 742941
+        },
+        "wall_ns": {
+          "max": 138955162,
+          "p50": 126782458,
+          "p95": 138955162,
+          "p99": 138955162
+        }
+      }
+    },
+    "large_10_attempt": "outer environment timeout, no completed report; replaced with five-sample run"
+  },
+  "external_requests": false,
+  "execution_authorized": false,
+  "public_release_authorized": false,
+  "actions": "deferred"
+}

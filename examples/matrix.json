@@ -1,0 +1,215 @@
+{
+  "version": "1",
+  "actors": [
+    {
+      "id": "alice",
+      "tenant": "tenant-a",
+      "role": "member",
+      "scopes": [
+        "read"
+      ],
+      "attributes": {
+        "department": "sales"
+      }
+    },
+    {
+      "id": "bob",
+      "tenant": "tenant-b",
+      "role": "member",
+      "scopes": [
+        "read"
+      ],
+      "attributes": {
+        "department": "sales"
+      }
+    },
+    {
+      "id": "reviewer",
+      "tenant": "tenant-a",
+      "role": "reviewer",
+      "scopes": [
+        "review"
+      ],
+      "attributes": {
+        "department": "review"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "app-a",
+      "tenant": "tenant-a",
+      "owner": "alice",
+      "attributes": {
+        "classification": "internal"
+      }
+    },
+    {
+      "id": "app-b",
+      "tenant": "tenant-b",
+      "owner": "bob",
+      "attributes": {
+        "classification": "internal"
+      }
+    }
+  ],
+  "operation_resources": [
+    {
+      "operation_id": "getApplication",
+      "resource_ids": [
+        "app-a",
+        "app-b"
+      ]
+    },
+    {
+      "operation_id": "listApplications",
+      "resource_ids": [
+        "app-a",
+        "app-b"
+      ]
+    },
+    {
+      "operation_id": "reviewApplication",
+      "resource_ids": [
+        "app-a",
+        "app-b"
+      ]
+    },
+    {
+      "operation_id": "listAudit",
+      "resource_ids": [
+        "app-a",
+        "app-b"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "actor_id": "reviewer",
+      "relation": "assigned",
+      "resource_id": "app-a"
+    }
+  ],
+  "rules": [
+    {
+      "model": "ABAC",
+      "roles": [],
+      "scopes": [
+        "read"
+      ],
+      "actor_attributes": {
+        "department": "sales"
+      },
+      "resource_attributes": {
+        "classification": "internal"
+      },
+      "tenant": "same",
+      "ownership": "any",
+      "relation": null,
+      "allowed": true,
+      "expected_status": 200,
+      "test_type": "TENANT",
+      "id": "read-same",
+      "operations": [
+        "getApplication",
+        "listApplications"
+      ]
+    },
+    {
+      "model": "ABAC",
+      "roles": [],
+      "scopes": [],
+      "actor_attributes": {},
+      "resource_attributes": {},
+      "tenant": "cross",
+      "ownership": "any",
+      "relation": null,
+      "allowed": false,
+      "expected_status": 404,
+      "test_type": "BOLA",
+      "id": "read-cross",
+      "operations": [
+        "getApplication",
+        "listApplications"
+      ]
+    },
+    {
+      "model": "ReBAC",
+      "roles": [
+        "reviewer"
+      ],
+      "scopes": [
+        "review"
+      ],
+      "actor_attributes": {},
+      "resource_attributes": {},
+      "tenant": "any",
+      "ownership": "any",
+      "relation": "assigned",
+      "allowed": true,
+      "expected_status": 200,
+      "test_type": "BFLA",
+      "id": "review-assigned",
+      "operations": [
+        "reviewApplication"
+      ]
+    },
+    {
+      "model": "RBAC",
+      "roles": [
+        "member"
+      ],
+      "scopes": [],
+      "actor_attributes": {},
+      "resource_attributes": {},
+      "tenant": "any",
+      "ownership": "any",
+      "relation": null,
+      "allowed": false,
+      "expected_status": 403,
+      "test_type": "BFLA",
+      "id": "review-members-denied",
+      "operations": [
+        "reviewApplication"
+      ]
+    },
+    {
+      "model": "RBAC",
+      "roles": [
+        "reviewer"
+      ],
+      "scopes": [],
+      "actor_attributes": {},
+      "resource_attributes": {},
+      "tenant": "same",
+      "ownership": "any",
+      "relation": null,
+      "allowed": true,
+      "expected_status": 200,
+      "test_type": "BFLA",
+      "id": "audit-reviewer-same",
+      "operations": [
+        "listAudit"
+      ]
+    },
+    {
+      "model": "RBAC",
+      "roles": [
+        "member"
+      ],
+      "scopes": [],
+      "actor_attributes": {},
+      "resource_attributes": {},
+      "tenant": "any",
+      "ownership": "any",
+      "relation": null,
+      "allowed": false,
+      "expected_status": 403,
+      "test_type": "BFLA",
+      "id": "audit-members-denied",
+      "operations": [
+        "listAudit"
+      ]
+    }
+  ]
+}
